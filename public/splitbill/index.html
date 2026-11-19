@@ -182,6 +182,7 @@ function fromRow(row) {
   return o;
 }
 function tipItem(amount) { return {id:uid(),produs:'Bacșiș',qty:1,pret:amount,tip:true,autoSplit:true}; }
+function pctTipItem(pct,amount) { return {produs:'Bacșiș',qty:1,pret:Math.round((amount||0)*100)/100,tip:true,autoSplit:false,prop:true,pct}; }
 function toData(o) { const {id,poza,_mig,...data}=o; return data; }
 async function load() {
   try { DB=(await api('')).map(fromRow); }
@@ -294,10 +295,23 @@ function fmtDate(d) {
   try { return new Date(d).toLocaleDateString('ro-RO',{day:'numeric',month:'short',year:'numeric'}); }
   catch(e){ return d; }
 }
-function totalOf(item) { return (item.qty||0)*(item.pret||0); }
-function itemsTotal(o) { return (o.items||[]).reduce((s,i)=>s+(i.qty||0)*(i.pret||0),0); }
-// Alocarea unui produs; bacșișul se împarte implicit egal la toți
+// Consumația (tot în afară de bacșiș)
+function foodTotal(o) { return (o.items||[]).filter(i=>!i.tip).reduce((s,i)=>s+(i.qty||0)*(i.pret||0),0); }
+// Bacșișul procentual (prop) = pct% din consumație; restul au preț fix
+function priceOf(o,item) { return item.prop?foodTotal(o)*(item.pct||0)/100:(item.pret||0); }
+function totalOf(o,item) { return (item.qty||0)*priceOf(o,item); }
+function itemsTotal(o) { return (o.items||[]).reduce((s,i)=>s+totalOf(o,i),0); }
+function fmtPct(v) { return (Math.round((v||0)*10)/10).toLocaleString('ro-RO'); }
+function tipPct(o,item) { if(item.prop) return item.pct||0; const ft=foodTotal(o); return ft?totalOf(o,item)/ft*100:0; }
+// Alocarea unui produs; bacșișul procentual se împarte proporțional cu consumația fiecăreia
 function allocOf(o,item) {
+  if(item.prop){
+    const ppl=o.persoane||[],ft=foodTotal(o),cons={},m={};
+    if(!ft) return m;
+    (o.items||[]).filter(i=>!i.tip).forEach(i=>{const a=allocOf(o,i);ppl.forEach(p=>{cons[p]=(cons[p]||0)+(parseFloat(a[p])||0)*(i.pret||0);});});
+    ppl.forEach(p=>{ if(cons[p]) m[p]=cons[p]/ft*(item.qty||1); });
+    return m;
+  }
   if(item.autoSplit){
     const ppl=o.persoane||[],m={};
     ppl.forEach(p=>{m[p]=(item.qty||0)/ppl.length;});
@@ -312,7 +326,7 @@ function calcSummary(o) {
   const transfers=o.transfers||{};
   const r={};
   persoane.forEach(p=>{ r[p]={consumat:0,bacsis:0,total:0,platit:0,primit:0,transferat:parseFloat(transfers[p])||0,sold:0}; });
-  items.forEach(item=>{ const a=allocOf(o,item),k=item.tip?'bacsis':'consumat'; persoane.forEach(p=>{ r[p][k]+=(parseFloat(a[p])||0)*(item.pret||0); }); });
+  items.forEach(item=>{ const a=allocOf(o,item),k=item.tip?'bacsis':'consumat'; persoane.forEach(p=>{ r[p][k]+=(parseFloat(a[p])||0)*priceOf(o,item); }); });
   persoane.forEach(p=>{ r[p].total=r[p].consumat+r[p].bacsis; });
   const fullBon=o.totalBon||itemsTotal(o);
   if(o.platitor&&r[o.platitor]){
@@ -518,8 +532,8 @@ function vItems(o) {
     <div class="card area-products"><div class="card-ttl">Produse (${items.length})</div>
       ${items.length===0?`<div style="text-align:center;padding:16px;color:var(--text-light);font-size:14px">Niciun produs adăugat</div>`:
         items.map(item=>`<div class="irow">
-          <div class="irow-name">${item.tip?'💝 ':''}${esc(item.produs)}<div class="irow-sub">${item.tip&&item.autoSplit?(n?`împărțit egal la ${n} · ${lei(totalOf(item)/n)} / persoană`:'împărțit egal la toți'):`${item.qty} buc × ${lei(item.pret)}`}</div></div>
-          <div class="irow-total">${lei((item.qty||0)*(item.pret||0))}</div>
+          <div class="irow-name">${item.tip?'💝 ':''}${esc(item.produs)}<div class="irow-sub">${item.prop?`${fmtPct(item.pct)}% din ce a consumat fiecare`:item.tip&&item.autoSplit?(n?`împărțit egal la ${n} · ${lei(totalOf(o,item)/n)} / persoană`:'împărțit egal la toți'):`${item.qty} buc × ${lei(item.pret)}`}</div></div>
+          <div class="irow-total">${lei(totalOf(o,item))}</div>
           <button class="ico-btn ico-edit" data-a="edit-item" data-id="${item.id}">✏️</button>
           <button class="ico-btn ico-del" data-a="del-item" data-id="${item.id}">🗑️</button></div>`).join('')}
       <div class="div"></div>
@@ -540,13 +554,13 @@ function vAssign(o) {
   if(!ppl.length) return `<div class="page"><div class="empty"><div class="empty-icon">👥</div><div class="empty-ttl">Adaugă participante în Setări</div><button class="btn btn-p" data-a="edit-setup" style="margin-top:14px">✏️ Editează</button></div></div>`;
   const persTotal={};
   ppl.forEach(p=>{persTotal[p]=0;});
-  items.forEach(item=>{const a=allocOf(o,item);ppl.forEach(p=>{persTotal[p]+=(parseFloat(a[p])||0)*(item.pret||0);});});
+  items.forEach(item=>{const a=allocOf(o,item);ppl.forEach(p=>{persTotal[p]+=(parseFloat(a[p])||0)*priceOf(o,item);});});
   const rows=items.map(item=>{
     const a=allocOf(o,item);
     const done=ppl.reduce((s,p)=>s+(parseFloat(a[p])||0),0);
     const rem=(item.qty||0)-done,isUn=Math.abs(rem)>0.01;
     return `<tr class="${isUn?'unalloc-bg':''}">
-      <td class="name-col${isUn?' unalloc-row':''}">${item.tip?'💝 ':''}${esc(item.produs)}<div style="font-size:10px;color:var(--text-light)">${item.tip&&item.autoSplit?'egal la toți':`${item.qty} buc`}</div></td>
+      <td class="name-col${isUn?' unalloc-row':''}">${item.tip?'💝 ':''}${esc(item.produs)}<div style="font-size:10px;color:var(--text-light)">${item.prop?`${fmtPct(item.pct)}% proporțional`:item.tip&&item.autoSplit?'egal la toți':`${item.qty} buc`}</div></td>
       ${ppl.map(p=>{const v=fmtQty(a[p]),filled=v!==''&&parseFloat(v)>0;
         return `<td style="text-align:center"><input class="atbl-input${filled?' filled':''}" type="number" min="0" step="0.5" value="${v}" placeholder="0" data-a="alloc" data-item="${item.id}" data-p="${esc(p)}"></td>`;
       }).join('')}
@@ -569,7 +583,7 @@ function vAssign(o) {
 function refreshAssignTotals(o) {
   const ppl=o.persoane||[],tot={};
   ppl.forEach(p=>{tot[p]=0;});
-  (o.items||[]).forEach(item=>{const a=allocOf(o,item);ppl.forEach(p=>{tot[p]+=(parseFloat(a[p])||0)*(item.pret||0);});});
+  (o.items||[]).forEach(item=>{const a=allocOf(o,item);ppl.forEach(p=>{tot[p]+=(parseFloat(a[p])||0)*priceOf(o,item);});});
   document.querySelectorAll('[data-tot]').forEach(td=>{td.textContent=Math.round(tot[td.dataset.tot]||0).toLocaleString('ro-RO');});
   const ua=unallocated(o).length,tab=document.querySelector('[data-tab=assign]');
   if(tab){const b=tab.querySelector('.badge-tab');
@@ -615,10 +629,38 @@ function vSummary(o) {
     <div style="text-align:center;padding:16px 0;font-size:12px;color:var(--text-light)">📱 Fă un screenshot și trimite-l în grup</div></div>`;
 }
 
+function vTipModal(o,item) {
+  const ft=foodTotal(o),pct=item?tipPct(o,item):10;
+  return `<div class="overlay" data-a="close-overlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-ttl">${item?'Editează bacșiș':'Adaugă bacșiș'}</div>
+      <div style="font-size:13px;color:var(--text-light);margin-bottom:12px">Fiecare plătește același procent din ce a consumat ea. Consumație pe bon: <strong>${lei(ft)}</strong></div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">${[5,10,15,20].map(v=>`<button class="btn btn-g btn-sm" style="flex:1" data-a="tip-pct" data-v="${v}">${v}%</button>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="fg"><label class="fl">Procent (%)</label><input class="fi" id="m-pct" type="number" min="0" step="0.5" inputmode="decimal" placeholder="10" value="${pct?Math.round(pct*100)/100:''}"></div>
+        <div class="fg"><label class="fl">sau suma (lei)</label><input class="fi" id="m-tipsum" type="number" min="0" step="1" inputmode="decimal" placeholder="0.00" value="${pct?Math.round(ft*pct)/100:''}"></div></div>
+      <div style="background:var(--rose-pale);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;color:var(--rose);margin-bottom:16px">
+        Bacșiș: <strong id="m-total">—</strong></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-g" style="flex:1" data-a="close-modal">Anulează</button>
+        <button class="btn btn-p" style="flex:2" data-a="save-tip">${item?'✓ Salvează':'+ Adaugă'}</button></div>
+    </div></div>`;
+}
+function updTipTotal(src) {
+  const o=cur(); if(!o) return;
+  const ft=foodTotal(o),pe=document.getElementById('m-pct'),se=document.getElementById('m-tipsum');
+  if(!pe||!se) return;
+  if(src==='sum'){ const v=parseFloat(se.value)||0; pe.value=ft?Math.round(v/ft*10000)/100:''; }
+  else if(src==='pct'){ const v=parseFloat(pe.value)||0; se.value=Math.round(ft*v)/100; }
+  const t=document.getElementById('m-total'); if(t) t.textContent=`${fmtPct(parseFloat(pe.value)||0)}% · ${lei(ft*(parseFloat(pe.value)||0)/100)}`;
+}
+
 function vModal(o) {
   const isEdit=S.editId!=null,item=isEdit?(o.items||[]).find(x=>x.id===S.editId):null;
+  if(S.modal==='tip') return vTipModal(o,item);
   return `<div class="overlay" data-a="close-overlay">
-    <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-ttl">${isEdit?'Editează produs':S.modal==='tip'?'Adaugă bacșiș':'Adaugă produs'}</div>
       <div class="fg"><label class="fl">Produs</label><input class="fi" id="m-produs" placeholder="ex: Carbonara" value="${esc(item?.produs||(S.modal==='tip'?'Bacșiș':''))}"></div>
@@ -664,16 +706,28 @@ document.addEventListener('click', e => {
     S.view='outing';S.tab='items';render();return;
   }
   if(a==='del-photo'){if(o){o.poza=null;savePhoto(o);render();}return;}
-  if(a==='add-tip'){S.modal='tip';S.editId=null;render();setTimeout(()=>{document.getElementById('m-pret')?.focus();updModalTotal();},50);return;}
+  if(a==='add-tip'){S.modal='tip';S.editId=null;render();setTimeout(()=>{document.getElementById('m-pct')?.focus();updTipTotal();},50);return;}
+  if(a==='tip-pct'){const pe=document.getElementById('m-pct');if(pe){pe.value=el.dataset.v;updTipTotal('pct');}return;}
+  if(a==='save-tip'){
+    if(!o)return; const pct=parseFloat(document.getElementById('m-pct')?.value)||0;
+    const it=pctTipItem(pct,foodTotal(o)*pct/100);
+    if(S.editId){ const old=(o.items||[]).find(x=>x.id===S.editId); updItem(o,S.editId,{...it,produs:old?.produs||it.produs}); }
+    else addItem(o,it);
+    S.modal=null;S.editId=null;render();return;
+  }
   if(a==='add-item'){S.modal='item';S.editId=null;render();setTimeout(()=>{document.getElementById('m-produs')?.focus();updModalTotal();},50);return;}
-  if(a==='edit-item'){S.modal='item';S.editId=el.dataset.id;render();setTimeout(()=>{document.getElementById('m-produs')?.focus();updModalTotal();},50);return;}
+  if(a==='edit-item'){
+    const ed=(o?.items||[]).find(x=>x.id===el.dataset.id);
+    S.modal=ed?.tip?'tip':'item';S.editId=el.dataset.id;render();
+    setTimeout(()=>{ if(S.modal==='tip'){document.getElementById('m-pct')?.focus();updTipTotal();} else {document.getElementById('m-produs')?.focus();updModalTotal();} },50);return;
+  }
   if(a==='del-item'){if(!o||!confirm('Ștergi produsul?'))return;delItem(o,el.dataset.id);render();return;}
+  if(a==='close-overlay'&&e.target!==el)return;
   if(a==='close-modal'||a==='close-overlay'){S.modal=null;S.editId=null;render();return;}
   if(a==='save-add'){
     if(!o)return; const produs=document.getElementById('m-produs')?.value.trim();
     if(!produs){document.getElementById('m-produs')?.focus();return;}
     const it={produs,qty:parseFloat(document.getElementById('m-qty')?.value)||1,pret:parseFloat(document.getElementById('m-pret')?.value)||0};
-    if(S.modal==='tip'){it.tip=true;it.autoSplit=true;}
     addItem(o,it);
     S.modal=null;render();return;
   }
@@ -703,7 +757,10 @@ document.addEventListener('change', e=>{
         result.items.forEach(item=>addItem(fresh,{produs:item.produs,qty:item.qty||1,pret:item.pret||0}));
         const ch={};
         if(result.totalBon)ch.totalBon=result.totalBon;
-        if(result.bacsis&&!(fresh.items||[]).some(i=>i.tip))addItem(fresh,tipItem(result.bacsis));
+        if(result.bacsis&&!(fresh.items||[]).some(i=>i.tip)){
+          const ft=foodTotal(fresh);
+          addItem(fresh,ft?pctTipItem(result.bacsis/ft*100,result.bacsis):tipItem(result.bacsis));
+        }
         if(result.restaurant&&(!fresh.name||fresh.name==='Ieșire'))ch.name=result.restaurant;
         setFields(fresh,ch);
         toast(`✓ Am găsit ${result.items.length} produse${result.bacsis?' + bacșiș':''}!`);
@@ -715,7 +772,10 @@ document.addEventListener('change', e=>{
   if(['f-name','f-date','f-platitor'].includes(el.id)&&o){ readSetup(o); return; }
   if(el.dataset.a==='alloc'&&o){
     const it=(o.items||[]).find(x=>x.id===el.dataset.item);
-    if(it?.autoSplit){
+    if(it?.prop){
+      const now=allocOf(o,it);
+      send(o,{t:'updItem',id:it.id,v:{prop:false,pret:Math.round(priceOf(o,it)*100)/100}},{t:'allocAll',item:it.id,v:now});
+    } else if(it?.autoSplit){
       const eq=allocOf(o,it);
       send(o,{t:'updItem',id:it.id,v:{autoSplit:false}},{t:'allocAll',item:it.id,v:eq});
     }
@@ -730,7 +790,11 @@ document.addEventListener('change', e=>{
   }
 });
 
-document.addEventListener('input',e=>{if(e.target.id==='m-qty'||e.target.id==='m-pret')updModalTotal();});
+document.addEventListener('input',e=>{
+  if(e.target.id==='m-qty'||e.target.id==='m-pret')updModalTotal();
+  if(e.target.id==='m-pct')updTipTotal('pct');
+  if(e.target.id==='m-tipsum')updTipTotal('sum');
+});
 document.addEventListener('keydown',e=>{
   if(e.target.id==='new-p'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-a="add-person"]')?.click();}
   if(e.key==='Escape'&&S.modal){S.modal=null;S.editId=null;render();}

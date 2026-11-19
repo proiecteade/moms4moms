@@ -21,7 +21,7 @@ export function validPoza(poza) {
 const str = (v, max = 120) => typeof v === 'string' && v.length <= max
 const num = v => v === null || (typeof v === 'number' && Number.isFinite(v))
 const SET_KEYS = ['name', 'date', 'platitor', 'totalBon']
-const ITEM_KEYS = ['produs', 'qty', 'pret', 'tip', 'autoSplit']
+const ITEM_KEYS = ['produs', 'qty', 'pret', 'tip', 'autoSplit', 'prop', 'pct']
 
 function cleanItem(v, requireId) {
   if (!v || typeof v !== 'object') return null
@@ -33,8 +33,8 @@ function cleanItem(v, requireId) {
   for (const k of ITEM_KEYS) {
     if (!(k in v)) continue
     if (k === 'produs' && !str(v[k])) return null
-    if ((k === 'qty' || k === 'pret') && !num(v[k])) return null
-    if ((k === 'tip' || k === 'autoSplit') && typeof v[k] !== 'boolean') return null
+    if ((k === 'qty' || k === 'pret' || k === 'pct') && !num(v[k])) return null
+    if ((k === 'tip' || k === 'autoSplit' || k === 'prop') && typeof v[k] !== 'boolean') return null
     out[k] = v[k]
   }
   return out
