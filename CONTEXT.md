@@ -56,3 +56,4 @@ Vercel publică automat din branch-ul main. Hellomeri.go.ro nu e implicat.
 - 2026-11-13: șterse 10 profiluri dublate (5 conturi, inclusiv Lorena), păstrat originalul cel mai vechi; 0 dubluri rămase.
 - 2026-11-13: horoscop — „Azi pe cer”, zile de naștere (mesaj + idee de petrecere/cadou), „Cum să-i vorbești” pe pagina copilului, compatibilitatea dintre frați (pe pagina ta și pe pagina fiecărui copil).
 - 2026-11-13: horoscop — pe pagina fiecărui membru, secțiunea „<nume> și ceilalți”: compatibilitatea cu fiecare alt membru (frați, părinte–copil la persoana a III-a, adulți), `familyPair()` în horoscopKids.js.
+- 2026-11-21: horoscop — ciorna pentru decembrie 2026 (`scripts/horoscop/2026-12.json`) importată în Supabase ca `draft` (12 zodii, 18 perioade, pair_notes). AstroCafe afișa încă noiembrie, așa că temele s-au scris din calendarul astrologic (Cafe Astrology, Astrooly, TropicalAstro) + Urseanu pentru Lună Nouă/Plină. Așteaptă aprobarea adminilor.

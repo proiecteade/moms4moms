@@ -1,0 +1,484 @@
+{
+  "month": "2026-12",
+  "title": "Luna în care încetinim ca să ne bucurăm",
+  "intro": "Decembrie începe cu Venus care iese din umbra retrogradării și cu Marte în Fecioară, care ne cere ordine și liste. La mijlocul lunii Saturn și Neptun își reiau mersul direct, iar Jupiter începe să meargă înapoi: planurile mari se pun pe pauză, dar ce era blocat de luni de zile pornește în sfârșit. E o lună de sărbători, de casă și de oameni dragi, cu o Lună Plină în Rac exact în Ajunul Crăciunului.",
+  "watchouts": [
+    {
+      "start": "2026-09-10",
+      "end": "2027-02-08",
+      "kind": "retro",
+      "level": "info",
+      "title": "Uranus retrograd în Gemeni",
+      "text": "Schimbările se fac mai încet și din interior. Bun pentru revizuit rutinele și obiceiurile digitale, nu pentru decizii luate brusc.",
+      "signs": [
+        "gemeni",
+        "sagetator",
+        "fecioara",
+        "pesti"
+      ]
+    },
+    {
+      "start": "2026-11-05",
+      "end": "2027-01-10",
+      "kind": "shadow",
+      "level": "info",
+      "title": "Marte în Fecioară, înainte de retrogradare",
+      "text": "Marte încetinește înainte să meargă înapoi, din 10 ianuarie. Pune energia în ordine, curățenie și rutine, dar nu porni acum proiecte mari pe care nu le poți duce la capăt până la final de an.",
+      "signs": [
+        "fecioara",
+        "pesti",
+        "gemeni",
+        "sagetator"
+      ]
+    },
+    {
+      "start": "2026-11-14",
+      "end": "2026-12-15",
+      "kind": "shadow",
+      "level": "info",
+      "title": "Umbra lui Venus",
+      "text": "Relațiile încă se așază după retrogradarea din toamnă. Cumpărăturile mari, schimbările de look și deciziile definitive în cuplu merg mai bine după 15 decembrie.",
+      "signs": [
+        "taur",
+        "balanta",
+        "scorpion",
+        "berbec"
+      ]
+    },
+    {
+      "start": "2026-12-02",
+      "end": "2026-12-02",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Jupiter în armonie cu Chiron",
+      "text": "O zi bună pentru o discuție care vindecă: o scuză, o împăcare sau un pas spre ceva ce te doare de mult.",
+      "signs": [
+        "leu",
+        "berbec",
+        "sagetator"
+      ]
+    },
+    {
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "kind": "ingress",
+      "level": "bine",
+      "title": "Venus intră în Scorpion",
+      "text": "Relațiile devin mai profunde și mai intense. Bun pentru apropiere și sinceritate în cuplu, dar atenție la gelozie.",
+      "signs": [
+        "scorpion",
+        "taur",
+        "rac",
+        "pesti"
+      ]
+    },
+    {
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "kind": "aspect",
+      "level": "atentie",
+      "title": "Marte în tensiune cu Uranus",
+      "text": "Zi cu surprize, nervi și grabă. Planurile se pot schimba pe loc. Atenție sporită la volan și în bucătărie și nu reacționa la primul impuls.",
+      "signs": [
+        "gemeni",
+        "fecioara",
+        "sagetator",
+        "pesti"
+      ]
+    },
+    {
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "kind": "ingress",
+      "level": "info",
+      "title": "Mercur intră în Săgetător",
+      "text": "Vorbim mai deschis și mai direct, cu chef de planuri și povești. Sinceritatea ajută, dar alege-ți cuvintele, pentru că acum se spune totul fără filtru.",
+      "signs": [
+        "sagetator",
+        "gemeni",
+        "fecioara",
+        "pesti"
+      ]
+    },
+    {
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "kind": "moon",
+      "level": "bine",
+      "title": "Lună Nouă în Săgetător (ora 02:52)",
+      "text": "Un nou început cu optimism: bun pentru planuri de vacanță, de învățat ceva nou sau pentru o dorință pe care o scrii pentru anul care vine.",
+      "signs": [
+        "sagetator",
+        "gemeni",
+        "fecioara",
+        "pesti"
+      ]
+    },
+    {
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "kind": "aspect",
+      "level": "atentie",
+      "title": "Venus în tensiune cu Pluton",
+      "text": "Sentimente puternice, nevoie de control și gelozie. Nu pune la încercare pe nimeni și nu lua decizii despre relație la nervi.",
+      "signs": [
+        "scorpion",
+        "varsator",
+        "taur",
+        "leu"
+      ]
+    },
+    {
+      "start": "2026-12-11",
+      "end": "2026-12-11",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Saturn își reia mersul direct",
+      "text": "Ce stătea pe loc de la finalul lui iulie începe să se miște: acte, angajamente, proiecte cu termen. Munca serioasă dă din nou rezultate.",
+      "signs": [
+        "berbec",
+        "balanta",
+        "rac",
+        "capricorn"
+      ]
+    },
+    {
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "kind": "aspect",
+      "level": "info",
+      "title": "Neptun își reia mersul direct",
+      "text": "Ceața din ultimele luni se ridică încet. Intuiția devine mai clară, iar visurile se pot transforma în planuri concrete.",
+      "signs": [
+        "pesti",
+        "berbec",
+        "fecioara",
+        "sagetator"
+      ]
+    },
+    {
+      "start": "2026-12-13",
+      "end": "2027-04-13",
+      "kind": "retro",
+      "level": "info",
+      "title": "Jupiter retrograd în Leu",
+      "text": "Norocul și creșterea se întorc spre interior. Bun pentru a reevalua planurile mari și cheltuielile, mai puțin pentru promisiuni noi sau riscuri.",
+      "signs": [
+        "leu",
+        "varsator",
+        "taur",
+        "scorpion"
+      ]
+    },
+    {
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "kind": "aspect",
+      "level": "energie",
+      "title": "Soarele în armonie cu Jupiter",
+      "text": "O zi cu încredere și veselie. Bună pentru întâlniri cu prietenii, serbări, cereri și orice începe cu un zâmbet.",
+      "signs": [
+        "sagetator",
+        "leu",
+        "berbec"
+      ]
+    },
+    {
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "kind": "ingress",
+      "level": "bine",
+      "title": "Solstițiul de iarnă: Soarele intră în Capricorn (ora 22:50)",
+      "text": "Cea mai lungă noapte a anului. Începe sezonul Capricornului: mai multă seriozitate, bilanțuri și dorința de a pune lucrurile în ordine înainte de anul nou.",
+      "signs": [
+        "capricorn",
+        "rac",
+        "berbec",
+        "balanta"
+      ]
+    },
+    {
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "kind": "moon",
+      "level": "energie",
+      "title": "Lună Plină în Rac (ora 03:28)",
+      "text": "Emoții mari exact în Ajunul Crăciunului: amintiri, dor de cei dragi, nevoie de casă. Copiii pot fi mai sensibili și pot dormi mai agitat. Păstrează ziua simplă și caldă.",
+      "signs": [
+        "rac",
+        "capricorn",
+        "berbec",
+        "balanta"
+      ]
+    },
+    {
+      "start": "2026-12-25",
+      "end": "2026-12-25",
+      "kind": "ingress",
+      "level": "info",
+      "title": "Mercur intră în Capricorn",
+      "text": "Gândurile devin practice: bilanțuri, liste pentru anul nou, discuții serioase. Bun pentru planificat, mai puțin pentru vorbe în vânt.",
+      "signs": [
+        "capricorn",
+        "fecioara",
+        "gemeni"
+      ]
+    },
+    {
+      "start": "2026-12-30",
+      "end": "2026-12-31",
+      "kind": "aspect",
+      "level": "atentie",
+      "title": "Soarele și Mercur în tensiune cu Saturn",
+      "text": "Oboseală de final de an, termene și critici. Nu-ți încărca ultimele zile cu prea multe și nu începe discuții grele chiar înainte de Revelion.",
+      "signs": [
+        "capricorn",
+        "berbec",
+        "rac",
+        "balanta"
+      ]
+    },
+    {
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Soarele în armonie cu Marte",
+      "text": "Ultima zi a anului vine cu energie bună și chef de făcut: perfect pentru pregătiri, dans și un plan realist pentru 2027.",
+      "signs": [
+        "capricorn",
+        "fecioara",
+        "taur"
+      ]
+    }
+  ],
+  "pair_notes": {
+    "0": "Luna asta vă enervează aceleași lucruri, mai ales pe 4 decembrie, când planurile se schimbă pe loc. Când sunteți ((amândoi obosiți|amândouă obosite)) de agitația sărbătorilor, fă tu primul pas spre calm.",
+    "1": "Ritmurile voastre diferă în decembrie: ((unul|una)) vrea agitație și cadouri, ((celălalt|cealaltă)) liniște. Împărțiți zilele de sărbătoare ca fiecare să-și aibă momentul, mai ales după 21 decembrie.",
+    "2": "Lună ușoară pentru ((voi doi|voi două)): pe 18 decembrie încrederea și veselia vă prind pe aceeași lungime de undă. Faceți ceva doar ((voi doi|voi două)), o plimbare la târgul de Crăciun sau o seară cu povești.",
+    "3": "Atenție la 4 decembrie și la ultimele zile ale anului (30–31), când nervii și oboseala cresc. Alege calmul înaintea dreptății și lasă discuțiile grele pentru după sărbători.",
+    "4": "Armonie naturală și în decembrie. Luna Nouă din 9 decembrie e un moment bun să vă puneți împreună o dorință sau un plan pentru anul care vine.",
+    "5": "Luna cere mici ajustări: ce pentru tine e o tradiție de neatins, pentru [[nume]] poate fi un chin, sau invers. În jurul Lunii Pline din 24 decembrie, întreabă în loc să presupui.",
+    "6": "Luna Plină din 24 decembrie pune față în față nevoia de căldură și nevoia de ordine: ((unul vrea|una vrea)) îmbrățișări, ((celălalt|cealaltă)) totul perfect. Lăsați-vă spațiu în Ajun, pentru că exact diferențele voastre fac sărbătoarea completă."
+  },
+  "sources": [
+    {
+      "name": "Observatorul Urseanu — fazele Lunii (datele și orele Lunii Noi și Pline)",
+      "url": "https://astro-urseanu.ro/fazele-lunii/"
+    },
+    {
+      "name": "Observatorul Urseanu — săptămâna astronomică (acoperă doar până la 22 noiembrie)",
+      "url": "https://astro-urseanu.ro/saptamana-astronomica/"
+    },
+    {
+      "name": "Cafe Astrology — calendarul planetar 2026 (verificare date)",
+      "url": "https://cafeastrology.com/astrology-of-2026.html"
+    },
+    {
+      "name": "Astrooly — calendarul astrologic decembrie 2026 (aspecte)",
+      "url": "https://astrooly.com/transits/december-astrology-calendar-2026"
+    },
+    {
+      "name": "TropicalAstro — calendarul retrogradărilor și umbrelor",
+      "url": "https://tropicalastro.com/planetary-retrograde-calendar"
+    },
+    {
+      "name": "Bonnie Sorsby — prognoza decembrie 2026 (verificare date)",
+      "url": "https://bonniesorsby.com/december-2026-astrology-forecast/"
+    }
+  ],
+  "entries": {
+    "berbec": {
+      "teaser": "Casă caldă, munca pusă în ordine și un plan curajos pentru anul nou.",
+      "general": "Saturn, care stă în zodia ta, își reia mersul direct pe 11 decembrie, iar ce te apăsa de la finalul verii începe să se miște. Marte, planeta ta, e în Fecioară și te trimite spre ordine: rutine, sănătate, treburi la zi. Luna Plină din 24 decembrie aduce în centru casa și familia.",
+      "love": "Venus intră în Scorpion pe 4 decembrie și aduce în cuplu apropiere și discuții sincere, chiar și despre bani comuni. Pe 9 decembrie ai grijă la gelozie și la nevoia de a avea ultimul cuvânt.",
+      "career": "Muncă multă și detalii, dar și satisfacția lucrurilor bine făcute. După 21 decembrie cariera intră în prim-plan și poți face un plan serios pentru 2027. Cu Jupiter retrograd din 13, nu promite mai mult decât poți duce.",
+      "health": "Corpul îți cere program: somn la ore fixe, mișcare zilnică, mese calde. Nu te lăsa {prins|prinsă} în graba de pe 4 decembrie, când crește riscul de mici accidente.",
+      "moms": "Luna asta ai chef să le rezolvi pe toate dintr-odată, dar <<[[nume]] are nevoie|copiii au nevoie>> mai ales de tine, {liniștit|liniștită}, nu de o casă perfectă. Alege o singură tradiție de sărbători pe care o faceți împreună, de exemplu împodobitul bradului, și las-o să fie dezordonată și veselă. În Ajun, pe 24, încetinește ritmul și stai <<cu [[el|ea]]|cu ei>> la povești.",
+      "lucky_days": "2, 11, 18",
+      "lucky_color": "roșu cireașă",
+      "lucky_number": "9",
+      "tip": "Fă un lucru odată și fă-l până la capăt.",
+      "family": "Luna Plină din 24 decembrie aduce emoții mari acasă, poate și amintiri sau dor de cineva. Lasă perfecțiunea deoparte și pune accent pe timpul petrecut împreună, nu pe meniu.",
+      "kids": "{Micul|Micuța} Berbec e {plin|plină} de nerăbdare în decembrie: vrea cadourile acum, nu de Crăciun. Transformă așteptarea într-un joc, cu un calendar de Advent sau mici misiuni zilnice.",
+      "kids_more": "{Micul|Micuța} Berbec are luna asta energie mare și puțină răbdare, mai ales în așteptarea lui Moș Nicolae și a Crăciunului. Pe 4 decembrie poate fi mai {agitat|agitată} și mai iute la mânie, iar o schimbare de plan {îl|o} poate supăra tare. Cu frații și prietenii vrea să fie {primul|prima} la tot, așa că jocurile pe echipe {îl|o} ajută mai mult decât competițiile. În jurul Lunii Pline din 24 decembrie poate dormi mai agitat, așa că păstrează ritualul de seară chiar și în vacanță. {Îl|O} ajută mișcarea zilnică, o mică responsabilitate în pregătirile de sărbători și laudele pentru răbdare.",
+      "kids_activity": "O ieșire la săniuș sau, dacă nu e zăpadă, o „vânătoare de comori de iarnă” în parc, cu indicii pe bilețele, pe 18 decembrie, când energia e la maxim. Îi consumă nerăbdarea și îi dă bucuria de a câștiga."
+    },
+    "taur": {
+      "teaser": "Dragostea se adâncește, iar copiii și joaca îți umplu luna.",
+      "general": "Venus, planeta ta, intră în Scorpion, zodia opusă, pe 4 decembrie, iar relațiile apropiate devin centrul lunii. Marte în Fecioară îți aduce chef de joacă, creație și timp cu copiii. Jupiter retrograd din 13 decembrie te îndeamnă să te uiți atent la casă și la ce vrei să schimbi acolo, fără grabă.",
+      "love": "În cuplu se pot spune lucruri importante, iar apropierea crește. Până pe 15 decembrie, cât Venus e încă în umbră, nu lua decizii definitive. Pe 9 decembrie ai grijă la gelozie și la jocurile de putere.",
+      "career": "Colaborările și parteneriatele contează mai mult decât munca solitară. Un contract sau o înțelegere se poate clarifica după 15 decembrie. Cheltuielile pentru casă cer un buget clar, pentru că Jupiter retrograd te poate face să cumperi din impuls.",
+      "health": "Ai nevoie de plăcere, nu de restricții: plimbări, masaj, mâncare bună în porții potrivite. Somnul te ajută mai mult decât orice în a doua parte a lunii.",
+      "moms": "Luna asta ești {părintele|mama} care face din orice o joacă, iar <<[[nume]] simte|copiii simt>> asta. Planifică o după-amiază de bucătărie cu turtă dulce sau biscuiți de Crăciun și <<lasă-[[l|o]]|lasă-i>> să decoreze cum vrea. Nu-ți face griji pentru făină pe jos: amintirea contează.",
+      "lucky_days": "4, 15, 31",
+      "lucky_color": "verde smarald",
+      "lucky_number": "6",
+      "tip": "Spune ce simți, nu doar ce crezi că se așteaptă de la tine.",
+      "family": "Acasă e loc de mai multă căldură și tandrețe. Pe 9 decembrie evită subiectele sensibile, iar în Ajun lasă pe altcineva să se ocupe de o parte din pregătiri.",
+      "kids": "{Micul|Micuța} Taur are chef de joacă și de dulciuri luna asta. Dă-i timp liber, fără grabă, și implică-{l|o} în gătitul pentru sărbători.",
+      "kids_more": "{Micul|Micuța} Taur are luna asta chef de joacă, de creat și de răsfăț, iar Marte în Fecioară îi dă energie pentru jocurile cu mâinile: plastilină, pictură, construcții. Cu frații și prietenii e {generos|generoasă}, dar poate deveni {posesiv|posesivă} cu jucăriile, mai ales în jurul datei de 9 decembrie. Schimbările de program din vacanță {îl|o} pot da peste cap, așa că păstrează măcar orele de masă și de somn. În jurul Lunii Pline din 24 decembrie poate fi mai {vorbăreț|vorbăreață} și mai {curios|curioasă}, cu multe întrebări. {Îl|O} ajută un colț liniștit, o pătură moale și timpul fără grabă alături de tine.",
+      "kids_activity": "Biscuiți sau turtă dulce de Crăciun făcuți împreună, cu forme și glazură colorată, pe 15 decembrie. Îi place să lucreze cu mâinile și se bucură când vede (și gustă) rezultatul."
+    },
+    "gemeni": {
+      "teaser": "Parteneriate, un nou început în cuplu și grijă la nervi acasă.",
+      "general": "Luna Nouă din 9 decembrie are loc în zona relațiilor tale: un nou început cu partenerul, cu un asociat sau o hotărâre comună. Marte în Fecioară îți agită casa, iar pe 4 decembrie, când intră în tensiune cu Uranus din zodia ta, pot apărea surprize și nervi. Mercur, planeta ta, trece pe 6 decembrie în Săgetător și te face mai {deschis|deschisă} cu ceilalți.",
+      "love": "E o lună bună pentru a vorbi sincer despre ce vreți în anul care vine. Ascultă cu adevărat, nu doar ca să răspunzi. Pe 8 decembrie ai grijă la cuvintele spuse în grabă.",
+      "career": "Munca în echipă și colaborările merg bine, mai ales după Luna Nouă din 9. Până la Crăciun poți negocia ceva avantajos. Banii se mișcă mult în jurul Lunii Pline din 24 decembrie: ține evidența cheltuielilor de sărbători.",
+      "health": "Agitația de acasă te poate obosi. Fă pauze scurte de liniște și nu sări peste mese. Pe 4 decembrie evită graba la volan.",
+      "moms": "Acasă e multă mișcare luna asta, poate reparații, mutări de mobilă sau pur și simplu agitație. <<[[nume]] simte|Copiii simt>> tensiunea, așa că anunță din timp schimbările și păstrează un colț liniștit. Seara, o carte citită împreună e cea mai bună pauză.",
+      "lucky_days": "6, 9, 18",
+      "lucky_color": "galben lămâie",
+      "lucky_number": "5",
+      "tip": "Ascultă de două ori înainte să răspunzi o dată.",
+      "family": "Pe 4 decembrie se pot aprinde scântei acasă din lucruri mărunte. Respiră înainte să reacționezi și împarte sarcinile de sărbători clar, ca să nu cadă totul pe tine.",
+      "kids": "{Micul|Micuța} Gemeni e {curios|curioasă} și {vorbăreț|vorbăreață}, dar ușor de agitat luna asta. Dă-i multe povești și jocuri de cuvinte și pregătește-{l|o} din timp pentru schimbările de program.",
+      "kids_more": "{Micul|Micuța} Gemeni are luna asta mintea plină de întrebări și de povești, iar după 6 decembrie vorbește și mai mult. Pe 4 decembrie poate fi mai {neliniștit|neliniștită}, cu schimbări bruște de dispoziție, iar agitația din casă îi poate tulbura somnul. Cu frații și prietenii se înțelege bine când au un joc comun, dar se plictisește repede, așa că pregătește variante. Luna Nouă din 9 decembrie e un moment bun să-i propui ceva nou de învățat: o limbă, un instrument, un joc de logică. {Îl|O} ajută rutina de seară fără ecrane și o poveste spusă de tine.",
+      "kids_activity": "Un „ziar de familie” de Crăciun scris și desenat împreună, cu știri, interviuri cu bunicii și benzi desenate, început pe 9 decembrie. Îi hrănește curiozitatea și dragostea de povești."
+    },
+    "rac": {
+      "teaser": "Lună Plină în zodia ta: emoții mari și o casă plină de iubire.",
+      "general": "Luna Plină din 24 decembrie are loc chiar în zodia ta și aduce emoții puternice, poate și un sfârșit sau o împlinire. Venus în Scorpion, din 4 decembrie, îți aduce bucurie, romantism și timp frumos cu copiii. Saturn direct din 11 decembrie deblochează ceva important legat de carieră.",
+      "love": "Una dintre cele mai frumoase luni pentru dragoste: Venus îți luminează inima de pe 4 decembrie. După 21 decembrie partenerul cere mai multă atenție, iar în Ajun discuțiile pot fi mai sensibile.",
+      "career": "După 11 decembrie un proiect sau o decizie care stătea pe loc la serviciu începe să se miște. Banii cer prudență, pentru că Jupiter retrograd din 13 te îndeamnă să revezi bugetul, nu să-l extinzi.",
+      "health": "Ești mai {sensibil|sensibilă} la oboseală și la emoțiile celorlalți. În jurul datei de 24 decembrie ai nevoie de odihnă și de un moment doar pentru tine.",
+      "moms": "Ești inima casei, iar luna asta simți totul de două ori. Nu te încărca cu toate pregătirile: <<implică-[[l|o]] pe [[nume]] în ce poate face|implică-i pe copii în ce pot face>> și acceptă ajutorul celorlalți. În Ajun, când emoțiile cresc, ia o pauză de zece minute și revino {liniștit|liniștită}.",
+      "lucky_days": "4, 11, 24",
+      "lucky_color": "argintiu",
+      "lucky_number": "2",
+      "tip": "Ai grijă de tine la fel cum ai grijă de toți ceilalți.",
+      "family": "Luna Plină din 24 decembrie face din Ajun o zi foarte emoționantă. Lasă loc pentru amintiri și lacrimi de bucurie, dar nu încerca să fie totul perfect.",
+      "kids": "{Micul|Micuța} Rac e foarte {sensibil|sensibilă} luna asta, mai ales în jurul Crăciunului. Dă-i multe îmbrățișări și păstrează tradițiile familiei, care îi dau siguranță.",
+      "kids_more": "Pentru {micul|micuța} Rac, decembrie e o lună cu emoții mari, pentru că Luna Plină din 24 decembrie are loc chiar în zodia {lui|ei}. Poate fi mai {plângăcios|plângăcioasă} sau mai {lipicios|lipicioasă} decât de obicei, mai ales în preajma sărbătorilor, când e multă lume în casă. Cu frații e {protector|protectoare}, dar se simte ușor {rănit|rănită} dacă e {lăsat|lăsată} deoparte. Pe 4 decembrie, când Venus intră în Scorpion, e un moment bun pentru joacă și creație împreună. {Îl|O} ajută tradițiile familiei, mâncarea făcută acasă și o seară liniștită după agitația din Ajun.",
+      "kids_activity": "Un album de amintiri al anului, cu poze, desene și bilețele, lipit împreună pe 22–23 decembrie, înainte de Luna Plină. Îi dă siguranță să vadă tot ce a trăit în familie."
+    },
+    "leu": {
+      "teaser": "Bucurie, copii și creativitate, cu Jupiter care te îndeamnă la reflecție.",
+      "general": "Luna Nouă din 9 decembrie are loc în zona bucuriei, a copiilor și a creativității tale: e un nou început pentru un hobby sau pentru timpul de calitate în familie. Jupiter, care stă în zodia ta, merge înapoi din 13 decembrie și te îndeamnă să te uiți la ce vrei cu adevărat. Pe 18 decembrie Soarele, planeta ta, îți aduce un val de încredere.",
+      "love": "Romantism și joacă, mai ales după Luna Nouă din 9. Pe 9 decembrie seara, când Venus intră în tensiune cu Pluton, ai grijă la orgolii și la gelozie. Acasă, Venus în Scorpion aduce seri calde și intime.",
+      "career": "Ideile creative merg bine, dar Jupiter retrograd îți cere să le cântărești înainte de promisiuni mari. Cheltuielile de sărbători pot crește repede din cauza lui Marte, așa că fă-ți un buget din timp.",
+      "health": "Ai energie bună, mai ales pe 18 decembrie. Ai grijă să nu o arzi toată la petreceri: după 21 decembrie corpul îți cere program și odihnă.",
+      "moms": "Luna asta ești în elementul tău ca părinte: jocuri, surprize, spectacole. Pune deoparte o zi pe săptămână doar pentru joaca <<cu [[nume]]|cu copiii>>, fără telefon. Și lasă-<<[[l|o]]|i>> și pe <<[[el|ea]]|ei>> să strălucească: un mic rol la serbare sau în pregătirile de acasă contează enorm.",
+      "lucky_days": "2, 9, 18",
+      "lucky_color": "auriu",
+      "lucky_number": "1",
+      "tip": "Bucuria se împarte, nu se demonstrează.",
+      "family": "Acasă e cald și frumos datorită lui Venus. Pe 9 decembrie evită discuțiile despre cine face mai mult, iar de sărbători lasă și pe alții să conducă tradițiile.",
+      "kids": "{Micul|Micuța} Leu e {fericit|fericită} în decembrie, cu serbări și sărbători în care poate străluci. Laudă-{l|o} pentru efort și dă-i un rol important în pregătirile de familie.",
+      "kids_more": "{Micul|Micuța} Leu are luna asta chef de joacă, de spectacol și de aplauze, iar Luna Nouă din 9 decembrie îi aduce idei noi și creativitate. Serbările de Crăciun sunt momentul {lui|ei}, dar poate fi și {emoționat|emoționată} înainte, așa că repetați împreună acasă. Cu frații și prietenii vrea să fie în centrul atenției, iar pe 9 decembrie seara pot apărea mici certuri din orgoliu. Pe 18 decembrie e {plin|plină} de încredere și voie bună. {Îl|O} ajută laudele sincere, un rol important în casă și seri liniștite după zilele pline.",
+      "kids_activity": "Un mic spectacol de Crăciun pentru bunici, cu colinde, o poezie și costume improvizate, pe 18 decembrie. Îi hrănește nevoia de a străluci și {îl|o} face să se simtă {admirat|admirată}."
+    },
+    "fecioara": {
+      "teaser": "Marte în zodia ta: energie de ordine și un nou început acasă.",
+      "general": "Marte stă în zodia ta toată luna și îți dă energie, dar și nerăbdare, pentru că se pregătește să meargă înapoi din 10 ianuarie. Luna Nouă din 9 decembrie are loc în zona casei și a familiei: un nou început acolo, poate o schimbare în locuință sau în rutina familiei. Mercur, planeta ta, trece în Capricorn pe 25 decembrie și îți limpezește gândurile.",
+      "love": "Ai nevoie de liniște și de gesturi concrete, nu de vorbe mari. Pe 4 decembrie ai grijă la reacțiile rapide, care pot răni fără să vrei. După 25 decembrie conversațiile în cuplu devin mai ușoare.",
+      "career": "Poți face multe, dar alege bine: nu începe acum proiecte pe care nu le termini până la final de an. Pe 31 decembrie ai energie bună pentru un plan realist pentru 2027.",
+      "health": "Energie multă, dar și tensiune în corp. Mișcarea zilnică te ajută să descarci nervii, iar pe 4 decembrie fii {atent|atentă} la grabă și la mici accidente.",
+      "moms": "Ai chef de curățenie generală și de ordine perfectă înainte de sărbători, dar <<[[nume]] nu are nevoie|copiii nu au nevoie>> de o casă impecabilă, ci de tine {relaxat|relaxată}. Fă din ordine un joc: <<[[nume]] își alege|fiecare își alege>> o cutie de jucării de donat sau de aranjat. Și lasă câteva colțuri în dezordine fără vinovăție.",
+      "lucky_days": "9, 25, 31",
+      "lucky_color": "bej cald",
+      "lucky_number": "5",
+      "tip": "Bine făcut e mai bun decât perfect.",
+      "family": "Luna Nouă din 9 decembrie aduce un început nou acasă. E momentul bun să stabiliți împreună o tradiție nouă de familie sau o rutină mai ușoară pentru toți.",
+      "kids": "{Micul|Micuța} Fecioară are energie multă și vrea ca totul să fie „cum trebuie”. Dă-i mici sarcini în pregătirile de sărbători și ajută-{l|o} să accepte că nu e grav dacă iese imperfect.",
+      "kids_more": "{Micul|Micuța} Fecioară are luna asta mai multă energie ca de obicei, pentru că Marte stă în zodia {lui|ei}, dar și mai puțină răbdare. Pe 4 decembrie poate fi mai {iritat|iritată} și mai {critic|critică}, cu frații sau cu {el|ea} {însuși|însăși}. Îi place să ajute, așa că mici responsabilități în casă {îl|o} fac să se simtă {util|utilă} și {important|importantă}. Luna Nouă din 9 decembrie aduce în casă o atmosferă nouă: un brad împodobit împreună sau o cameră rearanjată {îl|o} bucură mult. {Îl|O} ajută rutina clară, somnul la ore fixe chiar și în vacanță și liniștea de seară.",
+      "kids_activity": "Rearanjarea colțului de joacă, cu o cutie pentru jucăriile de donat, pe 9 decembrie, la Luna Nouă. Îi place ordinea și se bucură să facă loc pentru ceva nou înainte de Crăciun."
+    },
+    "balanta": {
+      "teaser": "Lucruri care se deblochează, vorbe bune și o casă de pus în ordine.",
+      "general": "Saturn, care stă în zona relațiilor tale, își reia mersul direct pe 11 decembrie, iar o relație sau o înțelegere care stătea pe loc începe să se miște. Venus, planeta ta, iese din umbra retrogradării pe 15 decembrie și îți redă încrederea. După 21 decembrie atenția se mută spre casă și familie.",
+      "love": "Relația de cuplu se clarifică după 11 decembrie, iar angajamentele devin mai serioase. Pe 30–31 decembrie ai grijă la oboseală și la critici. Mici gesturi de tandrețe contează mai mult decât cadourile scumpe.",
+      "career": "Comunicarea merge bine, mai ales după 6 decembrie: telefoane, întâlniri, drumuri scurte. Banii cer atenție după 4 decembrie, când Venus intră în Scorpion: plătește ce ai de plătit înainte de sărbători.",
+      "health": "Marte îți cere odihnă și retragere: dacă te simți {obosit|obosită} fără motiv, ascultă corpul. Somnul și liniștea te încarcă mai mult decât ieșirile.",
+      "moms": "Luna asta ai nevoie de armonie acasă, dar sărbătorile vin cu mult zgomot. <<Stabilește cu [[nume]]|Stabilește cu copiii>> câteva reguli simple pentru vacanță: ore de somn, timp pe ecrane, zile de vizite. Când toată lumea știe ce urmează, îți rămâne și ție timp de respirat.",
+      "lucky_days": "11, 15, 21",
+      "lucky_color": "roz pudră",
+      "lucky_number": "6",
+      "tip": "Spune „nu” cu blândețe, dar spune-l.",
+      "family": "După 21 decembrie casa devine centrul lunii. Luna Plină din 24 poate aduce emoții și discuții despre cine face ce: împărțiți pregătirile din timp.",
+      "kids": "{Micul|Micuța} Balanță vrea pace și frumos în jur, iar zgomotul sărbătorilor {îl|o} poate obosi. Lasă-{l|o} să aleagă decorurile și oferă-i momente liniștite.",
+      "kids_more": "{Micul|Micuța} Balanță are luna asta mare nevoie de armonie, iar agitația de dinainte de Crăciun {îl|o} poate obosi mai repede decât crezi. Cu frații și prietenii e {împăciuitor|împăciuitoare}, dar uneori cedează prea ușor ca să nu supere pe nimeni, așa că încurajează-{l|o} să spună ce vrea. După 6 decembrie e foarte {vorbăreț|vorbăreață} și se bucură de joacă cu alți copii. În jurul Lunii Pline din 24 decembrie poate dormi mai greu, mai ales dacă e multă lume în casă. {Îl|O} ajută lucrurile frumoase în jur, muzica liniștită seara și să-{l|o} lași să aleagă {singur|singură} câte ceva.",
+      "kids_activity": "Decorarea camerei pentru Crăciun după gustul {lui|ei}, cu ghirlande din hârtie colorată făcute în casă, pe 15 decembrie, când Venus iese din umbră. Îi place frumosul și se bucură să creeze armonie."
+    },
+    "scorpion": {
+      "teaser": "Venus în zodia ta: farmec, apropiere și bani puși în ordine.",
+      "general": "Venus intră în zodia ta pe 4 decembrie și rămâne acolo toată luna: ești {atrăgător|atrăgătoare}, iar oamenii vin spre tine. Luna Nouă din 9 decembrie are loc în zona banilor: un nou început pentru buget sau pentru o sursă de venit. Jupiter retrograd din 13 îți cere răbdare cu planurile de carieră.",
+      "love": "Una dintre cele mai bune luni pentru iubire: apropiere, sinceritate, pasiune. Pe 9 decembrie seara ai grijă la gelozie și la nevoia de control, care pot strica un moment frumos.",
+      "career": "Proiectele mari pot stagna după 13 decembrie, dar nu e un eșec, ci o pauză de reevaluare. Banii se pot organiza mai bine după Luna Nouă din 9: fă-ți un plan clar pentru cheltuielile de sărbători.",
+      "health": "Te simți mai bine în pielea ta. Saturn îți cere rutină în alimentație și somn, iar după 11 decembrie e mai ușor să o păstrezi.",
+      "moms": "Luna asta ai o căldură aparte, iar <<[[nume]] o simte|copiii o simt>>. Folosește-o pentru discuții sincere, la lumina bradului, despre ce v-a plăcut anul acesta. Nu încerca să controlezi totul de sărbători: lasă loc pentru surprize.",
+      "lucky_days": "4, 9, 15",
+      "lucky_color": "vișiniu",
+      "lucky_number": "8",
+      "tip": "Lasă-i pe ceilalți să te cunoască, nu doar să te ghicească.",
+      "family": "Acasă ești mai {blând|blândă} și mai {deschis|deschisă} decât de obicei. Pe 9 decembrie evită discuțiile despre bani sau despre cine are dreptate, iar Ajunul va fi mai liniștit.",
+      "kids": "{Micul|Micuța} Scorpion e {intens|intensă} și simte tot ce se întâmplă în casă. Vorbește-i sincer, lasă-{l|o} să păstreze mici secrete și respectă-i nevoia de liniște.",
+      "kids_more": "{Micul|Micuța} Scorpion are luna asta o căldură specială, pentru că Venus intră pe 4 decembrie în zodia {lui|ei}: e mai {afectuos|afectuoasă} și mai {deschis|deschisă}. Pe 9 decembrie poate fi {gelos|geloasă} pe frați sau pe prieteni și poate avea reacții puternice. Îi plac misterele și surprizele, așa că pregătirile secrete pentru cadouri {îl|o} entuziasmează. În jurul Lunii Pline din 24 decembrie poate visa mult și dormi mai agitat. {Îl|O} ajută discuțiile sincere, un loc al {lui|ei} unde să se retragă și încrederea că secretele {lui|ei} sunt respectate.",
+      "kids_activity": "Un cadou-surpriză făcut de mână pentru cineva din familie, păstrat în secret până de Crăciun, început pe 4 decembrie. Îi place misterul și se bucură de reacția celui care îl primește."
+    },
+    "sagetator": {
+      "teaser": "Lună Nouă în zodia ta: un an nou personal începe acum.",
+      "general": "Soarele stă în zodia ta până pe 21 decembrie, iar Luna Nouă din 9 decembrie are loc chiar la tine: un nou început personal, cu optimism. Jupiter, planeta ta, merge înapoi din 13 decembrie și îți cere să reiei un plan de călătorie sau de studiu. Pe 18 decembrie primești un val de încredere și de noroc.",
+      "love": "Ești {vesel|veselă}, {direct|directă} și {plin|plină} de idei, iar asta atrage. Pe 4 decembrie, când planurile se schimbă brusc, ai grijă să nu te superi pe partener. După 21 decembrie, o discuție despre bani comuni e utilă.",
+      "career": "Marte în Fecioară îți aprinde ambiția profesională: ai energie pentru un proiect important, dar nu porni lucruri noi pe care nu le duci la capăt până în ianuarie. După 21 decembrie, banii cer atenție și un plan clar.",
+      "health": "Energie mare, mai ales în jurul zilei de 18. Nu sări peste somn și nu lua totul în grabă, mai ales pe 4 decembrie.",
+      "moms": "Luna asta ai chef de aventură, iar <<[[nume]] are nevoie|copiii au nevoie>> exact de asta: ieșiri, descoperiri, povești. Planifică o mică excursie de o zi, la munte sau la un târg de Crăciun din alt oraș. Pe 9 decembrie, la Luna Nouă, scrieți împreună o dorință pentru anul care vine.",
+      "lucky_days": "9, 18, 31",
+      "lucky_color": "violet",
+      "lucky_number": "3",
+      "tip": "Spune adevărul cu blândețe și ascultă și răspunsul.",
+      "family": "Ai chef de ieșiri și musafiri, dar nu toți din familie au aceeași energie. Pe 4 decembrie, când planurile se schimbă pe loc, păstrează-ți umorul.",
+      "kids": "{Micul|Micuța} Săgetător e {plin|plină} de entuziasm luna asta, mai ales în preajma zilei {lui|ei} de naștere sau a sărbătorilor. Dă-i ocazia să descopere locuri noi și răspunde-i {răbdător|răbdătoare} la întrebările mari.",
+      "kids_more": "{Micul|Micuța} Săgetător e în sezonul {lui|ei} și se simte {plin|plină} de energie și de curaj, mai ales după Luna Nouă din 9 decembrie, care are loc chiar în zodia {lui|ei}. Pe 4 decembrie poate fi mai {agitat|agitată}, iar o schimbare de plan {îl|o} poate supăra. Cu frații și prietenii e {vesel|veselă} și {generos|generoasă}, dar uneori spune lucrurile prea direct și rănește fără să vrea. Pe 18 decembrie e într-o formă excelentă pentru ieșiri și jocuri. {Îl|O} ajută aerul liber, aventurile mici și o poveste despre locuri îndepărtate seara, înainte de culcare.",
+      "kids_activity": "O excursie de o zi la un târg de Crăciun sau la munte, cu harta desenată de {el|ea}, pe 18 decembrie. Îi hrănește nevoia de aventură și bucuria de a descoperi locuri noi."
+    },
+    "capricorn": {
+      "teaser": "Sezonul tău începe, iar acasă lucrurile se deblochează.",
+      "general": "Saturn, planeta ta, își reia mersul direct pe 11 decembrie, iar ce stătea pe loc acasă sau în familie de la finalul verii începe să se miște. Soarele intră în zodia ta pe 21 decembrie, la solstițiu, și îți aduce energie nouă. Prima parte a lunii e bună pentru odihnă și reflecție, înainte de noul tău an.",
+      "love": "Luna Plină din 24 decembrie are loc în zodia opusă și pune relația de cuplu în centru: emoții, nevoi nespuse, poate și o discuție importantă. Ascultă înainte să rezolvi.",
+      "career": "Prietenii și grupurile îți aduc oportunități, mai ales după 4 decembrie. Pe 30–31 decembrie oboseala și termenele se adună: nu-ți lăsa toate pe ultima sută de metri.",
+      "health": "Prima parte a lunii îți cere odihnă și somn în plus. După 21 decembrie îți revine energia, iar pe 31 ai chef de mișcare.",
+      "moms": "Duci multe pe umeri luna asta, mai ales cu pregătirile de sărbători. <<Lasă-[[l|o]] pe [[nume]] să te ajute|Lasă-i pe copii să te ajute>> cu sarcini pe măsura vârstei și laudă efortul, nu rezultatul. După 11 decembrie, un proiect pentru casă care tot se amâna poate porni în sfârșit.",
+      "lucky_days": "11, 21, 31",
+      "lucky_color": "gri antracit",
+      "lucky_number": "4",
+      "tip": "Odihna e și ea o responsabilitate.",
+      "family": "După 11 decembrie lucrurile din casă se deblochează. Luna Plină din 24 aduce emoții în familie: lasă organizarea perfectă deoparte și bucură-te de oameni.",
+      "kids": "{Micul|Micuța} Capricorn e {serios|serioasă} și vrea să facă totul ca cei mari. Dă-i o responsabilitate reală de sărbători și amintește-i că joaca e la fel de importantă.",
+      "kids_more": "{Micul|Micuța} Capricorn are în prima parte a lunii nevoie de mai multă odihnă și de timp liniștit, iar după 21 decembrie, când începe sezonul {lui|ei}, prinde din nou energie. Vrea să fie {util|utilă} și {serios|serioasă}, așa că o sarcină reală în pregătirile de Crăciun {îl|o} face să se simtă {important|importantă}. Cu frații poate fi {autoritar|autoritară}, mai ales pe 30–31 decembrie, când oboseala de final de an se adună. Luna Plină din 24 poate aduce mai multe emoții decât arată. {Îl|O} ajută rutina clară, laudele pentru răbdare și mult râs în zilele de vacanță.",
+      "kids_activity": "Un calendar de 2027 făcut de mână, cu un desen pentru fiecare lună și zilele de naștere ale familiei, pe 21–22 decembrie, la începutul sezonului {lui|ei}. Îi place să planifice și se bucură de un lucru dus la capăt."
+    },
+    "varsator": {
+      "teaser": "Prieteni, petreceri și o pauză de reflecție în cuplu.",
+      "general": "Prima parte a lunii e plină de prieteni, grupuri și petreceri, cu Soarele și Luna Nouă din 9 decembrie în zona socială. Jupiter retrograd din 13 decembrie, în zona relațiilor tale, te îndeamnă să te uiți atent la ce vrei de la partener sau de la colaboratori. După 21 decembrie ai nevoie de retragere și liniște.",
+      "love": "Relația de cuplu intră într-o perioadă de reevaluare, fără drame: discutați despre ce merge și ce nu. Pe 9 decembrie seara ai grijă la gelozie și la jocuri de putere.",
+      "career": "Venus în Scorpion, din 4 decembrie, îți aduce farmec și sprijin la serviciu: e un moment bun să ceri ceva. Jupiter retrograd te îndeamnă să nu semnezi acum parteneriate mari fără să le cântărești.",
+      "health": "Luna Plină din 24 decembrie îți cere atenție la rutină: somn, mâncare, mișcare. După 21 decembrie, odihna te încarcă mai mult decât petrecerile.",
+      "moms": "Luna asta ai chef de oameni și de petreceri, iar <<[[nume]] se poate bucura|copiii se pot bucura>> de ele alături de tine. Organizează o întâlnire cu alte familii, poate un schimb de cadouri între copii. După 21 decembrie, ia-ți măcar o seară doar pentru tine.",
+      "lucky_days": "4, 9, 18",
+      "lucky_color": "albastru electric",
+      "lucky_number": "7",
+      "tip": "Prietenii buni se păstrează cu timp, nu cu mesaje.",
+      "family": "Ai chef de musafiri și de ieșiri. După 21 decembrie, lasă casa să fie un loc de odihnă, iar pe 9 decembrie evită discuțiile grele cu partenerul.",
+      "kids": "{Micul|Micuța} Vărsător e {sociabil|sociabilă} și {plin|plină} de idei originale luna asta. Lasă-{l|o} să inventeze propriile tradiții de sărbători și să petreacă timp cu prietenii.",
+      "kids_more": "{Micul|Micuța} Vărsător are luna asta chef de prieteni, de joacă în grup și de idei trăsnite, mai ales în prima jumătate a lunii. Luna Nouă din 9 decembrie aduce prietenii noi sau un grup nou, de exemplu la un atelier sau la o serbare. Poate fi {încăpățânat|încăpățânată} când i se impun reguli fără explicații, așa că spune-i de ce. În jurul Lunii Pline din 24 decembrie corpul {lui|ei} cere rutină: somn, mâncare la ore fixe, mai puțin zahăr. {Îl|O} ajută libertatea de a alege și o seară liniștită după zilele cu mulți oameni.",
+      "kids_activity": "Un atelier de „invenții de Crăciun” cu prietenii, din cutii, sfoară și bandă adezivă, pe 9 decembrie, la Luna Nouă. Îi place să creeze ceva ce n-a mai făcut nimeni și să lucreze în echipă."
+    },
+    "pesti": {
+      "teaser": "Ceața se ridică, iar visurile capătă formă.",
+      "general": "Neptun, planeta ta, își reia mersul direct pe 13 decembrie, iar ceața din ultimele luni se ridică încet. Luna Nouă din 9 decembrie are loc în zona carierei: un nou început profesional sau o direcție mai clară. Luna Plină din 24 decembrie aduce în centru copiii, bucuria și creativitatea.",
+      "love": "Marte în Fecioară, zodia opusă, aduce energie dar și tensiune în cuplu. Pe 4 decembrie ai grijă la reacțiile bruște. Venus în Scorpion, din 4 decembrie, îți aduce romantism și dor de călătorii în doi.",
+      "career": "Ești mai {vizibil|vizibilă} la serviciu după Luna Nouă din 9 decembrie: e un moment bun pentru o idee sau o cerere. Banii cer ordine, pentru că Saturn, direct din 11, îți cere disciplină cu bugetul.",
+      "health": "Neptun direct îți limpezește somnul și intuiția. Ai nevoie de apă, liniște și muzică. Nu te lăsa {copleșit|copleșită} de emoțiile celorlalți în Ajun.",
+      "moms": "Luna Plină din 24 decembrie aduce bucurie și emoții mari legate de copii, iar luna asta <<[[nume]] are nevoie|copiii au nevoie>> de imaginația ta. Inventați împreună o poveste de Crăciun sau puneți în scenă un mic teatru de păpuși. Nu-ți fie teamă de dezordinea creativă: ea e amintirea pe care o păstrați.",
+      "lucky_days": "9, 13, 24",
+      "lucky_color": "turcoaz",
+      "lucky_number": "7",
+      "tip": "Visează, apoi scrie primul pas.",
+      "family": "Pe 4 decembrie se pot aprinde tensiuni cu partenerul. În rest, luna e caldă și emoționantă, cu un Ajun plin de bucurie, mai ales pentru copii.",
+      "kids": "{Micul|Micuța} Pești e {visător|visătoare} și foarte {sensibil|sensibilă} luna asta. Hrănește-i imaginația cu povești și muzică și protejează-{l|o} de zgomotul prea mare.",
+      "kids_more": "{Micul|Micuța} Pești are luna asta o imaginație bogată, iar după 13 decembrie, când Neptun își reia mersul direct, visele și poveștile {lui|ei} devin și mai vii. Poate fi {obosit|obosită} sau {copleșit|copleșită} de agitația sărbătorilor, mai ales pe 4 decembrie, când atmosfera din casă e mai tensionată. Cu frații și prietenii e {blând|blândă} și {empatic|empatică}, dar se poate simți ușor {rănit|rănită}. În jurul Lunii Pline din 24 decembrie e {plin|plină} de emoție și de bucurie, dar poate dormi mai greu. {Îl|O} ajută muzica liniștită, poveștile citite de tine și un colț al {lui|ei}, ferit de zgomot.",
+      "kids_activity": "Un teatru de păpuși de Crăciun, cu păpuși din șosete și o poveste inventată de {el|ea}, pe 24 decembrie, înainte de cină. Îi hrănește imaginația și îi dă un mod blând de a-și arăta emoțiile."
+    }
+  }
+}
