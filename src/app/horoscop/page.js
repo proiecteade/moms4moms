@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { SIGNS, ELEMENTS, monthLabel, signDates, g } from '@/lib/horoscop'
-import { loadMonth, listPublishedMonths } from '@/lib/horoscopData'
+import { loadMonth, listPublishedMonths, currentMonth } from '@/lib/horoscopData'
+import MonthNav, { NextMonthBanner } from '@/components/horoscop/MonthNav'
 import Constellation from '@/components/horoscop/Constellation'
 import Watchouts from '@/components/horoscop/Watchouts'
 import FindSign from '@/components/horoscop/FindSign'
@@ -18,6 +19,7 @@ export default async function HoroscopPage({ searchParams }) {
   const luna = /^\d{4}-\d{2}$/.test(sp?.luna || '') ? sp.luna : null
   const { month, entries } = await loadMonth({ month: luna, preview })
   const archive = await listPublishedMonths()
+  const cur = currentMonth()
   const qs = [luna && `luna=${luna}`, preview && 'preview=1'].filter(Boolean).join('&')
   const query = qs ? `?${qs}` : ''
   const bySign = Object.fromEntries(entries.map(e => [e.sign, e]))
@@ -45,7 +47,9 @@ export default async function HoroscopPage({ searchParams }) {
         {preview && month && month.status !== 'published' && (
           <div className="hz-preview-bar">Previzualizare — ciorna nu e încă publicată. <Link href="/horoscop/admin">Înapoi la admin</Link></div>
         )}
+        {month && <NextMonthBanner archive={archive} shown={month.month} current={cur} />}
         <Personal month={month} entries={entries} profiles={profiles} query={pq} />
+        {month && <MonthNav archive={archive} shown={month.month} current={cur} />}
       </>
     )
   }
@@ -76,6 +80,7 @@ export default async function HoroscopPage({ searchParams }) {
           <a href="#zodii" className="hz-btn">Alege-ți zodia ✦</a>
           <a href="#atentie" className="hz-btn hz-btn-ghost">Ce e valabil pentru toți</a>
         </div>
+        <NextMonthBanner archive={archive} shown={month.month} current={cur} extra={user ? '&toate=1' : ''} />
         <Today items={month.watchouts || []} />
         <FindSign query={query} />
         {!user && <p className="hzp-cta">✨ <HzLoginLink>Intră în cont</HzLoginLink> și primești horoscopul personalizat pentru tine și familia ta, cu ascendent și compatibilități.</p>}
@@ -107,16 +112,7 @@ export default async function HoroscopPage({ searchParams }) {
 
       <Watchouts items={month.watchouts || []} month={month.month} />
 
-      {archive.length > 1 && (
-        <section className="hz-archive">
-          <h2 className="hz-h3">Lunile trecute</h2>
-          <div className="hz-archive-list">
-            {archive.map(a => (
-              <Link key={a.month} href={`/horoscop?luna=${a.month}`} className={`hz-chip ${a.month === month.month ? 'is-on' : ''}`}>{monthLabel(a.month)}</Link>
-            ))}
-          </div>
-        </section>
-      )}
+      <MonthNav archive={archive} shown={month.month} current={cur} extra={user ? '&toate=1' : ''} />
     </>
   )
 }
