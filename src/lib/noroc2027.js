@@ -1,5 +1,5 @@
-// „Norocul zilei de naștere în 2027”: calculul nostru, în același spirit ca japaneseluckcalendar.com
-// (numerologie + Patru Piloni), dar cu scoruri și texte proprii.
+// „Norocul zilei de naștere în 2027”: locurile (1–366) sunt cele de pe japaneseluckcalendar.com;
+// textele explicative (cifra anului, luna nașterii) sunt ale noastre.
 // 2027 = anul Caprei de Foc (ramura Wei). Ramura lunii de naștere se ia după termenii solari (aproximativ).
 
 const YEAR = 2027
@@ -65,28 +65,35 @@ export const WITH_GOAT = {
 
 export const CATEGORIES = [
   { max: 10, key: 'top', label: 'Top 10', text: 'Una dintre cele mai norocoase zile ale anului. Spune „da” ocaziilor care apar.' },
-  { max: 99, key: 'foarte', label: 'Foarte norocoasă', text: 'Un an puternic, în care efortul se vede repede în rezultate.' },
+  { max: 100, key: 'foarte', label: 'Foarte norocoasă', text: 'Un an puternic, în care efortul se vede repede în rezultate.' },
   { max: 199, key: 'norocoasa', label: 'Norocoasă', text: 'Un an cu vânt din spate. Ideile noi și învățatul aduc roade, doar nu-ți lua prea multe pe cap.' },
   { max: 299, key: 'echilibru', label: 'Echilibrată', text: 'Un an cu de toate. Fă câte un pas mare pe rând și păstrează-ți energia.' },
   { max: 356, key: 'usor', label: 'Ia-o ușor', text: 'Un an în care e bine să nu forțezi. Dormi o noapte peste deciziile mari și ține-te de rutină.' },
   { max: 366, key: 'grija', label: 'Cu grijă', text: 'Un an mai solicitant. Cere ajutor și o a doua părere înainte de pași mari.' },
 ]
 
-// Clasamentul tuturor celor 366 de zile (calculat o singură dată)
-const DAYS_IN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+// Clasamentul zilelor de naștere pentru 2027, preluat exact de pe japaneseluckcalendar.com
+// (RANKS[luna-1][ziua-1] = locul din 366; 1 = cea mai norocoasă zi)
+export const RANKS = [
+  [206, 243, 56, 82, 69, 96, 259, 231, 190, 342, 307, 123, 157, 70, 97, 260, 325, 191, 282, 304, 356, 160, 71, 98, 261, 326, 192, 283, 305, 124, 158],
+  [306, 125, 159, 39, 62, 220, 184, 146, 322, 279, 90, 117, 40, 63, 221, 297, 147, 251, 277, 338, 119, 41, 64, 222, 298, 148, 252, 278, 91],
+  [92, 118, 42, 65, 223, 161, 126, 308, 264, 72, 99, 26, 45, 193, 284, 127, 232, 262, 327, 102, 27, 46, 194, 285, 128, 233, 263, 73, 100, 28, 47],
+  [101, 29, 48, 195, 204, 168, 332, 292, 106, 135, 52, 78, 240, 312, 170, 266, 290, 347, 137, 53, 79, 241, 313, 171, 267, 291, 107, 136, 54, 80],
+  [55, 81, 242, 205, 169, 361, 341, 188, 228, 120, 153, 300, 353, 257, 323, 339, 365, 230, 121, 154, 301, 354, 258, 324, 340, 189, 229, 122, 155, 302, 355],
+  [156, 303, 281, 256, 362, 350, 210, 247, 138, 174, 315, 357, 271, 333, 348, 366, 249, 139, 175, 316, 358, 272, 334, 349, 211, 248, 140, 176, 317, 359],
+  [318, 293, 270, 364, 351, 212, 180, 86, 114, 274, 335, 217, 294, 319, 360, 183, 87, 115, 275, 336, 218, 295, 320, 144, 181, 88, 116, 276, 337, 219, 296],
+  [250, 216, 352, 321, 145, 182, 89, 13, 129, 234, 75, 162, 196, 286, 51, 4, 14, 130, 235, 76, 163, 197, 30, 49, 5, 15, 131, 236, 77, 164, 198],
+  [74, 265, 199, 31, 50, 6, 16, 149, 253, 93, 185, 224, 299, 68, 10, 23, 150, 254, 94, 186, 225, 43, 66, 11, 24, 151, 255, 95, 187, 226],
+  [280, 227, 44, 67, 12, 25, 152, 343, 237, 309, 328, 363, 203, 103, 132, 287, 344, 238, 310, 329, 165, 200, 104, 133, 288, 345, 239, 311, 330, 166, 201],
+  [331, 167, 202, 105, 134, 289, 346, 59, 141, 177, 273, 38, 1, 7, 111, 213, 60, 142, 178, 20, 35, 2, 8, 112, 214, 61, 143, 179, 21, 36],
+  [22, 37, 3, 9, 113, 215, 108, 207, 244, 314, 85, 17, 32, 172, 268, 109, 208, 245, 57, 83, 18, 33, 173, 269, 110, 209, 246, 58, 84, 19, 34],
+]
 const RANKING = (() => {
-  const all = []
-  for (let m = 1; m <= 12; m++) for (let d = 1; d <= DAYS_IN[m - 1]; d++) {
-    const num = personalYear(m, d)
-    const animal = monthAnimal(m, d)
-    const score = YEAR_THEMES[num].score * 0.55 + WITH_GOAT[animal].score * 0.45
-    // la egalitate: ordine stabilă, dar amestecată, ca să nu fie mereu ianuarie primul
-    const tie = ((m * 37 + d * 101) % 97) / 1000
-    all.push({ m, d, num, animal, score: score + tie })
-  }
-  all.sort((a, b) => b.score - a.score)
   const map = {}
-  all.forEach((x, i) => { map[`${x.m}-${x.d}`] = { ...x, rank: i + 1 } })
+  RANKS.forEach((days, i) => days.forEach((rank, j) => {
+    const m = i + 1, d = j + 1
+    map[`${m}-${d}`] = { m, d, num: personalYear(m, d), animal: monthAnimal(m, d), rank }
+  }))
   return map
 })()
 

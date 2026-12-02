@@ -13,7 +13,7 @@ export default function Noroc2027Finder() {
       <div className="hz-section-head">
         <span className="hz-eyebrow">anul Caprei de Foc</span>
         <h2 className="hz-h2">Cât de norocoasă e ziua ta în 2027?</h2>
-        <p className="hz-lead">Alege ziua și luna nașterii și vezi pe ce loc e, din 366.</p>
+        <p className="hz-lead">Alege ziua și luna nașterii și vezi pe ce loc e, din 366 (clasament după Japanese Luck Calendar).</p>
       </div>
       <div className="hz-find" style={{ display: 'flex', margin: '0 auto 20px', width: 'fit-content' }}>
         <div className="hz-find-row">

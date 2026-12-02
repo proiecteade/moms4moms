@@ -35,7 +35,7 @@ export default function Noroc2027({ people }) {
       <div className="hz-section-head">
         <span className="hz-eyebrow">anul Caprei de Foc</span>
         <h2 className="hz-h2">Cât de norocoasă e ziua ta în 2027</h2>
-        <p className="hz-lead">Fiecare zi de naștere primește un loc din 366, după cifra anului tău (numerologie) și după cum se înțelege luna în care te-ai născut cu anul Caprei de Foc.</p>
+        <p className="hz-lead">Fiecare zi de naștere are un loc din 366 în clasamentul norocului pentru 2027 (după Japanese Luck Calendar), plus ce înseamnă cifra anului tău și luna în care te-ai născut.</p>
       </div>
       <div className="hzl-grid">
         {people.map(p => <LuckCard key={p.id} name={p.label} date={p.birth_date} />)}
