@@ -65,3 +65,8 @@
 - „Azi pe cer” (`src/components/horoscop/Today.js`): arată perioadele active azi, din `watchouts`. Pe pagina personală spune și pe cine din familie privește.
 - Zile de naștere: dacă cineva din familie are ziua în luna afișată, apare mesajul (cu vârsta), iar la copii și o idee de petrecere/cadou pe zodie (`BIRTHDAY_IDEAS`).
 - „Cum să-i vorbești” pe pagina copilului (`KID_TALK`), compatibilitatea dintre frați (`siblings()`): toate în `src/lib/horoscopKids.js`.
+
+## Norocul zilei de naștere în 2027
+- Calcul propriu, inspirat de japaneseluckcalendar.com (numerologie + Patru Piloni), cu scoruri și texte scrise de noi; nu copiem clasamentul lor, deci locurile pot diferi.
+- Scor = 55% cifra anului personal (luna + ziua + 2027, redusă la 1–9 sau 11/22/33) + 45% cum se înțelege animalul lunii de naștere (după termenii solari, aproximativ) cu anul Caprei de Foc. Cele 366 de zile se ordonează după scor → locul #1–366 și o categorie (Top 10, Foarte norocoasă, Norocoasă, Echilibrată, Ia-o ușor, Cu grijă).
+- Cod: `src/lib/noroc2027.js`, `src/components/horoscop/Noroc2027.js` (pagina personală + pagina fiecărui membru), `Noroc2027Finder.js` (pagina publică, cu alegere zi/lună).

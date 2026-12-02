@@ -8,6 +8,7 @@ import Watchouts from '@/components/horoscop/Watchouts'
 import Relation, { firstName, genderOf } from '@/components/horoscop/Relation'
 import { Signs, GeneralLink, REL_LABEL, ani } from '@/components/horoscop/Personal'
 import { Hearts } from '@/components/horoscop/Relation'
+import { LuckCard } from '@/components/horoscop/Noroc2027'
 import { KID_TALK, BIRTHDAY_IDEAS, birthdayIn, familyPair } from '@/lib/horoscopKids'
 import { MONTHS_RO } from '@/lib/horoscop'
 
@@ -141,6 +142,11 @@ export default async function MembruPage({ params, searchParams }) {
           {e.tip && <blockquote className="hz-tip"><span>Sfatul lunii</span>„{G(e.tip)}”</blockquote>}
         </>
       )}
+
+      <section className="hzl">
+        <div className="hz-section-head"><span className="hz-eyebrow">anul Caprei de Foc</span><h2 className="hz-h2">Ziua {pg === 'm' ? 'lui' : 'ei'} în 2027</h2></div>
+        <div className="hzl-grid hzl-one"><LuckCard name={name} date={p.birth_date} /></div>
+      </section>
 
       {month && (
         <Watchouts items={month.watchouts || []} month={month.month} id="perioade" timeline={false}

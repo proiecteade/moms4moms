@@ -6,6 +6,7 @@ import Constellation from '@/components/horoscop/Constellation'
 import Watchouts from '@/components/horoscop/Watchouts'
 import FindSign from '@/components/horoscop/FindSign'
 import Today from '@/components/horoscop/Today'
+import Noroc2027Finder from '@/components/horoscop/Noroc2027Finder'
 import Personal from '@/components/horoscop/Personal'
 import ProfileEditor from '@/components/horoscop/ProfileEditor'
 import { createClient } from '@/lib/supabase/server'
@@ -111,6 +112,8 @@ export default async function HoroscopPage({ searchParams }) {
       </section>
 
       <Watchouts items={month.watchouts || []} month={month.month} />
+
+      <Noroc2027Finder />
 
       <MonthNav archive={archive} shown={month.month} current={cur} extra={user ? '&toate=1' : ''} />
     </>

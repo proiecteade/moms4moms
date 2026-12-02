@@ -350,3 +350,18 @@
 .hz-chip small{opacity:.7;font-size:.8em;}
 .hz-next-banner{max-width:720px;margin:14px auto 0;padding:10px 16px;border-radius:14px;text-align:center;font-size:17px;background:rgba(243,213,138,.12);border:1px solid rgba(243,213,138,.45);}
 .hz-next-banner a{color:var(--gold);white-space:nowrap;}
+/* NOROCUL ZILEI ÎN 2027 */
+.hzl{padding:40px 0 10px;}
+.hzl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.hzl-one{grid-template-columns:minmax(260px,520px);justify-content:center;}
+.hzl-card{padding:20px 22px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--lc);}
+.hzl-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.hzl-card h3{font-family:var(--hz-display),serif;font-weight:600;font-size:20px;color:#fff4d6;}
+.hzl-date{font-size:15px;color:var(--ink-faint);}
+.hzl-rank{text-align:right;line-height:1.1;}
+.hzl-rank b{display:block;font-family:var(--hz-display),serif;font-size:30px;color:var(--lc);}
+.hzl-rank span{font-size:13px;color:var(--ink-faint);}
+.hzl-pill{display:inline-block;margin-top:10px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#1a1035;background:var(--lc);}
+.hzl-cat{margin-top:8px;font-size:17px;color:var(--ink);}
+.hzl-line{margin-top:8px;font-size:16px;color:var(--ink-soft);}
+.hzl-line b{color:#fff4d6;font-weight:600;}

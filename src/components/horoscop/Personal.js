@@ -4,6 +4,7 @@ import Constellation from './Constellation'
 import Watchouts from './Watchouts'
 import Relation, { firstName, genderOf, Hearts } from './Relation'
 import Today from './Today'
+import Noroc2027 from './Noroc2027'
 import { BIRTHDAY_IDEAS, birthdayIn, siblings } from '@/lib/horoscopKids'
 import { forPair } from '@/lib/horoscopCompat'
 import { MONTHS_RO, formatRange } from '@/lib/horoscop'
@@ -171,6 +172,8 @@ export default function Personal({ month, entries, profiles, query }) {
           </section>
         )
       })()}
+
+      <Noroc2027 people={[me, ...family].map(p => ({ id: p.id, birth_date: p.birth_date, label: p.id === me.id ? 'Tu' : firstName(p.name) }))} />
 
       {month && family.length > 0 && (
         <Watchouts items={month.watchouts || []} month={month.month} family={famSigns}
