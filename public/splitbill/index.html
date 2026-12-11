@@ -133,7 +133,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .stepper button.half{font-size:13px;width:34px;height:34px;background:#fff;border:1.5px solid var(--rose-mid)}
 .stepper button:disabled{opacity:.3}
 .stepper .sv{min-width:30px;text-align:center;font-size:17px;font-weight:800;color:var(--rose)}
-.me-total{position:sticky;bottom:0;margin:12px -14px 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--rose-light);border-top:2px solid var(--rose);display:flex;justify-content:space-between;font-weight:800;color:var(--rose);font-size:15px;z-index:5}
+.me-total{position:sticky;bottom:0;margin:12px -14px 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--rose-light);border-top:2px solid var(--rose);z-index:5}
+.me-total-row{display:flex;justify-content:space-between;font-weight:800;color:var(--rose);font-size:15px}
+.me-pay{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:var(--text-med)}
+.me-pay .btn{flex-shrink:0}
+.me-paid{margin-top:8px;font-size:13px;font-weight:700;color:#2f7a4f}
 .show-all{display:block;width:100%;margin:6px 0 0}
 .pcard{background:var(--surface);border-radius:var(--r);padding:13px 15px;margin-bottom:10px;border:1.5px solid var(--border);box-shadow:var(--shadow)}
 .pcard-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
@@ -628,7 +632,18 @@ function vAssignPerson(o) {
     <div style="font-size:12px;color:var(--text-med);margin-bottom:10px;line-height:1.5">Apasă <b>+</b> pentru fiecare bucată consumată, <b>½</b> dacă ai consumat jumătate dintr-o bucată.<br>⭐ conturat = ce ai luat tu · <span style="background:#d3f0dd;padding:0 4px;border-radius:4px">verde</span> = alocat complet · <span style="background:#fbd3d3;padding:0 4px;border-radius:4px">roșu</span> = alocat mai mult decât pe bon</div>
     ${normal.map(card).join('')}
     ${info.length?`<div style="font-size:12px;color:var(--text-light);margin-top:12px">${info.map(i=>`💝 ${esc(i.produs)}: ${i.prop?'se calculează automat proporțional din ce ai consumat':'împărțit egal la toți'}`).join('<br>')}</div>`:''}
-    <div class="me-total"><span>Total ${esc(me)}${info.length?' (cu bacșiș)':''}</span><span>${lei(myTotal)}</span></div></div>`;
+    <div class="me-total"><div class="me-total-row"><span>Total ${esc(me)}${info.length?' (cu bacșiș)':''}</span><span>${lei(myTotal)}</span></div>${vMePay(o,me)}</div></div>`;
+}
+// Sub total: cui transferă și butonul „Am achitat” (salvează în transfers, ca în Sumar)
+function vMePay(o,me) {
+  if(!o.platitor) return '';
+  const s=calcSummary(o)[me]; if(!s) return '';
+  if(me===o.platitor) return `<div class="me-paid" style="color:var(--text-med)">💳 Tu ai plătit bonul${s.sold<-0.5?` · mai ai de primit ${lei(-s.sold)}`:''}</div>`;
+  if(s.sold>0.5) return `<div class="me-pay"><span>Transferă-i <b>${esc(o.platitor)}</b> ${s.transferat>0?'restul de ':''}<b>${lei(s.sold)}</b></span>
+    <button class="btn btn-p btn-sm" data-a="me-paid">✓ Am achitat</button></div>`;
+  if(s.transferat>0) return `<div class="me-pay"><span class="me-paid" style="margin:0">✓ Ai achitat ${lei(s.transferat)} către ${esc(o.platitor)}</span>
+    <button class="me-link" data-a="me-unpaid">Anulează</button></div>`;
+  return '';
 }
 
 function vAssignTable(o) {
@@ -773,7 +788,15 @@ document.addEventListener('click', e => {
   if(a==='amode'){lsSet('sb_amode',el.dataset.m);render();return;}
   if(a==='me'&&o){lsSet('sb_me_'+o.id,el.dataset.p);S.showAll=false;render();window.scrollTo(0,0);return;}
   if(a==='me-change'&&o){lsSet('sb_me_'+o.id,null);render();window.scrollTo(0,0);return;}
-  if(a==='show-all'){S.showAll=!S.showAll;render();return;}
+  if(a==='me-paid'&&o){
+    const me=meOf(o),s=me&&calcSummary(o)[me]; if(!s)return;
+    send(o,{t:'transfer',p:me,v:Math.round(s.total*100)/100});
+    toast('✓ Marcat ca achitat');const y=window.scrollY;render();window.scrollTo(0,y);return;
+  }
+  if(a==='me-unpaid'&&o){
+    const me=meOf(o); if(!me)return;
+    send(o,{t:'transfer',p:me,v:0});const y=window.scrollY;render();window.scrollTo(0,y);return;
+  }
   if(a==='step'&&o){
     const me=meOf(o),it=(o.items||[]).find(x=>x.id===el.dataset.item); if(!me||!it)return;
     const curV=parseFloat(allocOf(o,it)[me])||0,d=parseFloat(el.dataset.d);
