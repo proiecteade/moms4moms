@@ -625,7 +625,7 @@ function vAssignPerson(o) {
   return `<div class="page" style="padding-top:12px;padding-bottom:0">
     <div class="me-bar"><div><div style="font-size:12px;color:var(--text-light)">Aloci pentru</div><div class="me-name">${esc(me)}</div></div>
       <button class="me-link" data-a="me-change">Schimbă persoana</button></div>
-    <div style="font-size:12px;color:var(--text-med);margin-bottom:10px;line-height:1.5">Apasă <b>+</b> pentru fiecare bucată consumată, <b>½</b> dacă ați împărțit-o.<br>⭐ conturat = ce ai luat tu · <span style="background:#d3f0dd;padding:0 4px;border-radius:4px">verde</span> = alocat complet · <span style="background:#fbd3d3;padding:0 4px;border-radius:4px">roșu</span> = alocat mai mult decât pe bon</div>
+    <div style="font-size:12px;color:var(--text-med);margin-bottom:10px;line-height:1.5">Apasă <b>+</b> pentru fiecare bucată consumată, <b>½</b> dacă ai consumat jumătate dintr-o bucată.<br>⭐ conturat = ce ai luat tu · <span style="background:#d3f0dd;padding:0 4px;border-radius:4px">verde</span> = alocat complet · <span style="background:#fbd3d3;padding:0 4px;border-radius:4px">roșu</span> = alocat mai mult decât pe bon</div>
     ${normal.map(card).join('')}
     ${info.length?`<div style="font-size:12px;color:var(--text-light);margin-top:12px">${info.map(i=>`💝 ${esc(i.produs)}: ${i.prop?'se calculează automat din ce ai consumat':'împărțit egal la toți'}`).join('<br>')}</div>`:''}
     <div class="me-total"><span>Total ${esc(me)}${info.length?' (cu bacșiș)':''}</span><span>${lei(myTotal)}</span></div></div>`;
