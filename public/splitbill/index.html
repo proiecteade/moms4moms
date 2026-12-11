@@ -613,7 +613,7 @@ function vAssignPerson(o) {
   const card=item=>{
     const a=allocOf(o,item),mine=parseFloat(a[me])||0;
     const done=ppl.reduce((s,p)=>s+(parseFloat(a[p])||0),0),rem=Math.round(((item.qty||0)-done)*100)/100;
-    const others=ppl.filter(p=>p!==me&&parseFloat(a[p])>0).map(p=>p+(parseFloat(a[p])!==1?' ('+fmtQty(a[p])+')':''));
+    const others=[me,...ppl.filter(p=>p!==me)].filter(p=>parseFloat(a[p])>0).map(p=>p+(parseFloat(a[p])!==1?' ('+fmtQty(a[p])+')':''));
     const st=rem>0.01?`<b>mai sunt ${fmtQty(rem)} din ${fmtQty(item.qty)}</b>`:rem<-0.01?`<b>⚠️ alocate ${fmtQty(-rem)} în plus</b>`:`<span class="ok">✓ toate alocate</span>`;
     const cls=(rem<-0.01?' over':rem<=0.01?' done':'')+(mine>0?' mine':'');
     return `<div class="pitem${cls}"><div class="pitem-info">
