@@ -614,7 +614,7 @@ function vAssignPerson(o) {
     const cls=(rem<-0.01?' over':rem<=0.01?' done':'')+(mine>0?' mine':'');
     return `<div class="pitem${cls}"><div class="pitem-info">
       <div class="pitem-name">${esc(item.produs)}</div>
-      <div class="pitem-sub">${lei(item.pret)}/buc · ${st}${others.length?`<br>Au mai luat: ${esc(others.join(', '))}`:''}</div></div>
+      <div class="pitem-sub">${lei(item.pret)}/buc · ${st}${others.length?`<br>${others.length>1?'Au consumat':'A consumat'}: ${esc(others.join(', '))}`:''}</div></div>
       <div class="stepper">
         <button data-a="step" data-item="${item.id}" data-d="-1" ${mine>0?'':'disabled'} aria-label="Mai puțin">−</button>
         <span class="sv">${mine?fmtQty(mine):'0'}</span>
@@ -627,7 +627,7 @@ function vAssignPerson(o) {
       <button class="me-link" data-a="me-change">Schimbă persoana</button></div>
     <div style="font-size:12px;color:var(--text-med);margin-bottom:10px;line-height:1.5">Apasă <b>+</b> pentru fiecare bucată consumată, <b>½</b> dacă ai consumat jumătate dintr-o bucată.<br>⭐ conturat = ce ai luat tu · <span style="background:#d3f0dd;padding:0 4px;border-radius:4px">verde</span> = alocat complet · <span style="background:#fbd3d3;padding:0 4px;border-radius:4px">roșu</span> = alocat mai mult decât pe bon</div>
     ${normal.map(card).join('')}
-    ${info.length?`<div style="font-size:12px;color:var(--text-light);margin-top:12px">${info.map(i=>`💝 ${esc(i.produs)}: ${i.prop?'se calculează automat din ce ai consumat':'împărțit egal la toți'}`).join('<br>')}</div>`:''}
+    ${info.length?`<div style="font-size:12px;color:var(--text-light);margin-top:12px">${info.map(i=>`💝 ${esc(i.produs)}: ${i.prop?'se calculează automat proporțional din ce ai consumat':'împărțit egal la toți'}`).join('<br>')}</div>`:''}
     <div class="me-total"><span>Total ${esc(me)}${info.length?' (cu bacșiș)':''}</span><span>${lei(myTotal)}</span></div></div>`;
 }
 
