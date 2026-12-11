@@ -108,6 +108,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .atbl-input.filled{background:var(--rose-light);border-color:var(--rose);font-weight:700;color:var(--rose)}
 .atbl tfoot td{background:var(--rose-light);font-weight:800;color:var(--rose);font-size:11px;padding:7px 4px;border-top:2px solid var(--rose)}
 .atbl tfoot td.name-col{background:var(--rose-light)}
+.amode{display:flex;gap:6px;padding:10px 14px 0}
+.amode button{flex:1;padding:9px 8px;border-radius:20px;border:1.5px solid var(--border);background:#fff;color:var(--text-med);font-size:13px;font-weight:700;cursor:pointer}
+.amode button.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.me-pick{display:flex;flex-wrap:wrap;gap:8px}
+.me-pick button{padding:10px 14px;border-radius:22px;border:1.5px solid var(--rose-mid);background:#fff;color:var(--rose);font-size:14px;font-weight:700;cursor:pointer}
+.me-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.me-name{font-size:16px;font-weight:800;color:var(--rose)}
+.me-link{background:none;border:none;color:var(--text-med);font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0}
+.pitem{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:8px}
+.pitem.mine{border-color:var(--rose);background:var(--rose-pale)}
+.pitem-info{flex:1;min-width:0}
+.pitem-name{font-size:14px;font-weight:700;color:var(--text);line-height:1.25}
+.pitem-sub{font-size:12px;color:var(--text-light);margin-top:3px}
+.pitem-sub b{color:var(--warn)}
+.pitem-sub .ok{color:var(--green);font-weight:700}
+.stepper{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.stepper button{width:38px;height:38px;border-radius:50%;border:none;font-size:20px;font-weight:800;cursor:pointer;background:var(--rose-light);color:var(--rose);display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.stepper button.half{font-size:13px;width:34px;height:34px;background:#fff;border:1.5px solid var(--rose-mid)}
+.stepper button:disabled{opacity:.3}
+.stepper .sv{min-width:30px;text-align:center;font-size:17px;font-weight:800;color:var(--rose)}
+.me-total{position:sticky;bottom:0;margin:12px -14px 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--rose-light);border-top:2px solid var(--rose);display:flex;justify-content:space-between;font-weight:800;color:var(--rose);font-size:15px;z-index:5}
+.show-all{display:block;width:100%;margin:6px 0 0}
 .pcard{background:var(--surface);border-radius:var(--r);padding:13px 15px;margin-bottom:10px;border:1.5px solid var(--border);box-shadow:var(--shadow)}
 .pcard-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
 .pname{font-size:15px;font-weight:800}
@@ -163,7 +185,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <body>
 <div id="app"></div>
 <script>
-let S = { view:'home', tab:'items', id:null, modal:null, editId:null, ai:false, loading:true };
+let S = { view:'home', tab:'items', id:null, modal:null, editId:null, ai:false, loading:true, showAll:false };
+// Alocare: „Pe persoană” (implicit pe telefon) sau „Tabel” (implicit pe desktop); se ține minte pe dispozitiv
+const LSM={};
+function lsGet(k){ try{const v=localStorage.getItem(k); if(v!=null) return v;}catch(e){} return LSM[k]??null; }
+function lsSet(k,v){ if(v==null) delete LSM[k]; else LSM[k]=v; try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){} }
+function amode(){ return lsGet('sb_amode')||(window.innerWidth>=900?'table':'person'); }
+function meOf(o){ const m=lsGet('sb_me_'+o.id); return m&&(o.persoane||[]).includes(m)?m:null; }
 let DB = [];
 let PEOPLE = [];
 
@@ -262,7 +290,9 @@ function softRender() {
   const ae=document.activeElement;
   if(S.modal||S.ai||(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))) return;
   const w=document.querySelector('.atbl-wrap'),sl=w?.scrollLeft,st=w?.scrollTop;
+  const wy=window.scrollY;
   render();
+  window.scrollTo(0,wy);
   const w2=document.querySelector('.atbl-wrap'); if(w&&w2){w2.scrollLeft=sl;w2.scrollTop=st;}
 }
 function stable(v) {
@@ -555,6 +585,51 @@ function vItems(o) {
 }
 
 function vAssign(o) {
+  const items=o.items||[],ppl=o.persoane||[];
+  if(!items.length||!ppl.length) return vAssignTable(o);
+  const mode=amode();
+  const sw=`<div class="amode"><button class="${mode==='person'?'on':''}" data-a="amode" data-m="person">👤 Pe persoană</button><button class="${mode==='table'?'on':''}" data-a="amode" data-m="table">▦ Tabel</button></div>`;
+  return sw+(mode==='person'?vAssignPerson(o):vAssignTable(o));
+}
+
+function vAssignPerson(o) {
+  const items=o.items||[],ppl=sortPeople(o.persoane||[],o.platitor),me=meOf(o);
+  if(!me) return `<div class="page"><div class="card"><div class="card-ttl">Cine ești?</div>
+    <div style="font-size:13px;color:var(--text-med);margin-bottom:12px">Alege-ți numele și apoi bifezi doar ce ai consumat tu.</div>
+    <div class="me-pick">${ppl.map(p=>`<button data-a="me" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div></div>`;
+  let myTotal=0;
+  items.forEach(item=>{const a=allocOf(o,item);myTotal+=(parseFloat(a[me])||0)*priceOf(o,item);});
+  const normal=items.filter(i=>!i.tip&&!i.autoSplit&&!i.prop);
+  const info=items.filter(i=>i.tip||i.autoSplit||i.prop);
+  const card=item=>{
+    const a=allocOf(o,item),mine=parseFloat(a[me])||0;
+    const done=ppl.reduce((s,p)=>s+(parseFloat(a[p])||0),0),rem=Math.round(((item.qty||0)-done)*100)/100;
+    const others=ppl.filter(p=>p!==me&&parseFloat(a[p])>0).map(p=>p+(parseFloat(a[p])!==1?' ('+fmtQty(a[p])+')':''));
+    const st=rem>0.01?`<b>mai sunt ${fmtQty(rem)} din ${fmtQty(item.qty)}</b>`:rem<-0.01?`<b>⚠️ alocate ${fmtQty(-rem)} în plus</b>`:`<span class="ok">✓ toate alocate</span>`;
+    return `<div class="pitem${mine>0?' mine':''}"><div class="pitem-info">
+      <div class="pitem-name">${esc(item.produs)}</div>
+      <div class="pitem-sub">${lei(item.pret)}/buc · ${st}${others.length?`<br>Au mai luat: ${esc(others.join(', '))}`:''}</div></div>
+      <div class="stepper">
+        <button data-a="step" data-item="${item.id}" data-d="-1" ${mine>0?'':'disabled'} aria-label="Mai puțin">−</button>
+        <span class="sv">${mine?fmtQty(mine):'0'}</span>
+        <button data-a="step" data-item="${item.id}" data-d="1" aria-label="Încă una">+</button>
+        <button class="half" data-a="step" data-item="${item.id}" data-d="0.5" aria-label="Jumătate">½</button>
+      </div></div>`;
+  };
+  const isOpen=i=>{const a=allocOf(o,i);return (parseFloat(a[me])||0)>0||(i.qty||0)-ppl.reduce((s,p)=>s+(parseFloat(a[p])||0),0)>0.01;};
+  const shown=S.showAll?normal:normal.filter(isOpen);
+  const hidden=normal.length-shown.length;
+  return `<div class="page" style="padding-top:12px;padding-bottom:0">
+    <div class="me-bar"><div><div style="font-size:12px;color:var(--text-light)">Aloci pentru</div><div class="me-name">${esc(me)}</div></div>
+      <button class="me-link" data-a="me-change">Schimbă persoana</button></div>
+    <div style="font-size:12px;color:var(--text-med);margin-bottom:10px">Apasă <b>+</b> pentru fiecare bucată consumată, <b>½</b> dacă ați împărțit-o.${S.showAll?'':' Produsele deja alocate complet altora sunt ascunse.'}</div>
+    ${shown.map(card).join('')||'<div class="empty" style="padding:20px 0"><div class="empty-ttl">Totul e alocat 🎉</div></div>'}
+    ${hidden>0||S.showAll?`<button class="btn btn-g btn-sm show-all" data-a="show-all">${S.showAll?'Ascunde ce e alocat complet':`Arată toate produsele (${hidden} ascunse)`}</button>`:''}
+    ${info.length?`<div style="font-size:12px;color:var(--text-light);margin-top:12px">${info.map(i=>`💝 ${esc(i.produs)}: ${i.prop?'se calculează automat din ce ai consumat':'împărțit egal la toți'}`).join('<br>')}</div>`:''}
+    <div class="me-total"><span>Total ${esc(me)}${info.length?' (cu bacșiș)':''}</span><span>${lei(myTotal)}</span></div></div>`;
+}
+
+function vAssignTable(o) {
   const items=o.items||[],ppl=sortPeople(o.persoane||[],o.platitor);
   if(!items.length) return `<div class="page"><div class="empty"><div class="empty-icon">📋</div><div class="empty-ttl">Adaugă produse mai întâi</div></div></div>`;
   if(!ppl.length) return `<div class="page"><div class="empty"><div class="empty-icon">👥</div><div class="empty-ttl">Adaugă participante în Setări</div><button class="btn btn-p" data-a="edit-setup" style="margin-top:14px">✏️ Editează</button></div></div>`;
@@ -693,6 +768,17 @@ document.addEventListener('click', e => {
   }
   if(a==='open'){openOuting(el.dataset.id);return;}
   if(a==='tab'){S.tab=el.dataset.tab;render();return;}
+  if(a==='amode'){lsSet('sb_amode',el.dataset.m);render();return;}
+  if(a==='me'&&o){lsSet('sb_me_'+o.id,el.dataset.p);S.showAll=false;render();window.scrollTo(0,0);return;}
+  if(a==='me-change'&&o){lsSet('sb_me_'+o.id,null);render();window.scrollTo(0,0);return;}
+  if(a==='show-all'){S.showAll=!S.showAll;render();return;}
+  if(a==='step'&&o){
+    const me=meOf(o),it=(o.items||[]).find(x=>x.id===el.dataset.item); if(!me||!it)return;
+    const curV=parseFloat(allocOf(o,it)[me])||0,d=parseFloat(el.dataset.d);
+    const v=Math.max(0,Math.round((curV+d)*100)/100);
+    setAlloc(o,it.id,me,v);
+    const y=window.scrollY; render(); window.scrollTo(0,y); return;
+  }
   if(a==='edit-setup'){S.view='setup';render();return;}
   if(a==='add-person'||a==='pick-person'){
     if(!o)return; const inp=document.getElementById('new-p');
