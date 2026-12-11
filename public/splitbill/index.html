@@ -639,7 +639,7 @@ function vMePay(o,me) {
   if(!o.platitor) return '';
   const s=calcSummary(o)[me]; if(!s) return '';
   if(me===o.platitor) return `<div class="me-paid" style="color:var(--text-med)">💳 Tu ai plătit bonul${s.sold<-0.5?` · mai ai de primit ${lei(-s.sold)}`:''}</div>`;
-  if(s.sold>0.5) return `<div class="me-pay"><span>Transferă-i <b>${esc(o.platitor)}</b> ${s.transferat>0?'restul de ':''}<b>${lei(s.sold)}</b></span>
+  if(s.sold>0.5) return `<div class="me-pay"><span>Transferă ${s.transferat>0?'restul de ':''}<b>${lei(s.sold)}</b> către <b>${esc(o.platitor)}</b></span>
     <button class="btn btn-p btn-sm" data-a="me-paid">✓ Am achitat</button></div>`;
   if(s.transferat>0) return `<div class="me-pay"><span class="me-paid" style="margin:0">✓ Ai achitat ${lei(s.transferat)} către ${esc(o.platitor)}</span>
     <button class="me-link" data-a="me-unpaid">Anulează</button></div>`;
