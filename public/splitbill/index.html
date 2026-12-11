@@ -429,10 +429,19 @@ async function newOuting() {
   const o={id:uid(),name:'',date:new Date().toISOString().slice(0,10),platitor:'',persoane:[],items:[],alloc:{},totalBon:null,poza:null,transfers:{}};
   try { await api('',{method:'POST',body:JSON.stringify({id:o.id,data:toData(o)})}); }
   catch(e){ toast('⚠️ Nu am putut crea ieșirea'); return; }
-  DB.unshift(o); S.id=o.id; S.view='setup'; S.tab='items'; render();
+  DB.unshift(o); S.id=o.id; S.view='setup'; S.tab='items'; setHash(o.id); render();
+}
+// Link pentru fiecare ieșire: /splitbill#<id>
+function setHash(id) { try{ history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:'')); }catch(e){} }
+function outingLink(o) { return location.origin+location.pathname+'#'+o.id; }
+async function shareOuting(o) {
+  const url=outingLink(o),title=`Bon ${o.name||''}`.trim();
+  if(navigator.share){ try{ await navigator.share({title,text:`${title}: alege ce ai consumat`,url}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(url); toast('🔗 Link copiat'); }
+  catch(e){ prompt('Copiază linkul:',url); }
 }
 async function openOuting(id) {
-  S.id=id; S.view='outing'; S.tab='items'; render();
+  S.id=id; S.view='outing'; S.tab='assign'; setHash(id); render();
   try {
     const fresh=fromRow(await api('/'+id));
     (QUEUE[id]||[]).forEach(op=>applyOp(fresh,op));
@@ -442,7 +451,7 @@ async function openOuting(id) {
   } catch(e){ toast('⚠️ Nu am putut încărca ieșirea'); }
 }
 async function goHome() {
-  S.view='home'; S.id=null; S.modal=null; render();
+  S.view='home'; S.id=null; S.modal=null; setHash(null); render();
   await load(); if(S.view==='home') render();
 }
 function readSetup(o) {
@@ -539,10 +548,11 @@ function vOuting() {
     <button class="hdr-back" data-a="home">←</button>
     <div style="flex:1"><div class="hdr-title">${esc(o.name||'Ieșire')}</div>
     <div class="hdr-sub">${fmtDate(o.date)} · ${(o.persoane||[]).length} persoane · ${esc(o.platitor||'?')} a plătit</div></div>
+    <button class="btn btn-s btn-sm" data-a="share" style="font-size:12px;padding:6px 10px" aria-label="Trimite linkul">🔗</button>
     <button class="btn btn-s btn-sm" data-a="edit-setup" style="font-size:12px;padding:6px 10px">✏️</button></div></div>
     <div class="tabs">
-      <button class="tab ${S.tab==='items'?'on':''}" data-a="tab" data-tab="items"><span class="tab-icon">📋</span>Produse</button>
       <button class="tab ${S.tab==='assign'?'on':''}" data-a="tab" data-tab="assign"><span class="tab-icon">👥</span>Alocare${ua>0?`<span class="badge-tab">${ua}</span>`:''}</button>
+      <button class="tab ${S.tab==='items'?'on':''}" data-a="tab" data-tab="items"><span class="tab-icon">📋</span>Produse</button>
       <button class="tab ${S.tab==='summary'?'on':''}" data-a="tab" data-tab="summary"><span class="tab-icon">💰</span>Sumar</button>
     </div></div>`;
   let body='';
@@ -613,7 +623,7 @@ function vAssignPerson(o) {
   const card=item=>{
     const a=allocOf(o,item),mine=parseFloat(a[me])||0;
     const done=ppl.reduce((s,p)=>s+(parseFloat(a[p])||0),0),rem=Math.round(((item.qty||0)-done)*100)/100;
-    const others=[me,...ppl.filter(p=>p!==me)].filter(p=>parseFloat(a[p])>0).map(p=>p+(parseFloat(a[p])!==1?' ('+fmtQty(a[p])+')':''));
+    const others=[me,...ppl.filter(p=>p!==me)].filter(p=>parseFloat(a[p])>0).map(p=>p+' ('+fmtQty(a[p])+')');
     const st=rem>0.01?`<b>mai sunt ${fmtQty(rem)} din ${fmtQty(item.qty)}</b>`:rem<-0.01?`<b>⚠️ alocate ${fmtQty(-rem)} în plus</b>`:`<span class="ok">✓ toate alocate</span>`;
     const cls=(rem<-0.01?' over':rem<=0.01?' done':'')+(mine>0?' mine':'');
     return `<div class="pitem${cls}"><div class="pitem-info">
@@ -778,6 +788,7 @@ document.addEventListener('click', e => {
   const a=el.dataset.a,o=cur();
   if(a==='new'){newOuting();return;}
   if(a==='home'){goHome();return;}
+  if(a==='share'&&o){shareOuting(o);return;}
   if(a==='del'){
     e.stopPropagation();if(!confirm('Ștergi această ieșire pentru toată lumea?'))return;
     const id=el.dataset.id;DB=DB.filter(x=>x.id!==id);render();
@@ -917,7 +928,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&S.modal){S.modal=null;S.editId=null;render();}
 });
 
-render();loadPeople();load().then(()=>{ if(S.view==='home') render(); });
+const startId=(location.hash||'').slice(1);
+if(startId&&/^[a-z0-9]{6,40}$/i.test(startId)){ loadPeople(); openOuting(startId); load(); }
+else { render();loadPeople();load().then(()=>{ if(S.view==='home') render(); }); }
+window.addEventListener('hashchange',()=>{ const h=(location.hash||'').slice(1); if(h&&h!==S.id) openOuting(h); });
 </script>
 </body>
 </html>
