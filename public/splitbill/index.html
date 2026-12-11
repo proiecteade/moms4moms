@@ -117,12 +117,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .me-name{font-size:16px;font-weight:800;color:var(--rose)}
 .me-link{background:none;border:none;color:var(--text-med);font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0}
 .pitem{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:8px}
-.pitem.mine{border-color:var(--rose);background:var(--rose-pale)}
+.pitem.done{background:#d3f0dd;border-color:var(--green)}
+.pitem.over{background:#fbd3d3;border-color:var(--red)}
+.pitem.mine{box-shadow:0 0 0 3px var(--rose);border-color:var(--rose)}
+.pitem.mine .sv{background:var(--rose);color:#fff;border-radius:16px;padding:4px 8px}
+.pitem.mine .pitem-name::before{content:'⭐ '}
+.pitem.over .pitem-sub b{color:var(--red)}
 .pitem-info{flex:1;min-width:0}
 .pitem-name{font-size:14px;font-weight:700;color:var(--text);line-height:1.25}
 .pitem-sub{font-size:12px;color:var(--text-light);margin-top:3px}
 .pitem-sub b{color:var(--warn)}
-.pitem-sub .ok{color:var(--green);font-weight:700}
+.pitem-sub .ok{color:#2f7a4f;font-weight:700}
 .stepper{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .stepper button{width:38px;height:38px;border-radius:50%;border:none;font-size:20px;font-weight:800;cursor:pointer;background:var(--rose-light);color:var(--rose);display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 .stepper button.half{font-size:13px;width:34px;height:34px;background:#fff;border:1.5px solid var(--rose-mid)}
@@ -606,7 +611,8 @@ function vAssignPerson(o) {
     const done=ppl.reduce((s,p)=>s+(parseFloat(a[p])||0),0),rem=Math.round(((item.qty||0)-done)*100)/100;
     const others=ppl.filter(p=>p!==me&&parseFloat(a[p])>0).map(p=>p+(parseFloat(a[p])!==1?' ('+fmtQty(a[p])+')':''));
     const st=rem>0.01?`<b>mai sunt ${fmtQty(rem)} din ${fmtQty(item.qty)}</b>`:rem<-0.01?`<b>⚠️ alocate ${fmtQty(-rem)} în plus</b>`:`<span class="ok">✓ toate alocate</span>`;
-    return `<div class="pitem${mine>0?' mine':''}"><div class="pitem-info">
+    const cls=(rem<-0.01?' over':rem<=0.01?' done':'')+(mine>0?' mine':'');
+    return `<div class="pitem${cls}"><div class="pitem-info">
       <div class="pitem-name">${esc(item.produs)}</div>
       <div class="pitem-sub">${lei(item.pret)}/buc · ${st}${others.length?`<br>Au mai luat: ${esc(others.join(', '))}`:''}</div></div>
       <div class="stepper">
@@ -616,15 +622,11 @@ function vAssignPerson(o) {
         <button class="half" data-a="step" data-item="${item.id}" data-d="0.5" aria-label="Jumătate">½</button>
       </div></div>`;
   };
-  const isOpen=i=>{const a=allocOf(o,i);return (parseFloat(a[me])||0)>0||(i.qty||0)-ppl.reduce((s,p)=>s+(parseFloat(a[p])||0),0)>0.01;};
-  const shown=S.showAll?normal:normal.filter(isOpen);
-  const hidden=normal.length-shown.length;
   return `<div class="page" style="padding-top:12px;padding-bottom:0">
     <div class="me-bar"><div><div style="font-size:12px;color:var(--text-light)">Aloci pentru</div><div class="me-name">${esc(me)}</div></div>
       <button class="me-link" data-a="me-change">Schimbă persoana</button></div>
-    <div style="font-size:12px;color:var(--text-med);margin-bottom:10px">Apasă <b>+</b> pentru fiecare bucată consumată, <b>½</b> dacă ați împărțit-o.${S.showAll?'':' Produsele deja alocate complet altora sunt ascunse.'}</div>
-    ${shown.map(card).join('')||'<div class="empty" style="padding:20px 0"><div class="empty-ttl">Totul e alocat 🎉</div></div>'}
-    ${hidden>0||S.showAll?`<button class="btn btn-g btn-sm show-all" data-a="show-all">${S.showAll?'Ascunde ce e alocat complet':`Arată toate produsele (${hidden} ascunse)`}</button>`:''}
+    <div style="font-size:12px;color:var(--text-med);margin-bottom:10px;line-height:1.5">Apasă <b>+</b> pentru fiecare bucată consumată, <b>½</b> dacă ați împărțit-o.<br>⭐ conturat = ce ai luat tu · <span style="background:#d3f0dd;padding:0 4px;border-radius:4px">verde</span> = alocat complet · <span style="background:#fbd3d3;padding:0 4px;border-radius:4px">roșu</span> = alocat mai mult decât pe bon</div>
+    ${normal.map(card).join('')}
     ${info.length?`<div style="font-size:12px;color:var(--text-light);margin-top:12px">${info.map(i=>`💝 ${esc(i.produs)}: ${i.prop?'se calculează automat din ce ai consumat':'împărțit egal la toți'}`).join('<br>')}</div>`:''}
     <div class="me-total"><span>Total ${esc(me)}${info.length?' (cu bacșiș)':''}</span><span>${lei(myTotal)}</span></div></div>`;
 }
