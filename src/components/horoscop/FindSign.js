@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { signForDate, MONTHS_RO } from '@/lib/horoscop'
 
-export default function FindSign({ query = '' }) {
+export default function FindSign({ query = '', base = '/horoscop/' }) {
   const router = useRouter()
   const [day, setDay] = useState('')
   const [month, setMonth] = useState('')
@@ -14,7 +14,7 @@ export default function FindSign({ query = '' }) {
     const d = Number(day), m = Number(month)
     if (!d || !m || d > new Date(2024, m, 0).getDate()) { setErr('Alege ziua și luna nașterii.'); return }
     const s = signForDate(m, d)
-    if (s) router.push(`/horoscop/${s.slug}${query}`)
+    if (s) router.push(`${base}${s.slug}${query}`)
   }
 
   return (

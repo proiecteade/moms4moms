@@ -70,3 +70,8 @@
 - Calcul propriu, inspirat de japaneseluckcalendar.com (numerologie + Patru Piloni), cu scoruri și texte scrise de noi; nu copiem clasamentul lor, deci locurile pot diferi.
 - Locurile #1–366 sunt preluate exact de pe japaneseluckcalendar.com (tabelul RANKS din cod, transcris pe 02/12/2026 și verificat: 366 de locuri unice). Categorii după culorile lor: 1–10 Top 10, 11–100 Foarte norocoasă, 101–199 Norocoasă, 200–299 Echilibrată, 300–356 Ia-o ușor, 357–366 Cu grijă. Textele despre cifra anului și luna nașterii sunt ale noastre.
 - Cod: `src/lib/noroc2027.js`, `src/components/horoscop/Noroc2027.js` (pagina personală + pagina fiecărui membru), `Noroc2027Finder.js` (pagina publică, cu alegere zi/lună).
+
+## Horoscopul anului 2027 (/horoscop/2027)
+- Texte fixe (nu în Supabase), în `src/lib/horoscop2027.js`: `YEAR_INTRO`, `YEAR_PERIODS` (marile momente pentru toți), `YEAR_SIGNS` (pe zodie), `YEAR_DAYS`.
+- Sursa: previziunile anuale Cafe Astrology (citite pe 18/12/2026), rezumate în cuvintele noastre; sursa nu apare pe site. Doar datele date de sursă.
+- Pagini: `src/app/horoscop/2027/page.js` și `src/app/horoscop/2027/[zodie]/page.js`.

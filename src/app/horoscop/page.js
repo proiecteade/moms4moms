@@ -80,6 +80,7 @@ export default async function HoroscopPage({ searchParams }) {
         <div className="hz-hero-actions">
           <a href="#zodii" className="hz-btn">Alege-ți zodia ✦</a>
           <a href="#atentie" className="hz-btn hz-btn-ghost">Ce e valabil pentru toți</a>
+          <Link href="/horoscop/2027" className="hz-btn hz-btn-ghost">Horoscopul anului 2027 ✨</Link>
         </div>
         <NextMonthBanner archive={archive} shown={month.month} current={cur} extra={user ? '&toate=1' : ''} />
         <Today items={month.watchouts || []} />

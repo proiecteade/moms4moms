@@ -88,6 +88,8 @@ export default async function ZodiePage({ params, searchParams }) {
 
       {month && <Watchouts items={month.watchouts || []} month={month.month} />}
 
+      <p className="hz-center"><Link href={`/horoscop/2027/${s.slug}`} className="hz-btn hz-btn-ghost">{s.name} în tot anul 2027 ✨</Link></p>
+
       <section className="hz-compat">
         <h2 className="hz-h3">Zodii compatibile</h2>
         <div className="hz-archive-list">

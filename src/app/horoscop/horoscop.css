@@ -365,3 +365,7 @@
 .hzl-cat{margin-top:8px;font-size:17px;color:var(--ink);}
 .hzl-line{margin-top:8px;font-size:16px;color:var(--ink-soft);}
 .hzl-line b{color:#fff4d6;font-weight:600;}
+
+/* /horoscop/2027 */
+.hz-lucky.hz-lucky-year{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.hz-lucky-year strong{font-size:17px;line-height:1.4;font-weight:500;}
