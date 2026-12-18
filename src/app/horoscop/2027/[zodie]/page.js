@@ -1,13 +1,12 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { SIGNS, SIGN_BY_SLUG, ELEMENTS, signDates } from '@/lib/horoscop'
+import { SIGNS, SIGN_BY_SLUG, ELEMENTS, signDates, g } from '@/lib/horoscop'
 import { YEAR_SIGNS, YEAR_DAYS } from '@/lib/horoscop2027'
 import Constellation from '@/components/horoscop/Constellation'
 import ShareButton from '@/components/horoscop/ShareButton'
+import Family2027, { loadFamily } from '@/components/horoscop/Family2027'
 
-export function generateStaticParams() {
-  return SIGNS.map(s => ({ zodie: s.slug }))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
   const { zodie } = await params
@@ -23,6 +22,8 @@ export default async function Zodie2027({ params }) {
   const e = YEAR_SIGNS[zodie]
   if (!s || !e) notFound()
   const el = ELEMENTS[s.element]
+  const fam = await loadFamily()
+  const hasFam = fam?.family?.length > 0
   const idx = SIGNS.indexOf(s)
   const prev = SIGNS[(idx + 11) % 12], next = SIGNS[(idx + 1) % 12]
   const panels = [
@@ -33,7 +34,7 @@ export default async function Zodie2027({ params }) {
     { icon: '♅', label: 'Surprize și schimbări (Uranus)', text: e.uranus },
     e.ruler && { icon: '✦', label: `Planeta ta: ${s.ruler}`, text: e.ruler },
     { icon: '✧', label: 'Tu ca mamă în 2027', text: e.moms, special: true },
-    { icon: '☺', label: `Copilul ${s.name} în 2027`, text: e.kid },
+    !hasFam && { icon: '☺', label: `Copilul ${s.name} în 2027`, text: g(e.kid, 'm') },
   ].filter(Boolean)
 
   return (
@@ -65,6 +66,8 @@ export default async function Zodie2027({ params }) {
           </article>
         ))}
       </div>
+
+      {hasFam && <Family2027 me={fam.me} family={fam.family} />}
 
       <section className="hz-lucky hz-lucky-year">
         <div><span>Lunile bune</span><strong>{e.best}</strong></div>

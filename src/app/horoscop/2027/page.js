@@ -1,8 +1,11 @@
 import Link from 'next/link'
-import { SIGNS, ELEMENTS, signDates } from '@/lib/horoscop'
+import { SIGNS, SIGN_BY_SLUG, ELEMENTS, signDates } from '@/lib/horoscop'
 import { YEAR_INTRO, YEAR_PERIODS, YEAR_SIGNS } from '@/lib/horoscop2027'
 import Constellation from '@/components/horoscop/Constellation'
 import FindSign from '@/components/horoscop/FindSign'
+import Family2027, { loadFamily } from '@/components/horoscop/Family2027'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'Horoscop 2027 pentru fiecare zodie | Moms4Moms',
@@ -10,7 +13,9 @@ export const metadata = {
   openGraph: { title: 'Horoscop 2027 pentru fiecare zodie | Moms4Moms', url: 'https://moms4moms.ro/horoscop/2027' },
 }
 
-export default function Horoscop2027() {
+export default async function Horoscop2027() {
+  const fam = await loadFamily()
+  const mySign = fam && SIGN_BY_SLUG[fam.me.sun_sign]
   return (
     <>
       <div className="hz-crumbs"><Link href="/horoscop">← Horoscopul lunii</Link></div>
@@ -21,11 +26,16 @@ export default function Horoscop2027() {
         <p className="hz-hero-title">{YEAR_INTRO.title}</p>
         <p className="hz-lead">{YEAR_INTRO.lead}</p>
         <div className="hz-hero-actions">
-          <a href="#zodii" className="hz-btn">Alege-ți zodia ✦</a>
+          {mySign
+            ? <Link href={`/horoscop/2027/${mySign.slug}`} className="hz-btn">Anul tău: {mySign.glyph} {mySign.name} ✦</Link>
+            : <a href="#zodii" className="hz-btn">Alege-ți zodia ✦</a>}
+          {fam?.family?.length > 0 && <a href="#familia" className="hz-btn hz-btn-ghost">Familia ta în 2027</a>}
           <a href="#anul" className="hz-btn hz-btn-ghost">Marile momente ale anului</a>
         </div>
         <FindSign base="/horoscop/2027/" />
       </section>
+
+      {fam && <Family2027 me={fam.me} family={fam.family} />}
 
       <section className="hz-signs" id="zodii">
         <div className="hz-section-head">
