@@ -1,0 +1,544 @@
+{
+  "month": "2027-01",
+  "title": "Luna pașilor mici și siguri",
+  "intro": "Ianuarie ne lasă să intrăm în an cu blândețe: Luna Nouă în Capricorn din 7 ianuarie e bună pentru un singur țel, ales cu grijă. Din 10 ianuarie Marte merge înapoi, așa că energia cere pauze, nu alergătură, iar ce e deja început are prioritate. La mijlocul lunii vin idei bune și schimbări line, apoi Luna Plină în Leu din 22 ianuarie ne aduce emoții calde și chef de joacă.",
+  "watchouts": [
+    {
+      "start": "2026-09-10",
+      "end": "2027-02-08",
+      "kind": "retro",
+      "level": "info",
+      "title": "Uranus retrograd în Gemeni",
+      "text": "Ultimele săptămâni în care schimbările lucrează mai mult pe dinăuntru. Bun pentru revizuit rutinele și timpul pe ecrane; hotărârile mari se limpezesc după 8 februarie.",
+      "signs": [
+        "gemeni",
+        "sagetator",
+        "fecioara",
+        "pesti"
+      ]
+    },
+    {
+      "start": "2026-11-05",
+      "end": "2027-01-09",
+      "kind": "shadow",
+      "level": "info",
+      "title": "Marte în Fecioară, înainte de retrogradare",
+      "text": "Energia scade treptat în primele zile ale anului. Strânge bradul, pune lucrurile la loc și încheie ce ai început, fără să deschizi fronturi noi.",
+      "signs": [
+        "fecioara",
+        "pesti",
+        "gemeni",
+        "sagetator"
+      ]
+    },
+    {
+      "start": "2026-12-13",
+      "end": "2027-04-13",
+      "kind": "retro",
+      "level": "info",
+      "title": "Jupiter retrograd în Leu",
+      "text": "Norocul lucrează pe dinăuntru: e timp de pregătit, nu de grăbit. Bun pentru recitit planurile mari și bugetul, mai puțin pentru promisiuni sau riscuri.",
+      "signs": [
+        "leu",
+        "varsator",
+        "taur",
+        "scorpion"
+      ]
+    },
+    {
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Soarele se întâlnește cu Mercur",
+      "text": "Anul începe cu minte limpede. O zi bună pentru o listă scurtă de dorințe și pentru o discuție liniștită despre ce vreți altfel în 2027.",
+      "signs": [
+        "capricorn",
+        "rac",
+        "fecioara",
+        "gemeni"
+      ]
+    },
+    {
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Jupiter în armonie cu Chiron",
+      "text": "O zi blândă, bună pentru o împăcare, o scuză sau o vorbă care ridică moralul cuiva drag.",
+      "signs": [
+        "leu",
+        "berbec",
+        "sagetator"
+      ]
+    },
+    {
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "kind": "aspect",
+      "level": "atentie",
+      "title": "Venus în tensiune cu Jupiter",
+      "text": "Tentația de a exagera: prea multe dulciuri, prea multe cumpărături, prea multe promisiuni. Bucură-te, dar lasă cheltuielile mari pentru altă zi.",
+      "signs": [
+        "scorpion",
+        "leu",
+        "taur",
+        "varsator"
+      ]
+    },
+    {
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "kind": "ingress",
+      "level": "bine",
+      "title": "Venus intră în Săgetător",
+      "text": "Până pe 3 februarie, relațiile devin mai jucăușe și mai deschise. Bun pentru ieșiri, râs, musafiri și planuri de vacanță.",
+      "signs": [
+        "sagetator",
+        "gemeni",
+        "leu",
+        "berbec"
+      ]
+    },
+    {
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "kind": "moon",
+      "level": "bine",
+      "title": "Lună Nouă în Capricorn (ora 22:24)",
+      "text": "Adevăratul „început de an”: bun pentru un obiectiv realist, împărțit în pași mici. Alege un singur obicei nou pentru familie, nu zece.",
+      "signs": [
+        "capricorn",
+        "rac",
+        "berbec",
+        "balanta"
+      ]
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "kind": "aspect",
+      "level": "atentie",
+      "title": "Venus față în față cu Uranus",
+      "text": "Planurile și dispozițiile se pot schimba din senin. Lasă loc de improvizație și nu lua personal un răspuns rece sau o întâlnire anulată.",
+      "signs": [
+        "sagetator",
+        "gemeni",
+        "taur",
+        "balanta"
+      ]
+    },
+    {
+      "start": "2027-01-10",
+      "end": "2027-04-01",
+      "kind": "retro",
+      "level": "atentie",
+      "title": "Marte retrograd, din Fecioară spre Leu",
+      "text": "Energia scade și lucrurile merg mai încet, iar nervii adunați ies mai ușor la suprafață. Nu forța începuturi mari: termină ce ai pe masă, odihnește-te și cere ajutor. Din 21 februarie, Marte se întoarce în Leu.",
+      "signs": [
+        "fecioara",
+        "berbec",
+        "scorpion",
+        "pesti",
+        "leu"
+      ]
+    },
+    {
+      "start": "2027-01-13",
+      "end": "2027-01-13",
+      "kind": "ingress",
+      "level": "info",
+      "title": "Mercur intră în Vărsător",
+      "text": "Mintea se deschide spre idei noi și soluții neobișnuite. Bun pentru discuții cu prietenii, jocuri de logică și întrebări ciudate de la copii.",
+      "signs": [
+        "varsator",
+        "gemeni",
+        "leu",
+        "fecioara"
+      ]
+    },
+    {
+      "start": "2027-01-14",
+      "end": "2027-01-14",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Mercur în armonie cu Uranus și Neptun",
+      "text": "Inspirație și idei care vin repede. O zi foarte bună pentru învățat, scris, povești și rezolvat altfel o problemă veche.",
+      "signs": [
+        "gemeni",
+        "varsator",
+        "berbec",
+        "fecioara"
+      ]
+    },
+    {
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Uranus în armonie cu Neptun",
+      "text": "Una dintre cele mai frumoase zile ale lunii: schimbările vin lin, iar seara, când Venus se înțelege bine cu Saturn, promisiunile sunt de încredere. Bun pentru un obicei nou sau o înțelegere serioasă.",
+      "signs": [
+        "gemeni",
+        "berbec",
+        "varsator",
+        "pesti",
+        "sagetator"
+      ]
+    },
+    {
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "kind": "aspect",
+      "level": "atentie",
+      "title": "Venus în tensiune cu Marte",
+      "text": "Ziua cu cele mai multe scântei: un fleac poate deveni ceartă, în cuplu sau între copii. Ia o pauză înainte să răspunzi și lasă subiectele grele pentru 18 ianuarie.",
+      "signs": [
+        "sagetator",
+        "fecioara",
+        "gemeni",
+        "pesti"
+      ]
+    },
+    {
+      "start": "2027-01-18",
+      "end": "2027-01-18",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Mercur în armonie cu Saturn",
+      "text": "Cap limpede și vorbe cumpătate. Zi bună pentru programări, acte, reguli de familie și reluat discuțiile rămase în aer.",
+      "signs": [
+        "varsator",
+        "berbec",
+        "fecioara",
+        "capricorn"
+      ]
+    },
+    {
+      "start": "2027-01-20",
+      "end": "2027-01-20",
+      "kind": "ingress",
+      "level": "energie",
+      "title": "Soarele intră în Vărsător (ora 09:29)",
+      "text": "Începe sezonul Vărsătorului: mai mult chef de prieteni, de nou și de libertate. Bun pentru activități în grup și pentru o regulă veche de regândit.",
+      "signs": [
+        "varsator",
+        "leu",
+        "taur",
+        "scorpion"
+      ]
+    },
+    {
+      "start": "2027-01-22",
+      "end": "2027-01-22",
+      "kind": "moon",
+      "level": "energie",
+      "title": "Lună Plină în Leu (ora 14:17)",
+      "text": "Emoții la vedere și nevoie de atenție, la mici și la mari. Soarele se înțelege bine cu Uranus și Neptun, așa că ziua poate fi și plină de inspirație. Laudă din inimă și păstrează seara liniștită.",
+      "signs": [
+        "leu",
+        "varsator",
+        "taur",
+        "scorpion"
+      ]
+    },
+    {
+      "start": "2027-01-25",
+      "end": "2027-01-25",
+      "kind": "aspect",
+      "level": "atentie",
+      "title": "Soarele se întâlnește cu Pluton",
+      "text": "O zi intensă, în care fiecare vrea să aibă controlul. Alege-ți bătăliile și evită ultimatumurile, mai ales cu cei mici.",
+      "signs": [
+        "varsator",
+        "leu",
+        "scorpion",
+        "taur"
+      ]
+    },
+    {
+      "start": "2027-01-25",
+      "end": "2027-02-08",
+      "kind": "shadow",
+      "level": "info",
+      "title": "Umbra lui Mercur",
+      "text": "Mercur se pregătește să meargă înapoi, din 9 februarie. Rezolvă din timp actele, înscrierile și programările și recitește mesajele importante înainte să le trimiți.",
+      "signs": [
+        "varsator",
+        "pesti",
+        "gemeni",
+        "fecioara"
+      ]
+    },
+    {
+      "start": "2027-01-27",
+      "end": "2027-01-27",
+      "kind": "aspect",
+      "level": "atentie",
+      "title": "Mercur față în față cu Jupiter",
+      "text": "Se vorbește mult și se promite și mai mult. Verifică detaliile și nu spune „da” la tot, mai ales la cheltuieli sau la activități noi.",
+      "signs": [
+        "varsator",
+        "leu",
+        "gemeni",
+        "sagetator"
+      ]
+    },
+    {
+      "start": "2027-01-29",
+      "end": "2027-01-29",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Venus în armonie cu Jupiter",
+      "text": "Cea mai caldă zi a lunii: generozitate, bună dispoziție și chef de oameni dragi. Bună pentru o ieșire, o seară în doi sau o mică petrecere.",
+      "signs": [
+        "sagetator",
+        "leu",
+        "berbec",
+        "balanta"
+      ]
+    },
+    {
+      "start": "2027-01-30",
+      "end": "2027-01-30",
+      "kind": "aspect",
+      "level": "bine",
+      "title": "Soarele în armonie cu Saturn",
+      "text": "Efortul liniștit dă roade. Zi bună pentru un bilanț al lunii și pentru planuri simple, ușor de ținut.",
+      "signs": [
+        "varsator",
+        "berbec",
+        "capricorn"
+      ]
+    }
+  ],
+  "pair_notes": {
+    "0": "Luna asta obosiți și vă aprindeți de la aceleași lucruri, mai ales după 10 ianuarie, când Marte începe să meargă înapoi. Pe 16, dacă sunteți ((amândoi nervoși|amândouă nervoase)), fă tu primul pas spre calm.",
+    "1": "În ianuarie mergeți cu viteze diferite: ((unul|una)) are deja planuri pentru tot anul, ((celălalt|cealaltă)) încă se odihnește după sărbători. La Luna Nouă din 7 ianuarie, alegeți împreună un singur lucru de schimbat și lăsați restul pe mai târziu.",
+    "2": "Pe 14 și 15 ianuarie ideile curg și vă înțelegeți ușor. Profitați ca să faceți ceva nou doar ((voi doi|voi două)): un joc, o rețetă sau o plimbare pe un drum necunoscut.",
+    "3": "Atenție la 16 ianuarie, când un fleac poate deveni o discuție mare. Dacă [[nume]] se închide în sine, lasă-i timp să respire și reluați subiectul pe 18, când vorbele vin mai așezat.",
+    "4": "Vă e ușor împreună și luna asta, iar 29 ianuarie e ziua voastră cea mai caldă. Puneți deoparte câteva ore pentru ceva vesel, fără program și fără telefoane.",
+    "5": "Luna cere mici ajustări: în jurul zilei de 27 ianuarie, o vorbă aruncată de tine poate fi pentru [[nume]] o promisiune. Spune clar ce poți și ce nu poți și întreabă ce a înțeles.",
+    "6": "Luna Plină din 22 ianuarie vă pune față în față: ((unul vrea|una vrea)) atenție, ((celălalt|cealaltă)) vrea spațiu. Spuneți-vă pe rând ce aveți nevoie, pentru că diferențele voastre se completează."
+  },
+  "sources": [
+    {
+      "name": "Observatorul Urseanu — fazele Lunii (tabelul are doar 2026; ianuarie 2027 lipsește)",
+      "url": "https://astro-urseanu.ro/fazele-lunii/"
+    },
+    {
+      "name": "Observatorul Urseanu — săptămâna astronomică (acoperă doar până la 20 decembrie 2026)",
+      "url": "https://astro-urseanu.ro/saptamana-astronomica/"
+    },
+    {
+      "name": "Astro-Seek — calendarul lunii ianuarie 2027 (Luna Nouă și Plină, intrări în zodii, aspecte; ore GMT, trecute în ora României)",
+      "url": "https://horoscopes.astro-seek.com/monthly-astro-calendar-january-2027?no_mobile=1"
+    },
+    {
+      "name": "Cafe Astrology — privire de ansamblu 2027 (retrograde, umbre, intrări în zodii)",
+      "url": "https://cafeastrology.com/astrology-of-2027.html"
+    },
+    {
+      "name": "Astrooly — calendarul astrologic ianuarie 2027 (verificare aspecte)",
+      "url": "https://astrooly.com/transits/january-astrology-calendar-2027"
+    },
+    {
+      "name": "Bonnie Sorsby — prognoza ianuarie 2027 (verificare date)",
+      "url": "https://bonniesorsby.com/january-2027-astrology-forecast/"
+    }
+  ],
+  "entries": {
+    "berbec": {
+      "teaser": "Un țel clar la serviciu, joacă multă acasă și un ritm mai blând din 10 ianuarie.",
+      "general": "Luna Nouă din 7 ianuarie îți pune cariera în față și te ajută să alegi un singur obiectiv important. Din 10 ianuarie, Marte, planeta ta, merge înapoi, așa că progresul vine din răbdare, nu din viteză. Luna Plină din 22 ianuarie aduce în centru bucuria, copiii și tot ce creezi din suflet.",
+      "love": "Venus în Săgetător, din 7 ianuarie, aduce chef de aventură și de planuri în doi. Pe 16 ianuarie ai grijă la replicile iuți, iar pe 29 lasă-te {răsfățat|răsfățată}: e o zi caldă și generoasă.",
+      "career": "Începutul lunii e bun pentru a stabili ce vrei de la 2027, mai ales în jurul zilei de 7. După 10 ianuarie, termină și corectează ce ai deja în lucru, înainte să te arunci în ceva nou. Pe 18 și 30 ianuarie, discuțiile cu șefii sau cu echipa merg așezat.",
+      "health": "Marte retrograd îți cere să lași turația mai jos: somn, pauze și mișcare ușoară. Dacă te simți mai {obosit|obosită} decât de obicei, nu e lene, e un semn să încetinești.",
+      "moms": "Ești {obișnuit|obișnuită} să le faci pe toate repede, dar luna asta <<[[nume]] câștigă|copiii câștigă>> mai mult dintr-un ritm mai domol. Pune în program o oră de joacă fără țintă, în care <<[[nume]] alege|ei aleg>> ce faceți. Pe 22 ianuarie, la Luna Plină, spune cu voce tare ce îți place la <<[[el|ea]]|fiecare dintre ei>>.",
+      "lucky_days": "7, 22, 29",
+      "lucky_color": "roșu cireașă",
+      "lucky_number": "9",
+      "tip": "Mergi mai încet și ajungi mai departe.",
+      "family": "Pe 16 ianuarie răbdarea tuturor e mai scurtă, așa că nu alege ziua aceea pentru discuții despre treburi și bani. Pe 29 ianuarie, o ieșire împreună vă aduce râsul înapoi.",
+      "kids": "{Micul|Micuța} Berbec începe anul cu planuri mari și obosește mai repede decât vrea să recunoască. Dă-i jocuri scurte, cu pauze între ele, și laudă-{l|o} când are răbdare.",
+      "kids_more": "{Micul|Micuța} Berbec intră în ianuarie cu chef de tot, dar din 10 ianuarie, când Marte merge înapoi, poate fi mai {obosit|obosită} și mai {irascibil|irascibilă}. Pe 16 ianuarie se poate certa ușor cu frații sau cu prietenii pentru cine e {primul|prima}, așa că alege jocuri în care câștigă toată echipa. În jurul Lunii Pline din 22 ianuarie vrea să fie {văzut|văzută} și {aplaudat|aplaudată} și poate adormi mai greu. Pe 29 ianuarie e {vesel|veselă} și {generos|generoasă}, o zi bună pentru invitat un prieten. {Îl|O} ajută mișcarea în aer liber, pauzele scurte și o seară cu aceleași ritualuri.",
+      "kids_activity": "Un traseu cu obstacole în zăpadă sau în sufragerie, cu perne și scaune, pe 29 ianuarie, când buna dispoziție e la maximum. Își consumă energia și învață că poate lua totul de la capăt fără să se supere."
+    },
+    "taur": {
+      "teaser": "Orizonturi noi la început de an și multă căldură acasă la Luna Plină.",
+      "general": "Luna Nouă din 7 ianuarie îți deschide pofta de nou: un curs, o călătorie, o altă perspectivă. Din 20 ianuarie atenția trece pe carieră, iar Luna Plină din 22 aduce în centru casa și familia. Marte retrograd din 10 ianuarie te îndeamnă să reiei un hobby vechi, nu să te apuci de cinci noi.",
+      "love": "Venus, planeta ta, trece în Săgetător pe 7 ianuarie și îți aduce dorința de discuții adevărate, din cele care apropie. Pe 16 ianuarie ai grijă la încăpățânare, iar pe 23 și 28 vorbele și gesturile bune vin ușor.",
+      "career": "Prima parte a lunii e bună pentru învățat și pentru planuri pe termen lung. După 20 ianuarie devii mai {vizibil|vizibilă} la serviciu, dar pe 25 ocolește luptele pentru putere. Pe 3 ianuarie ține în frâu cheltuielile făcute din impuls.",
+      "health": "Corpul tău iubește ritmul: mese calde, somn la ore fixe și o plimbare chiar și când e frig. După 10 ianuarie, alege mișcarea blândă și lasă recordurile pentru primăvară.",
+      "moms": "Ai răbdarea de care are nevoie toată casa după sărbători, iar <<[[nume]] se liniștește|copiii se liniștesc>> lângă tine. Alege un ritual mic de iarnă, de exemplu supă și poveste într-o seară fixă pe săptămână. Pe 22 ianuarie, când emoțiile sunt mai mari, <<ține-[[l|o]] aproape|ține-i aproape>> și lasă treburile pe a doua zi.",
+      "lucky_days": "7, 23, 28",
+      "lucky_color": "verde smarald",
+      "lucky_number": "6",
+      "tip": "Lasă loc pentru nou, dar pe ritmul tău.",
+      "family": "Luna Plină din 22 ianuarie scoate la iveală ce simte fiecare acasă, așa că fă loc pentru o seară lungă la masă. După 20 ianuarie serviciul poate cere mai mult de la tine: anunță-i din timp pe ai tăi.",
+      "kids": "{Micul|Micuța} Taur se întoarce greu la program după vacanță și are nevoie de timp. Păstrează-i obiceiurile preferate și anunță-{l|o} dinainte când se schimbă ceva.",
+      "kids_more": "{Micul|Micuța} Taur începe luna {liniștit|liniștită} și {somnoros|somnoroasă}, cu mare poftă de casă și de pijamale. Pe 9 ianuarie, când planurile se pot schimba din senin, are nevoie să afle din timp ce urmează ca să nu se simtă {luat|luată} pe nepregătite. Din 10 ianuarie se poate întoarce la o joacă mai veche, iar asta {îl|o} liniștește. Pe 16 ianuarie poate fi mai {posesiv|posesivă} cu jucăriile, iar în jurul Lunii Pline din 22 are nevoie de mai multe îmbrățișări seara. {Îl|O} ajută mâncarea caldă, o pătură moale și timpul fără grabă înainte de culcare.",
+      "kids_activity": "Pâine sau covrigei frământați împreună pe 23 ianuarie, într-o după-amiază rece. Îi place să simtă aluatul în mâini și se bucură de mirosul din toată casa."
+    },
+    "gemeni": {
+      "teaser": "Idei strălucite la mijlocul lunii și mai multă răbdare acasă.",
+      "general": "Zilele de 13–15 ianuarie sunt ale tale: Mercur, planeta ta, se înțelege perfect cu Uranus din zodia ta și ideile vin una după alta. Venus, din 7 ianuarie, îți înseninează relațiile, iar Luna Plină din 22 aduce discuții importante. Marte retrograd din 10 ianuarie îți cere să o iei încet cu schimbările din casă.",
+      "love": "Cu Venus în zodia opusă, cuplul primește mai multă tandrețe și râs. Pe 9 ianuarie nevoia de libertate se poate lovi de planurile celuilalt, așa că spune-ți dorințele cu umor, nu cu reproș. Pe 29 ianuarie aveți o zi foarte caldă.",
+      "career": "Luna Nouă din 7 ianuarie e bună pentru a pune ordine în banii comuni și în facturi. Pe 14 ianuarie prezintă o idee îndrăzneață, iar pe 27 verifică cifrele înainte să promiți ceva. Din 25 ianuarie, recitește tot ce trimiți.",
+      "health": "Mintea ta aleargă mai repede decât corpul. O plimbare fără telefon și o oră fixă de culcare îți fac bine, mai ales în jurul Lunii Pline din 22.",
+      "moms": "Acasă pot reveni treburi neterminate sau mici nemulțumiri, iar <<[[nume]] simte|copiii simt>> când capul tău e în altă parte. Alege zece minute pe zi în care <<doar [[îl|o]] asculți pe [[nume]]|doar îi asculți>>, fără să faci altceva. Pe 14 ianuarie, lasă o întrebare ciudată să devină tema întregii seri.",
+      "lucky_days": "14, 15, 23",
+      "lucky_color": "galben lămâie",
+      "lucky_number": "5",
+      "tip": "Notează-ți ideile, apoi alege una singură.",
+      "family": "După 10 ianuarie amână renovările și mutatul mobilei, dacă se poate, și repară ce e deja început. Pe 16 ianuarie casa e mai tensionată: o pauză și un ceai fac mai mult decât o explicație.",
+      "kids": "{Micul|Micuța} Gemeni e {plin|plină} de idei în ianuarie și vorbește fără oprire. Hrănește-i curiozitatea ziua și ajută-{l|o} să se liniștească seara, fără ecrane.",
+      "kids_more": "{Micul|Micuța} Gemeni are luna asta o minte sclipitoare, mai ales între 13 și 15 ianuarie, când pune întrebări la care nici tu nu știi răspunsul. Pe 9 ianuarie se poate răzgândi de zece ori într-o oră, așa că oferă-i doar două variante din care să aleagă. Pe 16 ianuarie poate fi mai {certăreț|certăreață} cu frații, iar o joacă separată de jumătate de oră schimbă atmosfera. În jurul Lunii Pline din 22 ianuarie are multe de spus la culcare și adoarme mai greu. {Îl|O} ajută o cutie cu întrebările zilei, cărțile și o seară fără zgomot.",
+      "kids_activity": "Un experiment simplu cu gheață colorată pe 14 ianuarie: apă, colorant alimentar, câteva forme și întrebarea „ce o topește mai repede?”. Îi dă de gândit și îi răsplătește curiozitatea."
+    },
+    "rac": {
+      "teaser": "Un nou început în cuplu și mai multă grijă pentru tine.",
+      "general": "Luna Nouă din 7 ianuarie are loc în zodia opusă ție și deschide un capitol nou în relațiile importante. Venus în Săgetător, din aceeași zi, îți face zilele obișnuite mai plăcute. Luna Plină din 22 ianuarie îți vorbește despre bani și despre cât de mult te prețuiești.",
+      "love": "E momentul bun să spui ce ai nevoie, simplu și fără teamă. În jurul zilei de 7 ianuarie puteți face o înțelegere nouă în doi. După 20 ianuarie apropierea crește, dar pe 25 ocolește gelozia și testele.",
+      "career": "Atmosfera de la muncă e mai prietenoasă după 7 ianuarie. Pe 22 ianuarie poți vedea limpede unde se duc banii, așa că e o zi bună pentru buget. Nu împrumuta și nu promite sume mari pe 27 ianuarie.",
+      "health": "După agitația sărbătorilor ai nevoie de liniște și de program. Marte retrograd din 10 ianuarie te îndeamnă să lași din alergătură: mai puține drumuri, mai multe seri acasă.",
+      "moms": "Ai grijă de toți, dar luna asta <<[[nume]] învață|copiii învață>> de la tine și cum arată {un tată|o mamă} care își spune nevoile. Cere ajutor concret, cu nume și oră, nu „când poate cineva”. Pe 15 ianuarie, stabiliți <<împreună cu [[nume]]|împreună cu ei>> un obicei nou de seară, care să vă liniștească pe toți.",
+      "lucky_days": "7, 15, 18",
+      "lucky_color": "argintiu",
+      "lucky_number": "2",
+      "tip": "Spune ce ai nevoie înainte să obosești.",
+      "family": "Luna Nouă din 7 ianuarie e bună pentru a reîmpărți treburile din casă, ca să nu cadă toate pe tine. Pe 16 ianuarie, vorbele scăpate la nervi pot durea mai mult: lasă un minut de tăcere înainte de răspuns.",
+      "kids": "{Micul|Micuța} Rac e mai {lipicios|lipicioasă} după vacanță și se desparte greu de tine dimineața. Un ritual scurt de „pa” și un obiect drag în buzunar {îl|o} ajută mult.",
+      "kids_more": "{Micul|Micuța} Rac simte din plin sfârșitul vacanței și poate fi mai {sensibil|sensibilă} în prima parte a lunii. În jurul Lunii Noi din 7 ianuarie se leagă mai mult de un prieten sau de un frate și caută pe cineva doar al {lui|ei}. După 10 ianuarie poate vorbi mai puțin despre ce {îl|o} supără, așa că întreabă-{l|o} în joacă, printr-o jucărie sau un desen. Pe 16 și 25 ianuarie tonul ridicat {îl|o} afectează mai tare, iar somnul poate fi mai agitat. {Îl|O} ajută îmbrățișările lungi, un ritual de despărțire și seara petrecută lângă tine.",
+      "kids_activity": "O „cabană de iarnă” din pături în sufragerie, cu lanternă și ceai călduț, pe 15 ianuarie. Se simte în siguranță și îți povestește lucruri pe care altfel nu le spune."
+    },
+    "leu": {
+      "teaser": "Lună Plină în zodia ta: strălucești, dar cu pauze.",
+      "general": "Luna Plină din 22 ianuarie are loc chiar în zodia ta și aduce la lumină ce simți și ce vrei cu adevărat. Până atunci, Luna Nouă din 7 ianuarie te ajută să pui ordine în program. Jupiter, încă retrograd în Leu, îți cere să crești din interior înainte să te arăți tuturor.",
+      "love": "Venus în Săgetător, din 7 ianuarie, îți aduce romantism, joacă și atenție. Zilele de 21–22 ianuarie sunt pline de emoție, iar pe 25 e bine să lași orgoliul deoparte. Pe 29 ianuarie, planeta norocului și cea a iubirii se înțeleg de minune.",
+      "career": "Primele săptămâni sunt bune pentru rutină și pentru lucruri duse la capăt. Marte retrograd din 10 ianuarie te îndeamnă să îți revezi cheltuielile, nu să faci altele. Pe 27 ianuarie nu te lăsa {convins|convinsă} de promisiuni prea frumoase.",
+      "health": "Începe anul cu un singur obicei bun, ușor de ținut. În jurul zilei de 22 ianuarie ești mai {emotiv|emotivă}, așa că lasă-ți o seară liberă doar pentru tine.",
+      "moms": "Bucuria ta e molipsitoare, iar <<[[nume]] te vrea|copiii te vor>> cu toată atenția, nu cu telefonul în mână. Fă din 22 ianuarie o seară de familie cu muzică, dans și aplauze pentru fiecare. Și lasă-<<[[l|o]]|i>> să vadă că și tu te odihnești când obosești.",
+      "lucky_days": "21, 22, 29",
+      "lucky_color": "auriu",
+      "lucky_number": "1",
+      "tip": "Strălucești și când te odihnești.",
+      "family": "Cu Venus de partea ta, casa e plină de joacă și de musafiri. Pe 25 ianuarie se pot ciocni două voințe puternice: cedează la lucrurile mici și păstrează-ți energia pentru cele care contează.",
+      "kids": "{Micul|Micuța} Leu are nevoie de multă atenție, mai ales în jurul Lunii Pline din 22 ianuarie. Laudă-i efortul și bunătatea, nu doar rezultatul.",
+      "kids_more": "{Micul|Micuța} Leu are o lună cu emoții la vedere, pentru că Luna Plină din 22 ianuarie are loc chiar în zodia {lui|ei}. În zilele acelea râde tare, plânge tare și vrea să fie {privit|privită}, iar seara îi trebuie mai mult timp ca să adoarmă. Pe 16 și 25 ianuarie se poate supăra dacă nu iese cum vrea, mai ales când pierde în fața fraților sau a prietenilor. Pe 29 ianuarie e {cald|caldă} și {generos|generoasă} și are chef să împartă totul. {Îl|O} ajută un moment al {lui|ei} în fiecare zi, laudele sincere și un ritual liniștit înainte de somn.",
+      "kids_activity": "O seară de talente în familie pe 22 ianuarie, cu o pătură pe post de cortină și bilete desenate de {el|ea}. Se simte {văzut|văzută} și învață să-i aplaude și pe ceilalți."
+    },
+    "fecioara": {
+      "teaser": "Marte se întoarce din drum în zodia ta: mai puțin control, mai multă joacă.",
+      "general": "Din 10 ianuarie, Marte merge înapoi chiar în zodia ta, așa că energia vine în valuri și e bine să lași lista mai scurtă. Luna Nouă din 7 ianuarie îți aduce bucurie, creativitate și timp cu copiii. Luna Plină din 22 te cheamă la odihnă și la liniște.",
+      "love": "Luna Nouă din 7 ianuarie aduce tandrețe și chef de joacă în cuplu. Pe 16 ianuarie, nemulțumirile adunate pot ieși la suprafață, așa că spune un singur lucru, calm, nu toate deodată. Pe 18 ianuarie e mai ușor să vă înțelegeți.",
+      "career": "Zilele de 13–14 ianuarie îți aduc soluții noi la probleme vechi. După 20 ianuarie munca se intensifică, dar cu Marte retrograd e mai bine să refaci și să corectezi decât să începi de la zero. Rezolvă actele înainte de 9 februarie.",
+      "health": "Corpul îți spune mai clar ca de obicei când e prea mult, iar luna asta merită să-l asculți. Întinderi ușoare, somn și o zi fără listă în jurul zilei de 22 ianuarie îți prind bine.",
+      "moms": "Vrei să faci totul bine, dar după 10 ianuarie nu mai merge totul deodată, și e în regulă. Alege jocul în locul ordinii măcar de două ori pe săptămână, iar <<[[nume]] își va aminti|copiii își vor aminti>> de tine râzând, nu de podeaua curată. Pe 14 ianuarie, <<încearcă împreună cu [[nume]]|încearcă împreună cu ei>> ceva ce nu ați mai făcut.",
+      "lucky_days": "1, 14, 18",
+      "lucky_color": "bej cald",
+      "lucky_number": "5",
+      "tip": "Taie lista la jumătate și bucură-te de restul.",
+      "family": "Venus aduce acasă, din 7 ianuarie, mai multă căldură și chef de musafiri. Pe 16 ianuarie ești mai {critic|critică} fără să vrei: spune întâi ce a mers bine, apoi ce mai e de făcut.",
+      "kids": "{Micul|Micuța} Fecioară poate fi mai {nerăbdător|nerăbdătoare} și mai {supărat|supărată} pe greșelile proprii luna asta. Arată-i cum greșești și tu și cum râzi de asta.",
+      "kids_more": "{Micul|Micuța} Fecioară simte mai tare decât alții momentul din 10 ianuarie, când Marte începe să meargă înapoi în zodia {lui|ei}: energia vine și pleacă, iar răbdarea la fel. Luna Nouă din 7 ianuarie îi aduce chef de joacă și de creat, așa că lasă la îndemână foarfeca, lipiciul și hârtia. Pe 16 ianuarie se poate supăra dacă ceva nu iese perfect sau dacă un frate îi strică ordinea. În jurul Lunii Pline din 22 ianuarie are nevoie de mai mult somn și de mai puțină lume. {Îl|O} ajută un program desenat pe perete, pașii mici și o vorbă bună când greșește.",
+      "kids_activity": "Fulgi de zăpadă decupați din hârtie, fiecare altfel, lipiți pe geam pe 14 ianuarie. Descoperă în joacă că frumos nu înseamnă perfect la fel."
+    },
+    "balanta": {
+      "teaser": "Un început nou acasă și multă căldură la final de lună.",
+      "general": "Luna Nouă din 7 ianuarie are loc în zona casei și a familiei: e momentul pentru o schimbare mică, dar simțită de toți. Din 20 ianuarie vin bucuria, joaca și timpul cu copiii, iar Luna Plină din 22 îți umple agenda cu prieteni. Marte retrograd din 10 ianuarie îți cere mai multă odihnă.",
+      "love": "Venus, planeta ta, aduce din 7 ianuarie vorbe bune și chef de ieșiri. Pe 11 ianuarie puteți discuta sincer, în profunzime, iar pe 15, seara, promisiunile sunt solide. Finalul lunii, între 28 și 31, e cel mai romantic.",
+      "career": "Discuțiile, întâlnirile și drumurile scurte merg bine după 7 ianuarie. Pe 27 ianuarie nu accepta mai mult decât poți duce, oricât de frumos sună. Lasă în urmă o sarcină care îți consumă energia degeaba.",
+      "health": "Obosești mai repede când ții totul în tine. După 10 ianuarie, lasă-ți timp gol în program și mergi la culcare mai devreme măcar de două ori pe săptămână.",
+      "moms": "Casa ta poate deveni mai simplă și mai liniștită luna asta, dacă începi cu un singur colț. <<Alege împreună cu [[nume]]|Alege împreună cu copiii>> ce rămâne la îndemână și ce poate fi dăruit. După 20 ianuarie, lasă-te {prins|prinsă} în joacă, chiar dacă vasele mai așteaptă.",
+      "lucky_days": "11, 23, 29",
+      "lucky_color": "roz pudră",
+      "lucky_number": "6",
+      "tip": "Fă întâi pace cu tine, apoi cu toți ceilalți.",
+      "family": "În jurul zilei de 7 ianuarie puteți stabili o regulă nouă care să le facă viața mai ușoară tuturor. Pe 9 ianuarie, musafirii sau planurile se pot schimba pe neașteptate: ai la îndemână un plan simplu pentru acasă.",
+      "kids": "{Micul|Micuța} Balanță caută pacea după zilele aglomerate și se bucură de un colț frumos doar al {lui|ei}. După 20 ianuarie are chef de prieteni și de joacă.",
+      "kids_more": "{Micul|Micuța} Balanță începe luna cu nevoie de casă și de liniște, iar Luna Nouă din 7 ianuarie e un moment bun să îi aranjezi altfel colțul de joacă. Pe 9 și 16 ianuarie {îl|o} pot tulbura certurile dintre frați sau vocile ridicate, chiar dacă nu spune nimic. După 20 ianuarie devine mai {jucăuș|jucăușă}, iar în jurul Lunii Pline din 22 vrea prieteni în preajmă și poate obosi de la prea multă lume. Pe 29 ianuarie e {senin|senină} și {atent|atentă} cu toți. {Îl|O} ajută muzica liniștită seara, lucrurile frumoase și întrebarea „tu ce vrei?”, repetată cu răbdare.",
+      "kids_activity": "Un ceai de iarnă cu un prieten sau cu jucăriile preferate pe 29 ianuarie, cu șervețele pictate și locuri alese de {el|ea}. Își arată gustul și grija pentru ceilalți."
+    },
+    "scorpion": {
+      "teaser": "Vorbe care contează, bani puși în ordine și răbdare cu planurile mari.",
+      "general": "Luna Nouă din 7 ianuarie aduce un nou început în felul în care comunici: o discuție amânată, un curs, un proiect scris. Luna Plină din 22 ianuarie te pune în lumină la serviciu. Marte, una dintre planetele tale, merge înapoi din 10 ianuarie și îți spune să nu forțezi nimic.",
+      "love": "Începutul lunii păstrează căldura din decembrie, dar pe 3 ianuarie ai grijă la exagerări și la așteptări prea mari. Pe 25 ianuarie totul se simte mai intens: alege sinceritatea, nu controlul. Un compliment simplu pe 23 ianuarie face minuni.",
+      "career": "Venus, din 7 ianuarie, e de partea banilor tăi, dar tentația de a cheltui e la fel de mare. În jurul zilei de 22 ianuarie munca ta se vede, iar cineva important o poate observa. Lasă lansările mari pentru primăvară.",
+      "health": "Marte retrograd din 10 ianuarie e un îndemn la odihnă adevărată, nu la rezistență. Ai grijă de somn, mai ales în jurul zilelor de 22 și 25 ianuarie.",
+      "moms": "Simți când ceva nu e în regulă înainte să ți se spună, iar luna asta merită să și vorbiți despre asta. În drum spre casă, <<întreabă-[[l|o]] pe [[nume]]|întreabă-i pe copii>> ce a fost cel mai greu și cel mai bun azi, apoi doar ascultă. Pe 25 ianuarie, când voințele se ciocnesc, oferă două variante în loc de un „pentru că așa spun eu”.",
+      "lucky_days": "7, 18, 23",
+      "lucky_color": "vișiniu",
+      "lucky_number": "8",
+      "tip": "Spune cu voce tare ce crezi că se vede.",
+      "family": "După 20 ianuarie atenția ta se întoarce spre casă și spre lucrurile rămase nespuse. Pe 25 ianuarie evită să ai ultimul cuvânt, iar pe 30 puteți stabili în liniște ce schimbați.",
+      "kids": "{Micul|Micuța} Scorpion observă tot și vorbește puțin despre ce simte. Fă-i loc pentru întrebări în drum spre casă sau seara, pe întuneric.",
+      "kids_more": "{Micul|Micuța} Scorpion are luna asta multe gânduri și, în jurul Lunii Noi din 7 ianuarie, poate pune întrebări neașteptat de mature. După 10 ianuarie energia {lui|ei} scade și se poate retrage mai des în camera {lui|ei}, ceea ce e în regulă. Pe 16 ianuarie poate ține supărarea pe un frate sau pe un prieten, iar pe 25 vrea cu orice preț să hotărască {singur|singură}. În jurul Lunii Pline din 22 ianuarie doarme mai agitat și are nevoie de o lumină mică sau de prezența ta. {Îl|O} ajută promisiunile ținute, un loc al {lui|ei} și întrebările puse fără grabă.",
+      "kids_activity": "Un joc de detectivi în zăpadă sau în parc pe 23 ianuarie: urme, indicii și un mic mister de rezolvat. Îi place să descopere ce le scapă altora."
+    },
+    "sagetator": {
+      "teaser": "Venus la tine acasă: farmec, veselie și un buget nou.",
+      "general": "Venus intră în zodia ta pe 7 ianuarie și rămâne până pe 3 februarie: ești {luminos|luminoasă}, iar oamenii te caută. Luna Nouă din aceeași zi te ajută să pui ordine în bani. Marte retrograd din 10 ianuarie îți cere răbdare cu planurile de la serviciu.",
+      "love": "Ai un farmec aparte, iar cuplul primește aer proaspăt. Pe 9 ianuarie se poate schimba ceva brusc, iar pe 16 nervii vin din oboseală, nu din lipsă de iubire. Pe 29 ianuarie, Venus și Jupiter, planeta ta, îți aduc una dintre cele mai frumoase zile.",
+      "career": "Fă-ți un buget simplu în jurul zilei de 7 ianuarie și ține-te de el. După 10 ianuarie, la serviciu merge mai bine ce refaci decât ce începi. Pe 14 și 18 ianuarie comunici foarte bine, iar pe 27 e mai sigur să promiți puțin.",
+      "health": "Ai chef de viață, dar și de excese, mai ales pe 3 și 29 ianuarie. Aerul rece, plimbările și o noapte bună de somn te țin în formă.",
+      "moms": "Veselia ta schimbă o zi de iarnă mohorâtă, iar <<[[nume]] are nevoie|copiii au nevoie>> exact de asta după vacanță. Planifică o aventură mică în weekend, chiar și un cartier necunoscut sau un muzeu. Pe 16 ianuarie, dacă simți că îți pierzi răbdarea, ieșiți <<împreună, tu și [[nume]]|cu toții>>, la aer.",
+      "lucky_days": "7, 14, 29",
+      "lucky_color": "violet",
+      "lucky_number": "3",
+      "tip": "Bucură-te mult, promite puțin.",
+      "family": "Aduci râsul în casă și e bine să profitați, mai ales pe 29 ianuarie. Pe 16 ianuarie, munca și familia trag de tine în același timp: alege una și anunț-o pe cealaltă din vreme.",
+      "kids": "{Micul|Micuța} Săgetător e {vesel|veselă} și {dornic|dornică} de ieșiri, chiar și pe frig. Dă-i mici aventuri în weekend și reguli puține, dar clare.",
+      "kids_more": "{Micul|Micuța} Săgetător are un ianuarie luminos, pentru că din 7 ianuarie Venus stă în zodia {lui|ei} și {îl|o} face mai {drăgăstos|drăgăstoasă} și mai {sociabil|sociabilă}. Pe 9 ianuarie se poate plictisi brusc de ce făcea cu drag cu o zi înainte, iar pe 16 poate răspunde mai {repezit|repezită} decât vrea. Cu prietenii e {darnic|darnică}, iar frații {îl|o} urmează cu plăcere în orice idee. Pe 29 ianuarie e în cea mai bună formă, dar seara are nevoie de timp ca să se potolească. {Îl|O} ajută aerul de afară, râsul și o poveste cu drumuri lungi înainte de somn.",
+      "kids_activity": "O expediție de iarnă pe 29 ianuarie, cu termos, lupă și un caiet în care desenează ce găsește. Transformă și cel mai apropiat parc într-un loc nou."
+    },
+    "capricorn": {
+      "teaser": "Lună Nouă în zodia ta: anul tău începe pe 7 ianuarie.",
+      "general": "Luna Nouă din 7 ianuarie are loc chiar în zodia ta și e cel mai bun moment al anului pentru un nou început personal. Până pe 20 ianuarie Soarele e tot la tine și ai claritate și putere de muncă. Marte retrograd din 10 ianuarie îți amintește că pașii mici ajung.",
+      "love": "Venus trece pe 7 ianuarie într-o zonă discretă, așa că iubirea se arată în gesturi mici, făcute în liniște. Pe 15 ianuarie, seara, o vorbă caldă repară mult. În jurul Lunii Pline din 22, vorbiți despre ce împărțiți: bani, griji, timp.",
+      "career": "Pe 1 și 7 ianuarie vezi limpede ce vrei de la 2027. După 20 ianuarie atenția trece pe bani și e bine să faci un plan simplu, pe care să-l poți ține. Pe 18 și 30 ianuarie, seriozitatea ta dă rezultate.",
+      "health": "Ai energie în prima parte a lunii, dar nu o cheltui pe toată în două săptămâni. Pune odihna în calendar, exact ca pe o întâlnire importantă.",
+      "moms": "Îți place să ai un plan, iar <<[[nume]] se simte|copiii se simt>> în siguranță când e clar ce urmează. Pe 7 ianuarie scrieți împreună o listă scurtă: un lucru de învățat, un loc de văzut, o tradiție nouă. Apoi lasă o după-amiază pe săptămână complet liberă, în care <<[[nume]] conduce|ei conduc>> jocul.",
+      "lucky_days": "1, 7, 30",
+      "lucky_color": "gri antracit",
+      "lucky_number": "4",
+      "tip": "Alege un singur țel și lasă loc de viață în jurul lui.",
+      "family": "Ai tăi se sprijină pe tine, dar Luna Plină din 22 ianuarie îți arată cât de mult ai nevoie și tu de sprijin. Spune-o simplu și împarte treburile înainte să obosești.",
+      "kids": "{Micul|Micuța} Capricorn e în sezonul {lui|ei} și vrea să fie {luat|luată} în serios. Dă-i un scop mic, pe măsura {lui|ei}, și amintește-i că și joaca e importantă.",
+      "kids_more": "{Micul|Micuța} Capricorn are luna {lui|ei} cea mai bună, cu Luna Nouă din 7 ianuarie chiar în zodia {lui|ei}: e {hotărât|hotărâtă} și {mândru|mândră} de ce poate face. Revine mai ușor decât alții la program, pentru că rutina {îl|o} liniștește. Pe 16 ianuarie poate fi mai {încăpățânat|încăpățânată} și poate da ordine fraților, iar în jurul Lunii Pline din 22 ascunde o emoție sub un „nu am nimic”. Pe 18 și 30 ianuarie reușește ceva pentru care s-a străduit, iar lauda ta contează mult. {Îl|O} ajută un program clar, somnul la aceeași oră și cineva care să {îl|o} facă să râdă.",
+      "kids_activity": "Un borcan al reușitelor, decorat pe 7 ianuarie, în care pune câte un bilețel sau un desen de fiecare dată când îi iese ceva. La final de lună le citiți împreună și vede cât a crescut."
+    },
+    "varsator": {
+      "teaser": "Sezonul tău începe pe 20 ianuarie, cu idei bune și emoții mari.",
+      "general": "Prima parte a lunii e pentru odihnă și pentru încheiat ce a rămas din anul trecut, mai ales la Luna Nouă din 7 ianuarie. Mercur vine în zodia ta pe 13 ianuarie, iar Soarele pe 20: îți recapeți vocea și energia. Luna Plină din 22 ianuarie pune relațiile apropiate în centru.",
+      "love": "La Luna Plină din 22 ianuarie, tu și partenerul simțiți mai clar ce vă leagă și ce vă lipsește. Pe 25 ianuarie evită discuțiile de tip „ori, ori”. Pe 29 ianuarie, o ieșire cu prietenii vă poate apropia.",
+      "career": "Pe 14 ianuarie îți vin idei foarte bune, iar pe 18 știi cum să le explici. Jupiter retrograd te sfătuiește să citești cu atenție orice parteneriat. Pe 27 ianuarie verifică de două ori ce accepți.",
+      "health": "Începe anul încet: ai nevoie de somn și de liniște până în jurul zilei de 20 ianuarie. Apoi energia revine, dar în ziua de 25 e bine să lași loc de pauză.",
+      "moms": "Ai voie să intri în an fără planuri mari, iar <<[[nume]] se odihnește|copiii se odihnesc>> mai bine lângă un părinte care nu aleargă. După 13 ianuarie, propune un „altfel” mic: cină pe pătură, haine pe dos, o zi cu roluri schimbate. Pe 22 ianuarie, <<ascultă-[[l|o]] pe [[nume]] până la capăt|ascultă-i pe rând, până la capăt>>, chiar dacă povestea e lungă.",
+      "lucky_days": "14, 20, 30",
+      "lucky_color": "albastru electric",
+      "lucky_number": "7",
+      "tip": "Odihnește-te întâi, apoi schimbă lumea.",
+      "family": "Luna Plină din 22 ianuarie arată cine are nevoie de atenție și cine de spațiu. Pe 25 ianuarie nu impune, ci propune, iar pe 30 veți găsi o înțelegere care ține.",
+      "kids": "{Micul|Micuța} Vărsător se trezește cu adevărat la viață după 13 ianuarie, cu idei peste idei. Lasă-{l|o} să încerce lucrurile în felul {lui|ei} și explică-i de ce există o regulă.",
+      "kids_more": "{Micul|Micuța} Vărsător e mai {visător|visătoare} și mai {tăcut|tăcută} la începutul lunii și are nevoie de timp ca să reintre în ritm. Din 13 ianuarie prinde glas, iar pe 14 și 15 vine cu idei care te lasă fără replică. După 20 ianuarie, când începe sezonul {lui|ei}, caută prietenii și vrea reguli făcute de {el|ea}. În jurul Lunii Pline din 22 și pe 25 ianuarie poate fi {încăpățânat|încăpățânată} și poate adormi mai greu. {Îl|O} ajută libertatea de a alege între două lucruri, explicațiile sincere și un sfert de oră de liniște după zilele pline.",
+      "kids_activity": "Un oraș al viitorului din cutii și role de carton, construit pe 14 sau 15 ianuarie. Are voie să inventeze regulile orașului și învață să le explice celorlalți."
+    },
+    "pesti": {
+      "teaser": "Prieteni buni, muncă apreciată și un ritm mai blând în doi.",
+      "general": "Luna Nouă din 7 ianuarie aduce un început frumos cu prietenii sau într-un grup nou. Zilele de 13–15 ianuarie sunt inspirate și îți arată soluții acolo unde nu mai vedeai niciuna. După 20 ianuarie ai nevoie de mai multă liniște, iar Luna Plină din 22 îți vorbește despre rutină și odihnă.",
+      "love": "Marte retrograd din 10 ianuarie, în zodia opusă, poate readuce o discuție veche în cuplu. Pe 16 ianuarie nu încerca să o rezolvi la nervi: reia-o pe 18, când vă puteți asculta. Tandrețea mică, de zi cu zi, e cea care vă apropie.",
+      "career": "Venus, din 7 ianuarie, te face mai {apreciat|apreciată} la serviciu, iar în jurul zilei de 14 ai idei care merită spuse. Pe 27 ianuarie nu prelua și treaba altora. Pune deoparte o sumă mică, oricât de mică, cu regularitate.",
+      "health": "Simți repede când e prea mult zgomot în jur. În jurul Lunii Pline din 22 ianuarie revino la lucrurile simple: masă caldă, plimbare, culcare devreme.",
+      "moms": "Nu trebuie să duci {singur|singură} iarna: {un prieten|o prietenă}, un grup de {părinți|mame} sau o bunică pot face diferența. Pe 15 ianuarie începeți un obicei blând, de exemplu câteva minute de desen <<cu [[nume]]|cu copiii>> înainte de cină. Când simți că te copleșește ziua, <<spune-i pe înțelesul [[lui|ei]]|spune-le pe înțelesul lor>>: „am nevoie de cinci minute, apoi vin”.",
+      "lucky_days": "7, 14, 15",
+      "lucky_color": "turcoaz",
+      "lucky_number": "7",
+      "tip": "Fă loc pentru liniște înainte să o ceri.",
+      "family": "Pe 9 ianuarie se poate schimba ceva în programul casei, iar pe 16 tensiunea din cuplu se simte și la copii. O seară liniștită acasă pe 18 ianuarie așază lucrurile.",
+      "kids": "{Micul|Micuța} Pești e {plin|plină} de imaginație la mijlocul lunii și obosește repede în locuri zgomotoase. Dă-i creioane, muzică și timp să viseze.",
+      "kids_more": "{Micul|Micuța} Pești începe luna cu dor de prieteni și se bucură de revedere, mai ales în jurul Lunii Noi din 7 ianuarie. Între 13 și 15 ianuarie are o imaginație uluitoare, iar poveștile și desenele {lui|ei} spun mult despre ce simte. Pe 16 ianuarie preia ușor nervii celor din jur și poate plânge fără să știe de ce. După 20 ianuarie are nevoie de mai mult somn, iar în jurul Lunii Pline din 22 o rutină simplă {îl|o} liniștește. {Îl|O} ajută baia caldă, muzica lină și un „sunt aici” spus la timp.",
+      "kids_activity": "Pictură cu acuarele pe muzică pe 15 ianuarie: puneți o melodie și fiecare pictează cum sună iarna. Își spune emoțiile în culori, fără să caute cuvinte."
+    }
+  }
+}
