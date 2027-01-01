@@ -50,6 +50,10 @@ export default function PrivacyPage() {
         <p>Dacă folosești horoscopul personalizat de pe <a href="/horoscop">/horoscop</a>, salvăm în contul tău numele, data, ora și localitatea nașterii pentru tine și pentru membrii familiei pe care îi adaugi. Le folosim doar ca să calculăm zodia, ascendentul și compatibilitățile afișate. Datele sunt vizibile numai din contul tău și le poți modifica sau șterge oricând din pagina horoscopului. Pentru copii îți recomandăm să folosești doar prenumele sau o poreclă. Căutarea localității se face prin serviciul gratuit Open-Meteo, care primește doar textul căutat.</p>
       </Section>
 
+      <Section title="6c. Provocările">
+        <p>Dacă folosești <a href="/provocari">/provocari</a>, salvăm provocările la care te înscrii, zilele bifate, mesajele de încurajare trimise, ora la care vrei să îți amintim și un nume scurt preluat din contul tău. Copiem și poza de profil din contul Google sau Facebook, ca să te recunoască fetele. Numele, poza și bifele apar doar persoanelor din aceleași provocări cu tine, iar numele și poza le poți schimba oricând (poza o poți și scoate). Dacă pornești notificările, păstrăm adresa tehnică prin care telefonul tău le primește, până le oprești. Notificările trec prin serviciile Apple, Google, Mozilla sau Microsoft, în funcție de telefon și browser. Când ieși dintr-o provocare, bifele tale din ea se șterg. Când îți ștergi contul, se șterg toate datele de aici.</p>
+      </Section>
+
       <Section title="7. Sub-procesatori de date">
         <p>Datele colectate sunt stocate prin <strong>Supabase</strong> (bază de date cloud), care acționează ca sub-procesor de date în conformitate cu GDPR. Supabase oferă garanții adecvate de securitate și conformitate. Date analitice anonime sunt procesate de <strong>Google LLC</strong> prin serviciul Google Analytics 4.</p>
       </Section>

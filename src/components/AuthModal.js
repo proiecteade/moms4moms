@@ -18,6 +18,7 @@ const FacebookIcon = () => (
 
 export default function AuthModal({ onClose }) {
   const onHoroscop = typeof window !== 'undefined' && window.location.pathname.startsWith('/horoscop')
+  const onProvocari = typeof window !== 'undefined' && window.location.pathname.startsWith('/provocari')
   // Țin minte unde să ne întoarcem după login, chiar dacă Supabase ne trimite pe pagina principală
   function rememberReturn() {
     try { localStorage.setItem('post_login', JSON.stringify({ to: onHoroscop ? '/horoscop' : window.location.pathname + window.location.search, at: Date.now() })) } catch {}
@@ -52,6 +53,7 @@ export default function AuthModal({ onClose }) {
           <p style={{ fontSize: 14, color: 'var(--ink-light)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
             {onHoroscop
               ? 'Intră în cont ca să vezi horoscopul personalizat pentru tine și familia ta.'
+              : onProvocari ? 'Intră în cont ca să te înscrii la provocări și să-ți salvezi bifele.'
               : 'Ai nevoie de un cont pentru a recomanda medici și a lăsa comentarii.'}
           </p>
           <button className="auth-modal-facebook-btn" onClick={signInWithFacebook}>

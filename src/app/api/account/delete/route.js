@@ -26,6 +26,11 @@ export async function POST(request) {
     await supabase.from('favorites').delete().eq('user_id', userId)
   }
 
+  // Pozele din /provocari (restul datelor de acolo se șterg odată cu contul)
+  const photos = supabase.storage.from('provocari-poze')
+  const { data: files } = await photos.list(user.id)
+  if (files?.length) await photos.remove(files.map(f => `${user.id}/${f.name}`))
+
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!serviceRoleKey) {
     return NextResponse.json({ error: 'Configurație lipsă.' }, { status: 500 })

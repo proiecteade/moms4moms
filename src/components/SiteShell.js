@@ -7,7 +7,7 @@ import Footer from './Footer'
 export default function SiteShell({ children }) {
   const pathname = usePathname()
   const isLogin = pathname === '/login'
-  const bare = isLogin || pathname?.startsWith('/horoscop')
+  const bare = isLogin || pathname?.startsWith('/horoscop') || pathname?.startsWith('/provocari')
 
   return (
     <>

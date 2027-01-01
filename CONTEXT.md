@@ -3,7 +3,7 @@
 > Citește-l la începutul fiecărui chat despre acest repo; actualizează-l la final.
 
 ## Ce e
-Platforma de recomandări de medici (Next.js 16 + Supabase), plus /unde-iesim, /splitbill, /secretsanta și /horoscop (vezi HOROSCOP.md).
+Platforma de recomandări de medici (Next.js 16 + Supabase), plus /unde-iesim, /splitbill, /secretsanta, /provocari și /horoscop (vezi HOROSCOP.md).
 
 - **Adresă:** https://moms4moms.ro
 - **Repo:** proiecteade/moms4moms (branch main)
@@ -67,3 +67,4 @@ Vercel publică automat din branch-ul main. Hellomeri.go.ro nu e implicat.
 - 2026-12-18: /horoscop/2027 — logată: secțiunea „Familia ta în 2027” (pe pagina anului și pe fiecare pagină de zodie), cu un card pentru fiecare membru adăugat (copiii: textul copilului pe zodia lor, cu numele și genul; partenerul/alții: rezumatul zodiei), lunile bune/cu grijă și link spre anul lor. Butonul „Anul tău: <zodie>”. Caseta generică „Copilul <zodie>” apare doar fără familie. Textele `kid` au acum forme `{m|f}`.
 - 2026-12-24: horoscop — ciorna pentru ianuarie 2027 (`scripts/horoscop/2027-01.json`) importată în Supabase ca `draft` (12 zodii, 22 perioade, pair_notes), rulată o singură dată pentru că taskul din 20 decembrie nu a pornit. AstroCafe afișa încă decembrie, iar tabelul Urseanu nu are încă 2027, așa că datele și orele (Lună Nouă 7 ian., Lună Plină 22 ian.) sunt din Astro-Seek, Cafe Astrology, Astrooly și Bonnie Sorsby, verificate și prin calcul. Așteaptă aprobarea adminilor.
 - 2026-12-30: ianuarie 2027 publicat la cererea Adelinei (12 zodii aprobate + luna publicată). /horoscop trece singur pe ianuarie pe 1 ianuarie (ora României); până atunci e în „Alte luni” ca luna viitoare.
+- 2027-01-01: secțiune nouă /provocari (redirect de la /challenge): pornești sau intri într-o provocare, bifezi zilnic (azi sau ieri), „Fetele” cu încurajări și felicitări (un mesaj pe zi de la o persoană la alta), Progres, Descoperă, invitații prin /provocari/<cod>. Folosește conturile existente. Aplicație instalabilă (`public/provocari/app.webmanifest`, `public/provocari-sw.js`) cu notificări web pe Android și iPhone (pe iPhone doar din aplicația pusă pe ecran). Date: schema privată `provocari` + funcțiile `public.prov_*` (SQL: `supabase/provocari-schema.sql`); notificările pleacă prin Edge Function `provocari-push` (`supabase/functions/`), chemată din baza de date; `pg_cron` rulează `provocari.tick()` la 5 minute. Cheile de notificări se generează singure în `provocari.secrets`, nu sunt în repo sau în Vercel. Pozele: bucket `provocari-poze`, copiate din Google/Facebook la prima intrare. Provocările pentru toată comunitatea se aprobă din Descoperă, cu contul de admin.

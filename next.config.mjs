@@ -58,6 +58,12 @@ const nextConfig = {
       { source: '/secretsanta', destination: '/secretsanta/index.html' },
     ]
   },
+  async redirects() {
+    return [
+      { source: '/challenge', destination: '/provocari', permanent: false },
+      { source: '/challenges', destination: '/provocari', permanent: false },
+    ]
+  },
   async headers() {
     return [
       {
