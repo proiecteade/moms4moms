@@ -4,10 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/components/AuthProvider'
 import { useToast } from '@/components/Toast'
-import { addDays, CATEGORIES, CHEERS, COLORS, dayNum, diffDays, ERRORS, firstOfNextMonth, IDEAS, longDate, max, min, monthName, plural, range, shortDate, view, weekday, zileWord } from '@/lib/provocari'
+import { addDays, CATEGORIES, CHEERS, COLORS, dayNum, diffDays, emojiOf, ERRORS, firstOfNextMonth, IDEAS, longDate, max, min, monthName, plural, range, shortDate, TOPICS, topicOf, view, weekday, zileWord } from '@/lib/provocari'
 import { Avatar, Dots, Icon, Ring, Segments, Sheet } from './ui'
 import { forgetPhone, usePhone } from './usePhone'
 
+const picks = TOPICS.map(t => IDEAS.find(i => i.topic === t[0]))
 const TEAL = '#17705F'
 const HOURS = [['08:00', '08:00'], ['13:00', '13:00'], ['20:30', '20:30'], [null, 'Deloc']]
 const bazaLink = code => `${window.location.origin}/provocari/${code}`
@@ -130,6 +131,8 @@ export default function ProvocariApp({ invite }) {
 }
 
 const Shell = ({ children, sheet }) => <div className="pv"><main className="pv-main">{children}</main>{sheet}</div>
+const Emo = ({ c }) => { const e = emojiOf(c); return e ? <span className="pv-emo" aria-hidden="true">{e}</span> : null }
+const samples = ['O lună fără zahăr', 'O poveste înainte de culcare', 'Telefonul jos la 21:00'].map(n => IDEAS.find(i => i.name === n))
 const login = () => window.dispatchEvent(new CustomEvent('openAuth'))
 
 // ===== Fără cont =====
@@ -141,7 +144,7 @@ function Welcome({ invite }) {
         ? <InviteCard inv={inv} />
         : <><div className="pv-hero"><h1>Provocări cu fetele</h1>
             <p>O lună fără zahăr, 10 pagini pe zi sau ce vreți voi. Bifezi în fiecare zi, vezi cine a bifat și vă încurajați una pe alta.</p></div>
-            <ul className="pv-samples" aria-label="Idei de provocări">{IDEAS.slice(0, 3).map((i, k) => <li key={i.name}><b style={{ color: COLORS[k] }}>{i.days}</b><span>{zileWord(i.days)}</span>{i.name}</li>)}</ul></>}
+            <ul className="pv-samples" aria-label="Idei de provocări">{samples.map((i, k) => <li key={i.name}><b style={{ color: COLORS[k] }}>{i.days}</b><span>{zileWord(i.days)}</span><em><Emo c={i} />{i.name}</em></li>)}</ul></>}
       {inv?.ended ? null : <button type="button" className="pv-btn" onClick={login}>{inv ? 'Intră în cont și înscrie-te' : 'Intră în cont'}</button>}
       <p className="pv-small">Folosești contul tău Moms4Moms, cu Google sau Facebook.</p>
       <Link href="/" className="pv-link">Înapoi pe moms4moms.ro</Link>
@@ -152,7 +155,7 @@ function Welcome({ invite }) {
 const InviteCard = ({ inv }) => (
   <div className="pv-card pv-invite">
     <p>{inv.ended ? 'Provocarea s-a încheiat' : 'Ești invitată în provocarea'}</p>
-    <h1>{inv.name}</h1>
+    <h1><Emo c={inv} />{inv.name}</h1>
     <b>{inv.days}</b><span>{zileWord(inv.days)}</span>
     <p>{range(inv.start, inv.days)}. {plural(inv.count, 'O persoană înscrisă', 'înscrise')}.</p>
   </div>
@@ -207,7 +210,7 @@ function Today({ data, phone, check, go, setSheet, cheer }) {
 
       <PhoneCard phone={phone} setSheet={setSheet} />
       </div>
-      {active[0] && <aside className="pv-col b pv-desk"><section className="pv-card"><h2>Fetele</h2><p>{active[0].c.name}</p><People c={active[0].c} data={data} cheer={cheer} /></section></aside>}
+      {active[0] && <aside className="pv-col b pv-desk"><section className="pv-card"><h2>Fetele</h2><p><Emo c={active[0].c} />{active[0].c.name}</p><People c={active[0].c} data={data} cheer={cheer} /></section></aside>}
       </div>
     </>
   )
@@ -221,7 +224,7 @@ function TodayCard({ c, v, today, check, open }) {
       <div className="row">
         <button type="button" className="pv-open" onClick={open}>
           <span className="num"><b>{v.phase === 'soon' ? c.days : v.n}</b><small>{zileWord(v.phase === 'soon' ? c.days : v.n)}</small></span>
-          <span className="txt"><strong>{c.name}</strong><small>{v.phase === 'soon' ? `Începe pe ${shortDate(c.start)}` : v.daily ? `Ziua ${v.day} din ${c.days}` : `${v.thisWeek} din 3 săptămâna asta`}</small></span>
+          <span className="txt"><strong><Emo c={c} />{c.name}</strong><small>{v.phase === 'soon' ? `Începe pe ${shortDate(c.start)}` : v.daily ? `Ziua ${v.day} din ${c.days}` : `${v.thisWeek} din 3 săptămâna asta`}</small></span>
         </button>
         {v.phase === 'on' && <button type="button" className="pv-check" aria-pressed={v.today} aria-label={`${v.today ? 'Anulează bifa' : 'Bifează azi'}: ${c.name}`} onClick={() => check(c, today, !v.today)}><Icon name="check" size={32} /></button>}
       </div>
@@ -271,7 +274,7 @@ function Challenge({ c, data, act, check, share, go, cheer }) {
   const canYesterday = v.state(yesterday) !== 'out' && yesterday >= c.start && yesterday <= last
   return (
     <div style={{ '--c': c.color }} className="pv-one">
-      <header className="pv-bar"><button type="button" className="pv-icon" onClick={() => go('azi')} aria-label="Înapoi la Azi"><Icon name="back" size={26} /></button><h1>{c.name}</h1></header>
+      <header className="pv-bar"><button type="button" className="pv-icon" onClick={() => go('azi')} aria-label="Înapoi la Azi"><Icon name="back" size={26} /></button><h1><Emo c={c} />{c.name}</h1></header>
       <div className="pv-cols one">
       <div className="pv-col a">
       <section className="pv-card pv-big">
@@ -338,10 +341,10 @@ function Girls({ id, setId, data, cheer, share, go }) {
   return (
     <>
       <header className="pv-head"><h1>Fetele</h1></header>
-      {list.length > 1 && <div className="pv-chips">{list.map(x => <button key={x.id} aria-pressed={x === c} onClick={() => setId(x.id)}>{x.name}</button>)}</div>}
+      {list.length > 1 && <div className="pv-chips">{list.map(x => <button key={x.id} aria-pressed={x === c} onClick={() => setId(x.id)}><Emo c={x} />{x.name}</button>)}</div>}
       <div className="pv-cols girls">
       <div className="pv-col a">
-      <div className="pv-total"><b>{total}</b><span>{total === 1 ? 'zi reușită' : `${zileWord(total)} reușite`} împreună{list.length === 1 && <><br />{c.name}</>}</span></div>
+      <div className="pv-total"><b>{total}</b><span>{total === 1 ? 'zi reușită' : `${zileWord(total)} reușite`} împreună{list.length === 1 && <><br /><Emo c={c} />{c.name}</>}</span></div>
       {phase !== 'over' && <button className="pv-btn ghost last" onClick={() => share(c)}><Icon name="share" size={20} /> Invită fetele</button>}
       </div>
       <div className="pv-col b">
@@ -381,7 +384,7 @@ function Progress({ data, go }) {
       </div>
       <section className="pv-card"><h2>Zi cu zi</h2><div className="pv-heats">{all.map(({ c, v }) => (
         <button key={c.id} className="pv-heat" style={{ '--c': c.color }} onClick={() => go('azi', c.id)}>
-          <span><strong>{c.name}</strong><b>{v.n}</b></span>
+          <span><strong><Emo c={c} />{c.name}</strong><b>{v.n}</b></span>
           <span className="cells" aria-hidden="true">{Array.from({ length: c.days }, (_, i) => <i key={i} className={v.state(addDays(c.start, i))} />)}</span>
           <small>{range(c.start, c.days)}{v.phase === 'over' && ', încheiată'}</small>
         </button>))}</div></section>
@@ -393,23 +396,24 @@ function Progress({ data, go }) {
 function Discover({ data, act, go, onIdea }) {
   const [cat, setCat] = useState(null)
   const [busy, setBusy] = useState(null)
-  const show = x => !cat || x.category === cat
-  const open = data.discover.filter(show), ideas = IDEAS.filter(show)
+  const open = data.discover.filter(x => !cat || topicOf(x) === cat)
+  const groups = TOPICS.filter(t => !cat || t[0] === cat)
   return (
     <>
       <header className="pv-head"><h1>Descoperă</h1></header>
-      <div className="pv-chips">{[[null, 'Toate'], ...CATEGORIES].map(([k, t]) => <button key={t} aria-pressed={cat === k} onClick={() => setCat(k)}>{t}</button>)}</div>
+      <div className="pv-chips">{[[null, 'Toate'], ...TOPICS].map(([k, t, e]) => <button key={t} aria-pressed={cat === k} onClick={() => setCat(k)}>{e && <span className="pv-emo" aria-hidden="true">{e}</span>}{t}</button>)}</div>
       {data.pending?.length > 0 && <section className="pv-card"><h2>De aprobat</h2>{data.pending.map(p => <div key={p.id} className="pv-mod"><p><strong>{p.name}</strong><br />{range(p.start, p.days)}{p.by && `, de la ${p.by}`}</p><button className="yes" onClick={() => act('prov_moderate', { p_id: p.id, p_ok: true }, 'Aprobată.')}>Aprobă</button><button className="no" onClick={() => act('prov_moderate', { p_id: p.id, p_ok: false }, 'Respinsă.')}>Respinge</button></div>)}</section>}
       {open.length > 0 && <div className="pv-grid">{open.map((x, i) => (
         <article key={x.code} className="pv-card pv-disc" style={{ '--c': COLORS[i % COLORS.length] }}>
           <span className="num"><b>{x.days}</b><small>{zileWord(x.days)}</small></span>
-          <div><h2>{x.name}</h2><p>{range(x.start, x.days)}{x.freq === 'weekly3' && ', de 3 ori pe săptămână'}</p><p>{plural(x.count, 'O persoană înscrisă', 'înscrise')}</p></div>
+          <div><h2><Emo c={x} />{x.name}</h2><p>{range(x.start, x.days)}{x.freq === 'weekly3' && ', de 3 ori pe săptămână'}</p><p>{plural(x.count, 'O persoană înscrisă', 'înscrise')}</p></div>
           <button className="pv-btn" disabled={busy === x.code} aria-label={`Mă înscriu la ${x.name}`} onClick={async () => { setBusy(x.code); const id = await act('prov_join', { p_code: x.code }, 'Te-ai înscris. Spor!'); setBusy(null); if (id) go('azi', id) }}>Mă înscriu</button>
         </article>))}</div>}
-      {ideas.length > 0 && <><h2 className="pv-sub">{open.length ? 'Sau pornește una nouă' : 'Idei de pornit cu fetele'}</h2>
-        <div className="pv-grid">{ideas.map((x, i) => (
-          <button key={x.name} className="pv-card pv-disc idea" style={{ '--c': COLORS[(i + 1) % COLORS.length] }} onClick={() => onIdea(x)}>
-            <span className="num"><b>{x.days}</b><small>{zileWord(x.days)}</small></span><strong>{x.name}</strong><Icon name="plus" size={22} /></button>))}</div></>}
+      <h2 className="pv-sub">{open.length ? 'Sau pornește una nouă' : 'Idei de pornit cu fetele'}</h2>
+      {groups.map(([k, t]) => <section key={k} className="pv-topic">{!cat && <h3>{t}</h3>}
+        <div className="pv-grid">{IDEAS.filter(x => x.topic === k).map(x => (
+          <button key={x.name} className="pv-card pv-idea" onClick={() => onIdea(x)}>
+            <span className="tile" aria-hidden="true">{x.emoji}</span><span><strong>{x.name}</strong><small>{x.days} {zileWord(x.days)}{x.freq === 'weekly3' && ', de 3 ori pe săptămână'}</small></span><Icon name="plus" size={22} /></button>))}</div></section>)}
     </>
   )
 }
@@ -419,7 +423,7 @@ function New({ draft, data, act, go }) {
   const { today } = data
   const nextMonday = addDays(today, 7 - weekday(today))
   const starts = [[today, 'Azi'], [addDays(today, 1), 'Mâine'], [nextMonday, `Luni, ${shortDate(nextMonday)}`], [firstOfNextMonth(today), shortDate(firstOfNextMonth(today))]].filter((s, i, a) => a.findIndex(x => x[0] === s[0]) === i)
-  const [f, setF] = useState({ name: draft?.name || '', days: draft?.days || 21, category: draft?.category || 'mine', start: today, freq: 'daily', hour: '20:30', visibility: 'link' })
+  const [f, setF] = useState({ name: draft?.name || '', days: draft?.days || 21, category: draft?.category || 'mine', start: today, freq: draft?.freq || 'daily', hour: '20:30', visibility: 'link' })
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   const input = useRef(null)
@@ -441,7 +445,9 @@ function New({ draft, data, act, go }) {
       <div className="pv-col a">
       <div className="pv-card"><label htmlFor="pv-name">Ce vă propuneți?</label>
         <input id="pv-name" ref={input} value={f.name} maxLength={60} placeholder="O lună fără zahăr" aria-invalid={!!err} aria-describedby={err ? 'pv-err' : undefined} onChange={e => { set('name')(e.target.value); setErr('') }} />
-        {err && <p id="pv-err" className="pv-err">{err}</p>}</div>
+        {err && <p id="pv-err" className="pv-err">{err}</p>}
+        <p className="pv-small">{f.name.trim().length > 2 && emojiOf(f) ? <>Apare ca: <Emo c={f} />{f.name}</> : 'Sau alege o idee:'}</p>
+        <div className="pv-picks">{picks.map(x => <button key={x.name} type="button" aria-pressed={f.name === x.name} onClick={() => { setF(y => ({ ...y, name: x.name, days: x.days, category: x.category, freq: x.freq })); setErr('') }}><span className="pv-emo" aria-hidden="true">{x.emoji}</span>{x.name}</button>)}<button type="button" onClick={() => go('descopera')}>Toate ideile</button></div></div>
       <div className="pv-card pv-len">
         <label htmlFor="pv-days">Câte zile?</label>
         <div className="row">
