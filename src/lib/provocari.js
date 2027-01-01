@@ -52,7 +52,6 @@ export const CHEERS = {
   cheer: ['Mai e timp azi. Hai că poți!', 'Îți țin pumnii pentru azi.', 'Suntem cu tine. Te așteptăm la bifă.', 'Zi grea? Mâine mergem mai departe împreună.'],
   congrats: ['Bravo! Încă o zi reușită.', 'Ce bine îți iese!', 'Mă motivezi și pe mine.', 'Felicitări! Ținem ritmul împreună.'],
 }
-export const CATEGORIES = [['food', 'Mâncare'], ['home', 'Casă'], ['mine', 'Pentru mine']]
 // Subiectele din Descoperă; emoji-ul e cel folosit când numele provocării nu spune nimic mai precis
 export const TOPICS = [['food', 'Mâncare', '🥗'], ['move', 'Mișcare', '👟'], ['mine', 'Pentru mine', '🌿'], ['screen', 'Fără ecrane', '📵'], ['home', 'Casă', '🏠'], ['money', 'Bani', '💰']]
 const idea = (emoji, name, days, topic, category, freq = 'daily') => ({ emoji, name, days, topic, category, freq })

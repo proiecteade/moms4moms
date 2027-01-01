@@ -207,8 +207,13 @@
 .pv-welcome,.pv-empty{display:flex;flex-direction:column;gap:16px;margin:auto 0;text-align:center}
 .pv-welcome h1{font-size:38px}
 .pv-welcome>p{font-size:18px}
-.pv-samples{display:grid;gap:10px;list-style:none;text-align:left}
-.pv-samples li{display:grid;grid-template-columns:76px 1fr;align-items:center;padding:14px 16px 12px 8px;border-radius:24px;background:#fff;font-size:18px;font-weight:700}
+.pv-samples{text-align:left}
+.pv-samples h2{padding:0 4px 10px}
+.pv-samples ul{display:grid;gap:10px;list-style:none}
+.pv-samples em small{display:block;margin-top:2px;font-size:15px;font-weight:500;color:var(--mu)}
+.pv-samples em a{color:inherit;text-decoration:none}
+.pv-samples em a::after{content:'';position:absolute;inset:0;border-radius:inherit}
+.pv-samples li{position:relative;display:grid;grid-template-columns:76px 1fr;align-items:center;padding:14px 16px 12px 8px;border-radius:24px;background:#fff;font-size:18px;font-weight:700}
 .pv-samples b{grid-row:1;text-align:center;font-size:48px;line-height:.95;letter-spacing:-.05em}
 .pv-samples em{grid-row:1/3;grid-column:2;font-style:normal}
 .pv-samples li>span{grid-area:2/1;text-align:center;font-size:14px;font-weight:600;color:var(--mu)}
@@ -307,9 +312,11 @@ body:has(.pv) .toast.error{background:#A8321C}
 .pv-welcome.split .pv-hero{display:block;grid-column:1;align-self:end}
 .pv-welcome.split h1{margin-bottom:20px;font-size:clamp(56px,6vw,92px);line-height:1;letter-spacing:-.04em}
 .pv-welcome.split .pv-hero p{max-width:30em;font-size:21px;line-height:1.5}
-.pv-welcome.split .pv-samples{grid-area:1/2/span 4/3;gap:16px}
-.pv-welcome.split .pv-samples li{grid-template-columns:150px 1fr;padding:26px 28px 22px 16px;border-radius:30px;font-size:24px}
-.pv-welcome.split .pv-samples b{font-size:96px}
+.pv-welcome.split .pv-samples{grid-area:1/2/span 4/3}
+.pv-welcome.split .pv-samples ul{gap:12px}
+.pv-samples li:has(a):hover{background:#E6F1ED}
+.pv-welcome.split .pv-samples li{grid-template-columns:130px 1fr;padding:18px 24px 15px 12px;border-radius:26px;font-size:22px}
+.pv-welcome.split .pv-samples b{font-size:76px}
 .pv-welcome.split .pv-samples li>span{font-size:16px}
 .pv-welcome.split .pv-btn{max-width:300px;margin-top:12px}
 .pv-welcome.split .pv-link{justify-self:start;padding:0}

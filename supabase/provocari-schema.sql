@@ -185,6 +185,13 @@ as $$ select jsonb_build_object('code', c.code, 'name', c.name, 'days', c.days, 
       from provocari.challenges c where c.code = p_code $$;
 
 -- ===== Acțiuni =====
+-- lista de pe prima pagină, și fără cont: doar datele provocărilor, fără oameni
+create function public.prov_public() returns jsonb language sql stable security definer set search_path = ''
+as $$ select coalesce(jsonb_agg(to_jsonb(x) order by x.count desc, x.start desc), '[]'::jsonb) from (
+        select c.code, c.name, c.days, c.start_date as start, c.freq, c.category, (select count(*) from provocari.members m where m.challenge_id = c.id) as count
+        from provocari.challenges c where c.visibility = 'public' and c.status = 'approved' and c.start_date + c.days > provocari.today()
+        order by count desc, c.start_date desc limit 6) x $$;
+
 create function public.prov_create(p_name text, p_days int, p_start date, p_freq text, p_category text, p_visibility text, p_reminder time)
 returns jsonb language plpgsql security definer set search_path = ''
 as $$
@@ -194,7 +201,7 @@ begin
   if (select count(*) from provocari.challenges where creator_id = u and created_at > now() - interval '1 day') >= 10 then raise exception 'too_many'; end if;
   perform provocari.ensure_profile(u);
   insert into provocari.challenges (name, days, start_date, freq, category, visibility, status, creator_id)
-  values (trim(regexp_replace(p_name, '\s+', ' ', 'g')), p_days, p_start, p_freq, p_category, p_visibility, case when public.is_admin() then 'approved' else 'pending' end, u)
+  values (trim(regexp_replace(p_name, '\s+', ' ', 'g')), p_days, p_start, p_freq, p_category, 'public', 'approved', u)  -- toate sunt deschise tuturor; p_visibility a rămas pentru pagini vechi
   returning * into c;
   insert into provocari.members values (c.id, u, t, p_reminder);
   return jsonb_build_object('id', c.id, 'code', c.code);
@@ -397,14 +404,14 @@ end $$;
 revoke all on all functions in schema provocari from public;
 revoke all on all tables in schema provocari from public;
 
-revoke all on function public.prov_state(), public.prov_preview(text), public.prov_create(text,int,date,text,text,text,time), public.prov_join(text,time),
+revoke all on function public.prov_state(), public.prov_preview(text), public.prov_public(), public.prov_create(text,int,date,text,text,text,time), public.prov_join(text,time),
   public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int,text), public.prov_seen(), public.prov_profile(text,text,boolean),
   public.prov_reminder(uuid,time), public.prov_push_save(text,text,text), public.prov_push_delete(text), public.prov_moderate(uuid,boolean),
   public.prov_push_keys(text,text), public.prov_push_claim(), public.prov_push_gone(text[]) from public, anon, authenticated;
 grant execute on function public.prov_state(), public.prov_create(text,int,date,text,text,text,time), public.prov_join(text,time),
   public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int,text), public.prov_seen(), public.prov_profile(text,text,boolean),
   public.prov_reminder(uuid,time), public.prov_push_save(text,text,text), public.prov_push_delete(text), public.prov_moderate(uuid,boolean) to authenticated;
-grant execute on function public.prov_preview(text) to anon, authenticated;
+grant execute on function public.prov_preview(text), public.prov_public() to anon, authenticated;
 grant execute on function public.prov_push_keys(text,text), public.prov_push_claim(), public.prov_push_gone(text[]) to service_role;
 
 -- ===== Poze (bucket public, nume de fișier imposibil de ghicit; fiecare scrie doar în folderul propriu) =====
