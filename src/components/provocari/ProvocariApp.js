@@ -116,12 +116,14 @@ export default function ProvocariApp({ invite }) {
         : <Discover onIdea={i => { setDraft(i); go('nou') }} {...ctx} />}
 
       <div className="pv-tabs" role="navigation" aria-label="Provocări">
+        <div className="pv-brand"><Icon name="check" size={20} /> Provocări</div>
         {[['azi', 'Azi', 'check'], ['fetele', 'Fetele', 'people'], ['nou', 'Provocare nouă', 'plus'], ['progres', 'Progres', 'chart'], ['descopera', 'Descoperă', 'search']].map(([k, label, icon]) => (
           <button key={k} type="button" className={k === 'nou' ? 'plus' : ''} aria-label={label} aria-current={tab === k ? 'page' : undefined}
             onClick={() => { if (k === 'nou') setDraft(null); setInviteDone(true); go(k) }}>
-            <span><Icon name={icon} size={26} /></span>{k !== 'nou' && label}
+            <span><Icon name={icon} size={26} /></span>{k !== 'nou' ? label : <em>{label}</em>}
           </button>
         ))}
+        <div className="pv-side-foot"><button type="button" onClick={() => setSheet({ type: 'profile' })}><Avatar person={data.me} size={40} />{data.me.name}</button><Link href="/">moms4moms.ro</Link></div>
       </div>
     </Shell>
   )
@@ -134,11 +136,11 @@ const login = () => window.dispatchEvent(new CustomEvent('openAuth'))
 function Welcome({ invite }) {
   const inv = invite?.data
   return (
-    <div className="pv-welcome">
+    <div className={`pv-welcome${inv ? '' : ' split'}`}>
       {inv
         ? <InviteCard inv={inv} />
-        : <><h1>Provocări cu fetele</h1>
-            <p>O lună fără zahăr, 10 pagini pe zi sau ce vreți voi. Bifezi în fiecare zi, vezi cine a bifat și vă încurajați una pe alta.</p>
+        : <><div className="pv-hero"><h1>Provocări cu fetele</h1>
+            <p>O lună fără zahăr, 10 pagini pe zi sau ce vreți voi. Bifezi în fiecare zi, vezi cine a bifat și vă încurajați una pe alta.</p></div>
             <ul className="pv-samples" aria-label="Idei de provocări">{IDEAS.slice(0, 3).map((i, k) => <li key={i.name}><b style={{ color: COLORS[k] }}>{i.days}</b><span>{zileWord(i.days)}</span>{i.name}</li>)}</ul></>}
       {inv?.ended ? null : <button type="button" className="pv-btn" onClick={login}>{inv ? 'Intră în cont și înscrie-te' : 'Intră în cont'}</button>}
       <p className="pv-small">Folosești contul tău Moms4Moms, cu Google sau Facebook.</p>
@@ -172,7 +174,7 @@ function Invite({ invite, act, onDone }) {
 }
 
 // ===== Azi =====
-function Today({ data, phone, check, go, setSheet }) {
+function Today({ data, phone, check, go, setSheet, cheer }) {
   const { today, me } = data
   const items = data.challenges.map(c => ({ c, v: view(c, c.me, today) })).filter(x => x.v.phase !== 'over')
   const active = items.filter(x => x.v.phase === 'on')
@@ -193,15 +195,20 @@ function Today({ data, phone, check, go, setSheet }) {
         {week.map(({ d, value }, i) => <li key={d} className={d > today ? 'next' : d === today ? 'now' : ''} aria-current={d === today ? 'date' : undefined}>{'LMMJVSD'[i]}<Ring size={42} width={4} value={value} color={TEAL}>{dayNum(d)}</Ring></li>)}
       </ol>
 
+      <div className="pv-cols today">
+      <div className="pv-col a">
       {data.received.length > 0 && <div className="pv-card pv-got"><h2>Mesaje pentru tine</h2>{data.received.map(r => (
         <div key={r.id}><Avatar person={r} size={36} /><p><b>{r.name}</b> {CHEERS[r.kind][r.msg - 1]}</p></div>))}</div>}
 
-      {items.map(({ c, v }) => <TodayCard key={c.id} c={c} v={v} today={today} check={check} open={() => go('azi', c.id)} />)}
+      {items.length > 0 && <div className="pv-grid">{items.map(({ c, v }) => <TodayCard key={c.id} c={c} v={v} today={today} check={check} open={() => go('azi', c.id)} />)}</div>}
 
       {items.length === 0 && <div className="pv-card pv-start"><h2>Nu ești în nicio provocare</h2><p>Pornește una și trimite linkul fetelor sau vezi ce provocări sunt deschise.</p>
         <button className="pv-btn" onClick={() => go('nou')}>Pornește o provocare</button><button className="pv-btn ghost" onClick={() => go('descopera')}>Vezi provocările</button></div>}
 
       <PhoneCard phone={phone} setSheet={setSheet} />
+      </div>
+      {active[0] && <aside className="pv-col b pv-desk"><section className="pv-card"><h2>Fetele</h2><p>{active[0].c.name}</p><People c={active[0].c} data={data} cheer={cheer} /></section></aside>}
+      </div>
     </>
   )
 }
@@ -265,6 +272,8 @@ function Challenge({ c, data, act, check, share, go, cheer }) {
   return (
     <div style={{ '--c': c.color }} className="pv-one">
       <header className="pv-bar"><button type="button" className="pv-icon" onClick={() => go('azi')} aria-label="Înapoi la Azi"><Icon name="back" size={26} /></button><h1>{c.name}</h1></header>
+      <div className="pv-cols one">
+      <div className="pv-col a">
       <section className="pv-card pv-big">
         <Ring size={210} width={15} value={v.n / (v.daily ? c.days : Math.max(1, Math.round(c.days / 7 * 3)))} color={c.color}><b>{v.n}</b><small>{v.daily ? `din ${c.days} ${zileWord(c.days)}` : zileWord(v.n)}</small></Ring>
         <div className="stats"><div><b>{v.n}</b>{v.n === 1 ? 'reușită' : 'reușite'}</div>{v.daily && <div><b>{v.missed}</b>{v.missed === 1 ? 'sărită' : 'sărite'}</div>}<div><b>{v.left}</b>{v.left === 1 ? 'rămasă' : 'rămase'}</div></div>
@@ -272,6 +281,14 @@ function Challenge({ c, data, act, check, share, go, cheer }) {
         {v.phase !== 'on' && <p>{v.phase === 'soon' ? `Începe pe ${shortDate(c.start)}.` : `S-a încheiat pe ${shortDate(v.end)}.`}</p>}
       </section>
       <button className="pv-btn ghost" onClick={() => share(c)}><Icon name="share" size={20} /> Invită fetele</button>
+      <section className="pv-card last"><h2>Când să-ți amintim?</h2><Segments options={HOURS} value={c.reminder} onChange={t => act('prov_reminder', { p_id: c.id, p_time: t }, t ? `Îți amintim la ${t}.` : 'Nu îți mai amintim.')} label="Ora notificării" /></section>
+      {c.visibility === 'public' && c.mine && c.status !== 'approved' && <p className="pv-small last">{c.status === 'pending' ? 'Apare în Descoperă după ce o aprobă Moms4Moms. Până atunci poți trimite linkul.' : 'Nu a fost aprobată pentru Descoperă, dar poți trimite linkul.'}</p>}
+      {leaving
+        ? <div className="pv-card last"><h2>Ieși din provocare?</h2><p>Bifele tale se șterg.{c.members.length === 1 && ' Ești singura înscrisă, deci dispare și provocarea.'}</p><button className="pv-btn danger" onClick={async () => { if (await act('prov_leave', { p_id: c.id }, 'Ai ieșit din provocare.')) go('azi') }}>Ies din provocare</button><button className="pv-btn ghost" onClick={() => setLeaving(false)}>Rămân</button></div>
+        : <button className="pv-link last" onClick={() => setLeaving(true)}>Ies din provocare</button>}
+      </div>
+      <div className="pv-col b">
+      <section className="pv-card ppl"><h2>{v.phase === 'on' ? `${c.members.filter(m => m.done.includes(today)).length} din ${c.members.length} au bifat azi` : plural(c.members.length, 'O persoană înscrisă', 'înscrise')}</h2><People c={c} data={data} cheer={cheer} /></section>
       <section className="pv-card">
         <div className="pv-month">
           <button className="pv-icon" aria-label="Luna anterioară" disabled={month <= c.start} onClick={() => setMonth(addDays(month, -1).slice(0, 7) + '-01')}><Icon name="back" size={20} /></button>
@@ -287,12 +304,8 @@ function Challenge({ c, data, act, check, share, go, cheer }) {
         })}</div>
         {canYesterday && v.state(yesterday) !== 'done' && v.phase === 'on' && <p className="pv-small">Ai uitat să bifezi ieri? Apasă pe {dayNum(yesterday)} în calendar.</p>}
       </section>
-      <section className="pv-card"><h2>{v.phase === 'on' ? `${c.members.filter(m => m.done.includes(today)).length} din ${c.members.length} au bifat azi` : plural(c.members.length, 'O persoană înscrisă', 'înscrise')}</h2><People c={c} data={data} cheer={cheer} /></section>
-      <section className="pv-card"><h2>Când să-ți amintim?</h2><Segments options={HOURS} value={c.reminder} onChange={t => act('prov_reminder', { p_id: c.id, p_time: t }, t ? `Îți amintim la ${t}.` : 'Nu îți mai amintim.')} label="Ora notificării" /></section>
-      {c.visibility === 'public' && c.mine && c.status !== 'approved' && <p className="pv-small">{c.status === 'pending' ? 'Apare în Descoperă după ce o aprobă Moms4Moms. Până atunci poți trimite linkul.' : 'Nu a fost aprobată pentru Descoperă, dar poți trimite linkul.'}</p>}
-      {leaving
-        ? <div className="pv-card"><h2>Ieși din provocare?</h2><p>Bifele tale se șterg.{c.members.length === 1 && ' Ești singura înscrisă, deci dispare și provocarea.'}</p><button className="pv-btn danger" onClick={async () => { if (await act('prov_leave', { p_id: c.id }, 'Ai ieșit din provocare.')) go('azi') }}>Ies din provocare</button><button className="pv-btn ghost" onClick={() => setLeaving(false)}>Rămân</button></div>
-        : <button className="pv-link" onClick={() => setLeaving(true)}>Ies din provocare</button>}
+      </div>
+      </div>
     </div>
   )
 }
@@ -326,9 +339,15 @@ function Girls({ id, setId, data, cheer, share, go }) {
     <>
       <header className="pv-head"><h1>Fetele</h1></header>
       {list.length > 1 && <div className="pv-chips">{list.map(x => <button key={x.id} aria-pressed={x === c} onClick={() => setId(x.id)}>{x.name}</button>)}</div>}
+      <div className="pv-cols girls">
+      <div className="pv-col a">
       <div className="pv-total"><b>{total}</b><span>{total === 1 ? 'zi reușită' : `${zileWord(total)} reușite`} împreună{list.length === 1 && <><br />{c.name}</>}</span></div>
+      {phase !== 'over' && <button className="pv-btn ghost last" onClick={() => share(c)}><Icon name="share" size={20} /> Invită fetele</button>}
+      </div>
+      <div className="pv-col b">
       <section className="pv-card"><h2>{phase === 'on' ? `${c.members.filter(m => m.done.includes(data.today)).length} din ${c.members.length} au bifat azi` : phase === 'soon' ? `Începe pe ${shortDate(c.start)}` : 'S-a încheiat'}</h2><People c={c} data={data} cheer={cheer} /></section>
-      {phase !== 'over' && <button className="pv-btn ghost" onClick={() => share(c)}><Icon name="share" size={20} /> Invită fetele</button>}
+      </div>
+      </div>
     </>
   )
 }
@@ -360,12 +379,12 @@ function Progress({ data, go }) {
         <div className="pv-card"><b>{best.v.streak}</b>{best.v.streak === 1 ? 'zi la rând' : `${zileWord(best.v.streak)} la rând`}{best.v.streak > 0 && all.length > 1 && <>, {best.c.name}</>}</div>
         <div className="pv-card"><b>{all.filter(x => x.v.phase === 'on').length}</b>{all.filter(x => x.v.phase === 'on').length === 1 ? 'provocare în curs' : 'provocări în curs'}</div>
       </div>
-      <section className="pv-card"><h2>Zi cu zi</h2>{all.map(({ c, v }) => (
+      <section className="pv-card"><h2>Zi cu zi</h2><div className="pv-heats">{all.map(({ c, v }) => (
         <button key={c.id} className="pv-heat" style={{ '--c': c.color }} onClick={() => go('azi', c.id)}>
           <span><strong>{c.name}</strong><b>{v.n}</b></span>
           <span className="cells" aria-hidden="true">{Array.from({ length: c.days }, (_, i) => <i key={i} className={v.state(addDays(c.start, i))} />)}</span>
           <small>{range(c.start, c.days)}{v.phase === 'over' && ', încheiată'}</small>
-        </button>))}</section>
+        </button>))}</div></section>
     </>
   )
 }
@@ -381,16 +400,16 @@ function Discover({ data, act, go, onIdea }) {
       <header className="pv-head"><h1>Descoperă</h1></header>
       <div className="pv-chips">{[[null, 'Toate'], ...CATEGORIES].map(([k, t]) => <button key={t} aria-pressed={cat === k} onClick={() => setCat(k)}>{t}</button>)}</div>
       {data.pending?.length > 0 && <section className="pv-card"><h2>De aprobat</h2>{data.pending.map(p => <div key={p.id} className="pv-mod"><p><strong>{p.name}</strong><br />{range(p.start, p.days)}{p.by && `, de la ${p.by}`}</p><button className="yes" onClick={() => act('prov_moderate', { p_id: p.id, p_ok: true }, 'Aprobată.')}>Aprobă</button><button className="no" onClick={() => act('prov_moderate', { p_id: p.id, p_ok: false }, 'Respinsă.')}>Respinge</button></div>)}</section>}
-      {open.map((x, i) => (
+      {open.length > 0 && <div className="pv-grid">{open.map((x, i) => (
         <article key={x.code} className="pv-card pv-disc" style={{ '--c': COLORS[i % COLORS.length] }}>
           <span className="num"><b>{x.days}</b><small>{zileWord(x.days)}</small></span>
           <div><h2>{x.name}</h2><p>{range(x.start, x.days)}{x.freq === 'weekly3' && ', de 3 ori pe săptămână'}</p><p>{plural(x.count, 'O persoană înscrisă', 'înscrise')}</p></div>
           <button className="pv-btn" disabled={busy === x.code} aria-label={`Mă înscriu la ${x.name}`} onClick={async () => { setBusy(x.code); const id = await act('prov_join', { p_code: x.code }, 'Te-ai înscris. Spor!'); setBusy(null); if (id) go('azi', id) }}>Mă înscriu</button>
-        </article>))}
+        </article>))}</div>}
       {ideas.length > 0 && <><h2 className="pv-sub">{open.length ? 'Sau pornește una nouă' : 'Idei de pornit cu fetele'}</h2>
-        {ideas.map((x, i) => (
+        <div className="pv-grid">{ideas.map((x, i) => (
           <button key={x.name} className="pv-card pv-disc idea" style={{ '--c': COLORS[(i + 1) % COLORS.length] }} onClick={() => onIdea(x)}>
-            <span className="num"><b>{x.days}</b><small>{zileWord(x.days)}</small></span><strong>{x.name}</strong><Icon name="plus" size={22} /></button>))}</>}
+            <span className="num"><b>{x.days}</b><small>{zileWord(x.days)}</small></span><strong>{x.name}</strong><Icon name="plus" size={22} /></button>))}</div></>}
     </>
   )
 }
@@ -405,25 +424,38 @@ function New({ draft, data, act, go }) {
   const [busy, setBusy] = useState(false)
   const input = useRef(null)
   const set = k => v => setF(x => ({ ...x, [k]: v }))
+  const days = Math.min(100, Math.max(3, Number(f.days) || 21))
+  const setDays = n => set('days')(Math.min(100, Math.max(3, n)))
   async function submit(e) {
     e.preventDefault()
     if (f.name.trim().length < 3) { setErr('Scrie ce vă propuneți, cel puțin 3 litere.'); input.current.focus(); return }
     setBusy(true)
-    const r = await act('prov_create', { p_name: f.name, p_days: f.days, p_start: f.start, p_freq: f.freq, p_category: f.category, p_visibility: f.visibility, p_reminder: f.hour }, 'Provocarea e pornită. Invită fetele!')
+    const r = await act('prov_create', { p_name: f.name, p_days: days, p_start: f.start, p_freq: f.freq, p_category: f.category, p_visibility: f.visibility, p_reminder: f.hour }, 'Provocarea e pornită. Invită fetele!')
     setBusy(false)
     if (r) go('azi', r.id)
   }
   return (
     <form onSubmit={submit} noValidate>
       <header className="pv-head"><h1>Provocare nouă</h1></header>
+      <div className="pv-cols new">
+      <div className="pv-col a">
       <div className="pv-card"><label htmlFor="pv-name">Ce vă propuneți?</label>
         <input id="pv-name" ref={input} value={f.name} maxLength={60} placeholder="O lună fără zahăr" aria-invalid={!!err} aria-describedby={err ? 'pv-err' : undefined} onChange={e => { set('name')(e.target.value); setErr('') }} />
         {err && <p id="pv-err" className="pv-err">{err}</p>}</div>
       <div className="pv-card pv-len">
-        <button type="button" aria-label="Mai puține zile" disabled={f.days <= 3} onClick={() => set('days')(f.days > 30 ? Math.max(30, f.days - 7) : f.days > 7 ? f.days === 30 ? 28 : Math.max(7, f.days - 7) : f.days - 1)}><Icon name="minus" size={28} /></button>
-        <div aria-live="polite"><b>{f.days}</b>{zileWord(f.days)}</div>
-        <button type="button" aria-label="Mai multe zile" disabled={f.days >= 100} onClick={() => set('days')(f.days < 7 ? f.days + 1 : f.days === 28 ? 30 : Math.min(100, f.days + 7))}><Icon name="plus" size={28} /></button>
+        <label htmlFor="pv-days">Câte zile?</label>
+        <div className="row">
+          <button type="button" aria-label="O zi mai puțin" disabled={days <= 3} onClick={() => setDays(days - 1)}><Icon name="minus" size={28} /></button>
+          <div><input id="pv-days" type="text" inputMode="numeric" pattern="[0-9]*" maxLength={3} value={f.days} aria-describedby="pv-days-hint"
+            onFocus={e => e.target.select()} onChange={e => set('days')(e.target.value.replace(/\D/g, ''))} onBlur={() => setDays(days)}
+            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur() } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); setDays(days + (e.key === 'ArrowUp' ? 1 : -1)) } }} />{zileWord(days)}</div>
+          <button type="button" aria-label="O zi mai mult" disabled={days >= 100} onClick={() => setDays(days + 1)}><Icon name="plus" size={28} /></button>
+        </div>
+        <Segments options={[7, 14, 21, 30].map(n => [n, n])} value={days} onChange={setDays} label="Durate obișnuite" />
+        <p id="pv-days-hint" className="pv-small">Apasă pe număr și scrie tu, între 3 și 100.</p>
       </div>
+      </div>
+      <div className="pv-col b">
       <div className="pv-card pv-opts">
         <h2>Când începe</h2><Segments options={starts} cols={2} value={f.start} onChange={set('start')} label="Când începe" />
         <h2>Cât de des</h2><Segments options={[['daily', 'În fiecare zi'], ['weekly3', 'De 3 ori pe săptămână']]} value={f.freq} onChange={set('freq')} label="Cât de des" />
@@ -432,6 +464,8 @@ function New({ draft, data, act, go }) {
         {f.visibility === 'public' && <><p className="pv-small">Apare în Descoperă după ce o aprobă Moms4Moms. Linkul merge imediat.</p><h2>Categoria</h2><Segments options={CATEGORIES} value={f.category} onChange={set('category')} label="Categoria" /></>}
       </div>
       <button className="pv-btn" disabled={busy}>{busy ? 'Se pornește…' : 'Pornește provocarea'}</button>
+      </div>
+      </div>
     </form>
   )
 }
