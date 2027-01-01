@@ -168,7 +168,9 @@ begin
         join provocari.profiles me on me.user_id = u
       where h.to_user = u and h.day > t - 30 order by h.id desc limit 60) x), '[]'::jsonb),
     'discover', coalesce((select jsonb_agg(jsonb_build_object('code', c.code, 'name', c.name, 'days', c.days, 'start', c.start_date, 'freq', c.freq, 'category', c.category,
-        'count', (select count(*) from provocari.members x where x.challenge_id = c.id)) order by c.start_date desc)
+        'count', (select count(*) from provocari.members x where x.challenge_id = c.id),
+        'people', (select jsonb_agg(jsonb_build_object('id', y.user_id, 'name', y.name, 'photo', y.photo)) from (
+          select x.user_id, p.name, p.photo from provocari.members x join provocari.profiles p on p.user_id = x.user_id where x.challenge_id = c.id order by x.joined, p.name limit 50) y)) order by c.start_date desc)
       from provocari.challenges c where c.visibility = 'public' and c.status = 'approved' and c.start_date + c.days > t
         and not exists (select 1 from provocari.members x where x.challenge_id = c.id and x.user_id = u)), '[]'::jsonb),
     'pending', case when public.is_admin() then coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'name', c.name, 'days', c.days, 'start', c.start_date, 'by', p.name) order by c.created_at)

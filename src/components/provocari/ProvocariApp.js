@@ -121,7 +121,7 @@ export default function ProvocariApp({ invite }) {
   return (
     <Shell sheet={sheets}>
       {invite && !inviteDone && !isIn
-        ? <Invite invite={invite} act={act} onDone={id => { setInviteDone(true); window.history.replaceState(null, '', '/provocari'); go(id ? 'azi' : 'azi', id) }} />
+        ? <Invite invite={invite} people={data.discover.find(x => x.code === invite.code)?.people} act={act} onDone={id => { setInviteDone(true); window.history.replaceState(null, '', '/provocari'); go(id ? 'azi' : 'azi', id) }} />
         : open ? <Challenge key={open.id} c={open} {...ctx} />
         : tab === 'azi' ? <Today {...ctx} />
         : tab === 'fetele' ? <Girls id={girlsId} setId={setGirlsId} {...ctx} />
@@ -180,7 +180,7 @@ const InviteCard = ({ inv }) => (
   </div>
 )
 
-function Invite({ invite, act, onDone }) {
+function Invite({ invite, people, act, onDone }) {
   const [hour, setHour] = useState('20:30')
   const [busy, setBusy] = useState(false)
   const inv = invite.data
@@ -188,6 +188,7 @@ function Invite({ invite, act, onDone }) {
   return (
     <>
       <InviteCard inv={inv} />
+      {people?.length > 0 && <div className="pv-card"><h2>Cine e deja înscrisă</h2><Who people={people} count={inv.count} /></div>}
       {!inv.ended && <div className="pv-card"><h2>Când să-ți amintim?</h2><Segments options={HOURS} value={hour} onChange={setHour} label="Ora notificării" /></div>}
       {!inv.ended && <button className="pv-btn" disabled={busy} onClick={async () => { setBusy(true); const id = await act('prov_join', { p_code: invite.code, p_reminder: hour }, 'Te-ai înscris. Spor!'); setBusy(false); if (id) onDone(id) }}>Mă înscriu</button>}
       <button className="pv-btn ghost" onClick={() => onDone()}>{inv.ended ? 'Vezi provocările' : 'Nu acum'}</button>
@@ -230,7 +231,7 @@ function Today({ data, phone, check, go, setSheet, cheer }) {
       <PhoneCard phone={phone} setSheet={setSheet} />
 
       {others.length > 0 && <section className="pv-card pv-comm"><div className="top"><h2>Active în comunitate</h2><button type="button" className="pv-link" onClick={() => go('descopera')}>Vezi toate</button></div>
-        {others.map(x => <button key={x.code} type="button" onClick={() => go('descopera')}><span className="tile" aria-hidden="true">{emojiOf(x) || '🎯'}</span><span><strong>{x.name}</strong><small>{when(x, today)}, {plural(x.count, 'o persoană înscrisă', 'înscrise')}</small></span></button>)}</section>}
+        {others.map(x => <button key={x.code} type="button" onClick={() => go('descopera')}><span className="tile" aria-hidden="true">{emojiOf(x) || '🎯'}</span><span><strong>{x.name}</strong><small>{when(x, today)}.{x.people?.length > 0 && ` Înscrise: ${whoIn(x.people, x.count, 2)}`}</small></span></button>)}</section>}
       </div>
       {active[0] && <aside className="pv-col b pv-desk"><section className="pv-card"><h2>Fetele</h2><p><Emo c={active[0].c} />{active[0].c.name}</p><People c={active[0].c} data={data} cheer={cheer} /></section></aside>}
       </div>
@@ -438,13 +439,25 @@ function Progress({ data, go }) {
 }
 
 // ===== Descoperă =====
+const whoIn = (people, count, show = 3) => {
+  const n = people.slice(0, show).map(p => p.name), rest = count - n.length
+  return rest > 0 ? `${n.join(', ')} și încă ${rest}` : n.length > 1 ? `${n.slice(0, -1).join(', ')} și ${n.at(-1)}` : n[0] || ''
+}
+function Who({ people, count }) {
+  const [all, setAll] = useState(false)
+  if (!people?.length) return null
+  return (
+    <div className="pv-who"><span className="pv-faces">{people.slice(0, 5).map(p => <Avatar key={p.id} person={p} size={36} />)}</span>
+      <p>{whoIn(people, count, all ? 50 : 5)}{!all && count > 5 && <> <button type="button" onClick={() => setAll(true)}>Vezi toate</button></>}</p></div>
+  )
+}
 const when = (x, today) => x.start > today ? `Începe pe ${shortDate(x.start)}` : `Ziua ${diffDays(today, x.start) + 1} din ${x.days}`
 
 function Discover({ data, act, go, onIdea }) {
   const [cat, setCat] = useState(null)
   const [busy, setBusy] = useState(null)
   const { today } = data
-  const mine = data.challenges.filter(c => c.visibility === 'public' && c.status === 'approved' && addDays(c.start, c.days) > today).map(c => ({ ...c, count: c.members.length, joined: true }))
+  const mine = data.challenges.filter(c => c.visibility === 'public' && c.status === 'approved' && addDays(c.start, c.days) > today).map(c => ({ ...c, count: c.members.length, people: c.members, joined: true }))
   const all = [...data.discover, ...mine], open = all.filter(x => !cat || topicOf(x) === cat)
   const groups = TOPICS.filter(t => !cat || t[0] === cat)
   return (
@@ -456,6 +469,7 @@ function Discover({ data, act, go, onIdea }) {
         <article key={x.code} className="pv-card pv-disc" style={{ '--c': COLORS[i % COLORS.length] }}>
           <span className="num"><b>{x.days}</b><small>{zileWord(x.days)}</small></span>
           <div><h3><Emo c={x} />{x.name}</h3><p>{when(x, today)}{x.freq === 'weekly3' && ', de 3 ori pe săptămână'}</p><p>{plural(x.count, 'O persoană înscrisă', 'înscrise')}</p></div>
+          <Who people={x.people} count={x.count} />
           {x.joined ? <button className="pv-btn ghost" aria-label={`Ești înscrisă. Deschide ${x.name}`} onClick={() => go('azi', x.id)}>Ești înscrisă. Deschide</button>
             : <button className="pv-btn" disabled={busy === x.code} aria-label={`Mă înscriu la ${x.name}`} onClick={async () => { setBusy(x.code); const id = await act('prov_join', { p_code: x.code }, 'Te-ai înscris. Spor!'); setBusy(null); if (id) go('azi', id) }}>Mă înscriu</button>}
         </article>))}</div>
@@ -517,7 +531,7 @@ function New({ draft, data, act, go }) {
         <h2>Când începe</h2><Segments options={starts} cols={2} value={f.start} onChange={set('start')} label="Când începe" />
         <h2>Cât de des</h2><Segments options={[['daily', 'În fiecare zi'], ['weekly3', 'De 3 ori pe săptămână']]} value={f.freq} onChange={set('freq')} label="Cât de des" />
         <h2>Îți amintim la</h2><Segments options={HOURS} value={f.hour} onChange={set('hour')} label="Ora notificării" />
-        <p className="pv-small">Apare în lista comunității și poate intra oricine are cont. Cine intră îți vede numele, poza și bifele.</p>
+        <p className="pv-small">Apare în lista comunității și poate intra oricine are cont. Numele și poza ta se văd lângă provocare, iar bifele doar de cine se înscrie.</p>
       </div>
       <button className="pv-btn" disabled={busy}>{busy ? 'Se pornește…' : 'Pornește provocarea'}</button>
       </div>
@@ -558,7 +572,7 @@ function ProfileSheet({ me, phone, act, onClose }) {
   async function removePhoto() { if (await save({ p_photo: null }, 'Apare inițiala ta în locul pozei.')) createClient().storage.from('provocari-poze').remove([me.photo]) }
   return (
     <Sheet title="Profilul tău" onClose={onClose}>
-      <div className="pv-sheet-head"><Avatar person={me} size={72} /><div><h2>Profilul tău</h2><p>Numele și poza le văd doar fetele din provocările tale.</p></div></div>
+      <div className="pv-sheet-head"><Avatar person={me} size={72} /><div><h2>Profilul tău</h2><p>Le vede oricine are cont, lângă provocările în care ești.</p></div></div>
       <input ref={file} type="file" accept="image/*" hidden onChange={upload} />
       <div className="pv-two"><button className="pv-btn ghost" disabled={busy} onClick={() => file.current.click()}>{busy ? 'Se încarcă…' : me.photo ? 'Schimbă poza' : 'Adaugă o poză'}</button>{me.photo && <button className="pv-btn ghost" onClick={removePhoto}>Scoate poza</button>}</div>
       <label htmlFor="pv-me">Numele tău</label>
