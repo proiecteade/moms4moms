@@ -13,6 +13,7 @@ create table provocari.profiles (
   name text not null check (char_length(name) between 1 and 30),
   photo text,                                  -- calea din bucketul provocari-poze; null = inițiala
   muted boolean not null default false,        -- fără notificări de la fete
+  seen bigint not null default 0,              -- ultimul mesaj văzut în zona de notificări
   created_at timestamptz not null default now()
 );
 
@@ -160,7 +161,12 @@ begin
       where m.user_id = u and c.start_date + c.days > t - 60), '[]'::jsonb),
     'sent', coalesce((select jsonb_agg(h.to_user) from provocari.cheers h where h.from_user = u and h.day = t), '[]'::jsonb),
     'received', coalesce((select jsonb_agg(jsonb_build_object('id', h.from_user, 'name', p.name, 'photo', p.photo, 'kind', h.kind, 'msg', h.msg, 'text', h.text) order by h.id desc)
-      from provocari.cheers h join provocari.profiles p on p.user_id = h.from_user where h.to_user = u and h.day = t), '[]'::jsonb),
+      from provocari.cheers h join provocari.profiles p on p.user_id = h.from_user where h.to_user = u and h.day = t), '[]'::jsonb), -- doar pentru pagini rămase deschise dinainte de „inbox”
+    'inbox', coalesce((select jsonb_agg(to_jsonb(x) - 'key' order by x.key desc) from (
+      select h.id as key, h.from_user as id, p.name, p.photo, h.kind, h.msg, h.text, h.day, c.name as challenge, h.id > me.seen as new
+      from provocari.cheers h join provocari.profiles p on p.user_id = h.from_user join provocari.challenges c on c.id = h.challenge_id
+        join provocari.profiles me on me.user_id = u
+      where h.to_user = u and h.day > t - 30 order by h.id desc limit 60) x), '[]'::jsonb),
     'discover', coalesce((select jsonb_agg(jsonb_build_object('code', c.code, 'name', c.name, 'days', c.days, 'start', c.start_date, 'freq', c.freq, 'category', c.category,
         'count', (select count(*) from provocari.members x where x.challenge_id = c.id)) order by c.start_date desc)
       from provocari.challenges c where c.visibility = 'public' and c.status = 'approved' and c.start_date + c.days > t
@@ -247,6 +253,11 @@ begin
 end $$;
 
 -- încurajare sau felicitare: serverul decide care, după bifa persoanei
+create function public.prov_seen() returns void language plpgsql security definer set search_path = ''
+as $$ declare u uuid := provocari.uid(); begin
+  update provocari.profiles set seen = greatest(seen, coalesce((select max(id) from provocari.cheers where to_user = u), 0)) where user_id = u;
+end $$;
+
 create function public.prov_cheer(p_id uuid, p_to uuid, p_msg int default null, p_text text default null) returns text language plpgsql security definer set search_path = ''
 as $$
 declare u uuid := provocari.uid(); t date := provocari.today(); v_kind text; me text; texts text[]; n int;
@@ -263,7 +274,7 @@ begin
     texts := case v_kind when 'cheer'
       then array['Mai e timp azi. Hai că poți!', 'Îți țin pumnii pentru azi.', 'Suntem cu tine. Te așteptăm la bifă.', 'Zi grea? Mâine mergem mai departe împreună.']
       else array['Bravo! Încă o zi reușită.', 'Ce bine îți iese!', 'Mă motivezi și pe mine.', 'Felicitări! Ținem ritmul împreună.'] end;
-    perform provocari.notify(p_to, me || case v_kind when 'cheer' then ' te încurajează' else ' te felicită' end, coalesce(v_text, texts[p_msg]), 'cheer:' || u || ':' || p_to || ':' || t);
+    perform provocari.notify(p_to, me || case v_kind when 'cheer' then ' te încurajează' else ' te felicită' end, coalesce(v_text, texts[p_msg]), 'cheer:' || u || ':' || p_to || ':' || t, '/provocari?notificari=1');
   end if;
   return v_kind;
 end $$;
@@ -387,11 +398,11 @@ revoke all on all functions in schema provocari from public;
 revoke all on all tables in schema provocari from public;
 
 revoke all on function public.prov_state(), public.prov_preview(text), public.prov_create(text,int,date,text,text,text,time), public.prov_join(text,time),
-  public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int,text), public.prov_profile(text,text,boolean),
+  public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int,text), public.prov_seen(), public.prov_profile(text,text,boolean),
   public.prov_reminder(uuid,time), public.prov_push_save(text,text,text), public.prov_push_delete(text), public.prov_moderate(uuid,boolean),
   public.prov_push_keys(text,text), public.prov_push_claim(), public.prov_push_gone(text[]) from public, anon, authenticated;
 grant execute on function public.prov_state(), public.prov_create(text,int,date,text,text,text,time), public.prov_join(text,time),
-  public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int,text), public.prov_profile(text,text,boolean),
+  public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int,text), public.prov_seen(), public.prov_profile(text,text,boolean),
   public.prov_reminder(uuid,time), public.prov_push_save(text,text,text), public.prov_push_delete(text), public.prov_moderate(uuid,boolean) to authenticated;
 grant execute on function public.prov_preview(text) to anon, authenticated;
 grant execute on function public.prov_push_keys(text,text), public.prov_push_claim(), public.prov_push_gone(text[]) to service_role;

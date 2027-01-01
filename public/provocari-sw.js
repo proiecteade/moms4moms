@@ -14,6 +14,8 @@ self.addEventListener('notificationclick', e => {
   if (url.origin !== self.location.origin) return
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     const open = list.find(c => new URL(c.url).pathname.startsWith('/provocari'))
-    return open ? open.focus() : self.clients.openWindow(url.href)
+    if (!open) return self.clients.openWindow(url.href)
+    open.postMessage({ url: url.pathname + url.search })
+    return open.focus()
   }))
 })

@@ -64,8 +64,25 @@
 .pv-today .foot .who{flex:1;font-size:15px;font-weight:600;white-space:nowrap}
 .pv-faces{display:flex;padding-right:6px}
 .pv-faces .pv-av+.pv-av{margin-left:-8px}
-.pv-got div{display:flex;align-items:center;gap:10px;margin-top:10px}
-.pv-got p{color:var(--ink)}
+.pv-tools{display:flex;align-items:center;gap:10px;flex:none}
+.pv .pv-bell{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#fff}
+.pv-bell b{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;font-weight:700;line-height:22px;text-align:center}
+.pv-tabs span{position:relative}
+.pv-dot{position:absolute;top:-2px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.pv-comm .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-8px 0 2px}
+.pv .pv-comm .top .pv-link{padding:0;white-space:nowrap}
+.pv .pv-comm>button{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:12px;width:100%;padding:7px 0;text-align:left}
+.pv-comm .tile{display:flex;align-items:center;justify-content:center;height:48px;border-radius:14px;background:#EAF0F1;font-size:25px;line-height:1}
+.pv-comm strong{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.pv-comm small{font-size:15px;color:var(--mu)}
+.pv-disc h3{font-size:18px;font-weight:700;line-height:1.25}
+.pv-inbox{display:flex;flex-direction:column;gap:8px}
+.pv-inbox>div{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px;border-radius:16px;background:#F1F4F5}
+.pv-inbox>div.new{background:#E6F1ED}
+.pv-sheet .pv-inbox p{color:var(--ink);overflow-wrap:anywhere}
+.pv-inbox p span{display:block;margin-top:2px;font-size:17px;font-weight:600;line-height:1.35}
+.pv-inbox small{font-size:14px;color:var(--mu)}
+.pv-inbox em{margin-left:8px;padding:2px 8px;border-radius:8px;background:var(--te);color:#fff;font-size:13px;font-style:normal;font-weight:700}
 .pv-start,.pv-phone{display:flex;flex-direction:column;gap:10px;padding:20px 18px}
 
 .pv-bar{display:flex;align-items:center;gap:2px;margin-left:-10px}
@@ -161,6 +178,7 @@
 
 .pv-sheet{width:100%;max-width:520px;max-height:92dvh;outline:none;border-radius:26px 26px 0 0;background:#fff;overflow-y:auto}
 .pv-veil{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;background:rgba(23,32,42,.5)}
+.pv .pv-sheet:focus-visible{outline:none}
 .pv-sheet-in{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px 16px calc(22px + env(safe-area-inset-bottom))}
 .pv-sheet-x{position:absolute;top:8px;right:8px}
 .pv-sheet-head{display:flex;align-items:center;gap:14px;padding-right:44px}

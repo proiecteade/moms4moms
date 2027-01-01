@@ -58,6 +58,17 @@ export default function ProvocariApp({ invite }) {
     return () => document.removeEventListener('visibilitychange', again)
   }, [uid, load])
 
+  // apăsarea pe o notificare deschide zona de notificări, și dacă aplicația era deja deschisă
+  const [wantInbox, setWantInbox] = useState(false)
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has('notificari')) { setWantInbox(true); window.history.replaceState(null, '', '/provocari') }
+    const sw = navigator.serviceWorker
+    const on = e => { if (e.data?.url?.includes('notificari')) load().then(() => setWantInbox(true)) }
+    sw?.addEventListener('message', on)
+    return () => sw?.removeEventListener('message', on)
+  }, [load])
+  useEffect(() => { if (wantInbox && data) { setSheet({ type: 'inbox', items: data.inbox }); setWantInbox(false) } }, [wantInbox, data])
+
   const act = useCallback(async (fn, args, ok) => {
     const { data: r, error } = await createClient().rpc(fn, args)
     if (error) { toast(ERRORS[error.message] || 'Nu a mers. Verifică internetul și încearcă din nou.', 'error'); return null }
@@ -94,6 +105,7 @@ export default function ProvocariApp({ invite }) {
 
   const open = data.challenges.find(c => c.id === openId)
   const cheer = (c, p, on) => setSheet({ type: 'cheer', c, p, on })
+  const unread = data.inbox.filter(x => x.new).length
   const isIn = invite?.data && data.challenges.some(c => c.code === invite.code)
   const ctx = { data, phone, act, check, share, go, cheer, setSheet }
 
@@ -101,6 +113,7 @@ export default function ProvocariApp({ invite }) {
     <>
       {sheet?.type === 'cheer' && <CheerSheet {...sheet} act={act} onClose={() => setSheet(null)} />}
       {sheet?.type === 'profile' && <ProfileSheet me={data.me} phone={phone} act={act} onClose={() => setSheet(null)} />}
+      {sheet?.type === 'inbox' && <InboxSheet items={sheet.items} today={data.today} onSeen={async () => { await createClient().rpc('prov_seen'); load() }} onClose={() => setSheet(null)} />}
       {sheet?.type === 'install' && <InstallSheet phone={phone} onClose={() => setSheet(null)} />}
     </>
   )
@@ -121,7 +134,7 @@ export default function ProvocariApp({ invite }) {
         {[['azi', 'Azi', 'check'], ['fetele', 'Fetele', 'people'], ['nou', 'Provocare nouă', 'plus'], ['progres', 'Progres', 'chart'], ['descopera', 'Descoperă', 'search']].map(([k, label, icon]) => (
           <button key={k} type="button" className={k === 'nou' ? 'plus' : ''} aria-label={label} aria-current={tab === k ? 'page' : undefined}
             onClick={() => { if (k === 'nou') setDraft(null); setInviteDone(true); go(k) }}>
-            <span><Icon name={icon} size={26} /></span>{k !== 'nou' ? label : <em>{label}</em>}
+            <span><Icon name={icon} size={26} />{k === 'azi' && unread > 0 && <i className="pv-dot" />}</span>{k !== 'nou' ? label : <em>{label}</em>}
           </button>
         ))}
         <div className="pv-side-foot"><button type="button" onClick={() => setSheet({ type: 'profile' })}><Avatar person={data.me} size={40} />{data.me.name}</button><Link href="/">moms4moms.ro</Link></div>
@@ -182,6 +195,8 @@ function Today({ data, phone, check, go, setSheet, cheer }) {
   const items = data.challenges.map(c => ({ c, v: view(c, c.me, today) })).filter(x => x.v.phase !== 'over')
   const active = items.filter(x => x.v.phase === 'on')
   const left = active.filter(x => !x.v.today && (x.v.daily || x.v.thisWeek < 3)).length
+  const unread = data.inbox.filter(x => x.new).length
+  const others = data.discover.slice(0, 3)
   const monday = addDays(today, -weekday(today))
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(monday, i)
@@ -192,7 +207,8 @@ function Today({ data, phone, check, go, setSheet, cheer }) {
     <>
       <header className="pv-head">
         <div><h1>Azi</h1><p>{longDate(today)}.{active.length > 0 && (left === 0 ? ' Gata pe azi.' : left === 1 ? ' Mai ai o bifă.' : ` Mai ai ${left} bife.`)}</p></div>
-        <button type="button" className="pv-me" onClick={() => setSheet({ type: 'profile' })} aria-label="Profilul tău"><Avatar person={me} size={48} /></button>
+        <div className="pv-tools"><button type="button" className="pv-bell" onClick={() => setSheet({ type: 'inbox', items: data.inbox })} aria-label={unread ? `Notificări, ${plural(unread, 'una nouă', 'noi')}` : 'Notificări'}><Icon name="bell" size={25} />{unread > 0 && <b>{unread}</b>}</button>
+        <button type="button" className="pv-me" onClick={() => setSheet({ type: 'profile' })} aria-label="Profilul tău"><Avatar person={me} size={48} /></button></div>
       </header>
       <ol className="pv-week" aria-label="Săptămâna asta">
         {week.map(({ d, value }, i) => <li key={d} className={d > today ? 'next' : d === today ? 'now' : ''} aria-current={d === today ? 'date' : undefined}>{'LMMJVSD'[i]}<Ring size={42} width={4} value={value} color={TEAL}>{dayNum(d)}</Ring></li>)}
@@ -200,15 +216,15 @@ function Today({ data, phone, check, go, setSheet, cheer }) {
 
       <div className="pv-cols today">
       <div className="pv-col a">
-      {data.received.length > 0 && <div className="pv-card pv-got"><h2>Mesaje pentru tine</h2>{data.received.map(r => (
-        <div key={r.id}><Avatar person={r} size={36} /><p><b>{r.name}</b> {r.text || CHEERS[r.kind][r.msg - 1]}</p></div>))}</div>}
-
       {items.length > 0 && <div className="pv-grid">{items.map(({ c, v }) => <TodayCard key={c.id} c={c} v={v} today={today} check={check} open={() => go('azi', c.id)} />)}</div>}
 
       {items.length === 0 && <div className="pv-card pv-start"><h2>Nu ești în nicio provocare</h2><p>Pornește una și trimite linkul fetelor sau vezi ce provocări sunt deschise.</p>
         <button className="pv-btn" onClick={() => go('nou')}>Pornește o provocare</button><button className="pv-btn ghost" onClick={() => go('descopera')}>Vezi provocările</button></div>}
 
       <PhoneCard phone={phone} setSheet={setSheet} />
+
+      {others.length > 0 && <section className="pv-card pv-comm"><div className="top"><h2>Active în comunitate</h2><button type="button" className="pv-link" onClick={() => go('descopera')}>Vezi toate</button></div>
+        {others.map(x => <button key={x.code} type="button" onClick={() => go('descopera')}><span className="tile" aria-hidden="true">{emojiOf(x) || '🎯'}</span><span><strong>{x.name}</strong><small>{when(x, today)}, {plural(x.count, 'o persoană înscrisă', 'înscrise')}</small></span></button>)}</section>}
       </div>
       {active[0] && <aside className="pv-col b pv-desk"><section className="pv-card"><h2>Fetele</h2><p><Emo c={active[0].c} />{active[0].c.name}</p><People c={active[0].c} data={data} cheer={cheer} /></section></aside>}
       </div>
@@ -355,6 +371,21 @@ function Girls({ id, setId, data, cheer, share, go }) {
   )
 }
 
+function InboxSheet({ items, today, onSeen, onClose }) {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (items.some(x => x.new)) onSeen() }, [])
+  const days = [...new Set(items.map(x => x.day))].sort().reverse()
+  return (
+    <Sheet title="Notificări" onClose={onClose}>
+      <h2 className="pad">Notificări</h2>
+      {items.length === 0 && <p>Încă nu ai mesaje. Aici apar încurajările și felicitările de la fete.</p>}
+      {days.map(d => <section key={d} className="pv-inbox"><h3>{d === today ? 'Azi' : d === addDays(today, -1) ? 'Ieri' : longDate(d)}</h3>
+        {items.filter(x => x.day === d).map(x => (
+          <div key={x.id} className={x.new ? 'new' : ''}><Avatar person={x} size={44} /><p><b>{x.name}</b> {x.kind === 'cheer' ? 'te încurajează' : 'te felicită'}{x.new && <em>Nou</em>}<span>{x.text || CHEERS[x.kind][x.msg - 1]}</span><small>{x.challenge}</small></p></div>))}</section>)}
+    </Sheet>
+  )
+}
+
 function CheerSheet({ c, p, on, act, onClose }) {
   const [busy, setBusy] = useState(false)
   const [text, setText] = useState('')
@@ -402,23 +433,30 @@ function Progress({ data, go }) {
 }
 
 // ===== Descoperă =====
+const when = (x, today) => x.start > today ? `Începe pe ${shortDate(x.start)}` : `Ziua ${diffDays(today, x.start) + 1} din ${x.days}`
+
 function Discover({ data, act, go, onIdea }) {
   const [cat, setCat] = useState(null)
   const [busy, setBusy] = useState(null)
-  const open = data.discover.filter(x => !cat || topicOf(x) === cat)
+  const { today } = data
+  const mine = data.challenges.filter(c => c.visibility === 'public' && c.status === 'approved' && addDays(c.start, c.days) > today).map(c => ({ ...c, count: c.members.length, joined: true }))
+  const all = [...data.discover, ...mine], open = all.filter(x => !cat || topicOf(x) === cat)
   const groups = TOPICS.filter(t => !cat || t[0] === cat)
   return (
     <>
       <header className="pv-head"><h1>Descoperă</h1></header>
       <div className="pv-chips">{[[null, 'Toate'], ...TOPICS].map(([k, t, e]) => <button key={t} aria-pressed={cat === k} onClick={() => setCat(k)}>{e && <span className="pv-emo" aria-hidden="true">{e}</span>}{t}</button>)}</div>
       {data.pending?.length > 0 && <section className="pv-card"><h2>De aprobat</h2>{data.pending.map(p => <div key={p.id} className="pv-mod"><p><strong>{p.name}</strong><br />{range(p.start, p.days)}{p.by && `, de la ${p.by}`}</p><button className="yes" onClick={() => act('prov_moderate', { p_id: p.id, p_ok: true }, 'Aprobată.')}>Aprobă</button><button className="no" onClick={() => act('prov_moderate', { p_id: p.id, p_ok: false }, 'Respinsă.')}>Respinge</button></div>)}</section>}
-      {open.length > 0 && <div className="pv-grid">{open.map((x, i) => (
+      <h2 className="pv-sub">Active în comunitate</h2>
+      {open.length > 0 ? <div className="pv-grid">{open.map((x, i) => (
         <article key={x.code} className="pv-card pv-disc" style={{ '--c': COLORS[i % COLORS.length] }}>
           <span className="num"><b>{x.days}</b><small>{zileWord(x.days)}</small></span>
-          <div><h2><Emo c={x} />{x.name}</h2><p>{range(x.start, x.days)}{x.freq === 'weekly3' && ', de 3 ori pe săptămână'}</p><p>{plural(x.count, 'O persoană înscrisă', 'înscrise')}</p></div>
-          <button className="pv-btn" disabled={busy === x.code} aria-label={`Mă înscriu la ${x.name}`} onClick={async () => { setBusy(x.code); const id = await act('prov_join', { p_code: x.code }, 'Te-ai înscris. Spor!'); setBusy(null); if (id) go('azi', id) }}>Mă înscriu</button>
-        </article>))}</div>}
-      <h2 className="pv-sub">{open.length ? 'Sau pornește una nouă' : 'Idei de pornit cu fetele'}</h2>
+          <div><h3><Emo c={x} />{x.name}</h3><p>{when(x, today)}{x.freq === 'weekly3' && ', de 3 ori pe săptămână'}</p><p>{plural(x.count, 'O persoană înscrisă', 'înscrise')}</p></div>
+          {x.joined ? <button className="pv-btn ghost" aria-label={`Ești înscrisă. Deschide ${x.name}`} onClick={() => go('azi', x.id)}>Ești înscrisă. Deschide</button>
+            : <button className="pv-btn" disabled={busy === x.code} aria-label={`Mă înscriu la ${x.name}`} onClick={async () => { setBusy(x.code); const id = await act('prov_join', { p_code: x.code }, 'Te-ai înscris. Spor!'); setBusy(null); if (id) go('azi', id) }}>Mă înscriu</button>}
+        </article>))}</div>
+        : <div className="pv-card"><p>{all.length ? 'Nicio provocare activă pe subiectul ăsta.' : 'Încă nu e nicio provocare deschisă tuturor.'} Pornește una și alege „Toată comunitatea”, ca să apară aici.</p></div>}
+      <h2 className="pv-sub">Idei de provocări noi</h2>
       {groups.map(([k, t]) => <section key={k} className="pv-topic">{!cat && <h3>{t}</h3>}
         <div className="pv-grid">{IDEAS.filter(x => x.topic === k).map(x => (
           <button key={x.name} className="pv-card pv-idea" onClick={() => onIdea(x)}>
