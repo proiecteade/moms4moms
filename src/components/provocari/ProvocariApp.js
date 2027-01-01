@@ -132,7 +132,7 @@ export default function ProvocariApp({ invite }) {
 
 const Shell = ({ children, sheet }) => <div className="pv"><main className="pv-main">{children}</main>{sheet}</div>
 const Emo = ({ c }) => { const e = emojiOf(c); return e ? <span className="pv-emo" aria-hidden="true">{e}</span> : null }
-const samples = ['O lună fără zahăr', 'O poveste înainte de culcare', 'Telefonul jos la 21:00'].map(n => IDEAS.find(i => i.name === n))
+const samples = ['O lună fără zahăr', 'Opt pahare de apă pe zi', 'Telefonul jos la 21:00'].map(n => IDEAS.find(i => i.name === n))
 const login = () => window.dispatchEvent(new CustomEvent('openAuth'))
 
 // ===== Fără cont =====
