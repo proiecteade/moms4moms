@@ -98,5 +98,5 @@ export const topicOf = c => c.topic || find(c)?.topic || c.category || 'mine'
 export const emojiOf = c => /\p{Extended_Pictographic}/u.test(c.name) ? '' : c.emoji || find(c)?.emoji || (c.category && c.category !== 'mine' ? TOPICS.find(t => t[0] === c.category)?.[2] : '') || '🎯'
 export const ERRORS = {
   ended: 'Provocarea s-a încheiat deja.', not_found: 'Nu am găsit provocarea. Cere din nou linkul.', full: 'Provocarea e plină.',
-  too_many: 'Ai pornit deja 10 provocări azi. Încearcă mâine.', bad_day: 'Poți bifa doar ziua de azi sau de ieri.',
+  too_many: 'Ai pornit deja 10 provocări azi. Încearcă mâine.', bad_text: 'Scrie un mesaj de cel mult 120 de caractere.', bad_day: 'Poți bifa doar ziua de azi sau de ieri.',
 }

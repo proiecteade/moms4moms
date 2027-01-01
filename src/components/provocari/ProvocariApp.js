@@ -201,7 +201,7 @@ function Today({ data, phone, check, go, setSheet, cheer }) {
       <div className="pv-cols today">
       <div className="pv-col a">
       {data.received.length > 0 && <div className="pv-card pv-got"><h2>Mesaje pentru tine</h2>{data.received.map(r => (
-        <div key={r.id}><Avatar person={r} size={36} /><p><b>{r.name}</b> {CHEERS[r.kind][r.msg - 1]}</p></div>))}</div>}
+        <div key={r.id}><Avatar person={r} size={36} /><p><b>{r.name}</b> {r.text || CHEERS[r.kind][r.msg - 1]}</p></div>))}</div>}
 
       {items.length > 0 && <div className="pv-grid">{items.map(({ c, v }) => <TodayCard key={c.id} c={c} v={v} today={today} check={check} open={() => go('azi', c.id)} />)}</div>}
 
@@ -357,12 +357,21 @@ function Girls({ id, setId, data, cheer, share, go }) {
 
 function CheerSheet({ c, p, on, act, onClose }) {
   const [busy, setBusy] = useState(false)
+  const [text, setText] = useState('')
   const title = on ? `Felicitări pentru ${p.name}` : `O încurajare pentru ${p.name}`
+  const send = async m => { setBusy(true); if (await act('prov_cheer', { p_id: c.id, p_to: p.id, ...m }, 'Mesaj trimis.')) onClose(); else setBusy(false) }
   return (
     <Sheet title={title} onClose={onClose}>
-      <div className="pv-sheet-head"><Avatar person={p} size={60} on={on} /><div><h2>{title}</h2><p>Alege mesajul. Poți trimite unul pe zi.</p></div></div>
+      <div className="pv-sheet-head"><Avatar person={p} size={60} on={on} /><div><h2>{title}</h2><p>Alege un mesaj sau scrie-l tu. Poți trimite unul pe zi.</p></div></div>
       <div className={`pv-msgs ${on ? 'yes' : 'no'}`}>{CHEERS[on ? 'congrats' : 'cheer'].map((t, i) => (
-        <button key={t} disabled={busy} onClick={async () => { setBusy(true); if (await act('prov_cheer', { p_id: c.id, p_to: p.id, p_msg: i + 1 }, 'Mesaj trimis.')) onClose(); else setBusy(false) }}>{t}</button>))}</div>
+        <button key={t} disabled={busy} onClick={() => send({ p_msg: i + 1 })}>{t}</button>))}</div>
+      <form className="pv-write" onSubmit={e => { e.preventDefault(); if (text.trim()) send({ p_text: text }) }}>
+        <label htmlFor="pv-text">Mesajul tău</label>
+        <textarea id="pv-text" rows={3} maxLength={120} value={text} placeholder={on ? 'Ești grozavă!' : 'Hai că mai ai puțin!'} enterKeyHint="send"
+          onChange={e => setText(e.target.value.replace(/\n/g, ' '))} onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form.requestSubmit() } }} />
+        {text.length > 90 && <small>{120 - text.length === 1 ? 'Mai încape un caracter.' : `Mai încap ${120 - text.length} caractere.`}</small>}
+        <button className="pv-btn" disabled={busy || !text.trim()}>{busy ? 'Se trimite…' : 'Trimite mesajul'}</button>
+      </form>
     </Sheet>
   )
 }

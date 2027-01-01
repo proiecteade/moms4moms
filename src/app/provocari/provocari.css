@@ -168,9 +168,14 @@
 .pv-sheet h2.pad{padding-right:44px}
 .pv-sheet h3{margin-top:8px;font-size:17px;font-weight:700}
 .pv-sheet label{margin:6px 0 -4px}
+.pv-write{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.pv-sheet .pv-write textarea{width:100%;padding:12px 14px;border:2px solid #7B8A92;border-radius:14px;background:#fff;font:600 17px/1.35 Figtree,'Segoe UI',sans-serif;color:inherit;resize:none}
+.pv-write textarea::placeholder{color:#6B7882;font-weight:500}
+.pv-write small{font-size:14px;color:var(--mu)}
 .pv-msgs{display:flex;flex-direction:column;gap:8px}
 .pv-sheet .pv-msgs button{min-height:54px;padding:8px 16px;border-radius:16px;text-align:left;font-size:17px;font-weight:600;line-height:1.3}
 .pv-msgs.no button{background:#FBE9E3}
+.pv .pv-msgs{background:none;color:inherit}
 .pv-msgs.yes button{background:#E6F1ED}
 .pv-two{display:flex;gap:8px}
 .pv-two .pv-btn{flex:1}

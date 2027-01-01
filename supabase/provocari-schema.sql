@@ -55,7 +55,9 @@ create table provocari.cheers (
   to_user uuid not null references auth.users(id) on delete cascade,
   day date not null,
   kind text not null check (kind in ('cheer','congrats')),
-  msg int not null check (msg between 1 and 4),
+  msg int check (msg between 1 and 4),          -- mesaj gata făcut
+  text text check (char_length(text) between 1 and 120), -- sau scris de ea
+  check (num_nonnulls(msg, text) = 1),
   created_at timestamptz not null default now(),
   unique (from_user, to_user, day)              -- un mesaj pe zi de la o persoană la alta
 );
@@ -157,7 +159,7 @@ begin
       from provocari.members m join provocari.challenges c on c.id = m.challenge_id
       where m.user_id = u and c.start_date + c.days > t - 60), '[]'::jsonb),
     'sent', coalesce((select jsonb_agg(h.to_user) from provocari.cheers h where h.from_user = u and h.day = t), '[]'::jsonb),
-    'received', coalesce((select jsonb_agg(jsonb_build_object('id', h.from_user, 'name', p.name, 'photo', p.photo, 'kind', h.kind, 'msg', h.msg) order by h.id desc)
+    'received', coalesce((select jsonb_agg(jsonb_build_object('id', h.from_user, 'name', p.name, 'photo', p.photo, 'kind', h.kind, 'msg', h.msg, 'text', h.text) order by h.id desc)
       from provocari.cheers h join provocari.profiles p on p.user_id = h.from_user where h.to_user = u and h.day = t), '[]'::jsonb),
     'discover', coalesce((select jsonb_agg(jsonb_build_object('code', c.code, 'name', c.name, 'days', c.days, 'start', c.start_date, 'freq', c.freq, 'category', c.category,
         'count', (select count(*) from provocari.members x where x.challenge_id = c.id)) order by c.start_date desc)
@@ -245,21 +247,23 @@ begin
 end $$;
 
 -- încurajare sau felicitare: serverul decide care, după bifa persoanei
-create function public.prov_cheer(p_id uuid, p_to uuid, p_msg int) returns text language plpgsql security definer set search_path = ''
+create function public.prov_cheer(p_id uuid, p_to uuid, p_msg int default null, p_text text default null) returns text language plpgsql security definer set search_path = ''
 as $$
 declare u uuid := provocari.uid(); t date := provocari.today(); v_kind text; me text; texts text[]; n int;
+  v_text text := nullif(trim(regexp_replace(p_text, '[[:space:][:cntrl:]]+', ' ', 'g')), '');
 begin
+  if char_length(v_text) > 120 or (v_text is null and p_msg is null) then raise exception 'bad_text'; end if;
   if u = p_to or (select count(*) from provocari.members where challenge_id = p_id and user_id in (u, p_to)) <> 2 then raise exception 'not_member'; end if;
   if not exists (select 1 from provocari.challenges where id = p_id and t between start_date and start_date + days - 1) then raise exception 'bad_day'; end if;
   v_kind := case when exists (select 1 from provocari.checkins where challenge_id = p_id and user_id = p_to and day = t) then 'congrats' else 'cheer' end;
-  insert into provocari.cheers (challenge_id, from_user, to_user, day, kind, msg) values (p_id, u, p_to, t, v_kind, p_msg) on conflict do nothing;
+  insert into provocari.cheers (challenge_id, from_user, to_user, day, kind, msg, text) values (p_id, u, p_to, t, v_kind, case when v_text is null then p_msg end, v_text) on conflict do nothing;
   get diagnostics n = row_count;
   if n = 1 and provocari.daytime() and not (select muted from provocari.profiles where user_id = p_to) then
     select name into me from provocari.profiles where user_id = u;
     texts := case v_kind when 'cheer'
       then array['Mai e timp azi. Hai că poți!', 'Îți țin pumnii pentru azi.', 'Suntem cu tine. Te așteptăm la bifă.', 'Zi grea? Mâine mergem mai departe împreună.']
       else array['Bravo! Încă o zi reușită.', 'Ce bine îți iese!', 'Mă motivezi și pe mine.', 'Felicitări! Ținem ritmul împreună.'] end;
-    perform provocari.notify(p_to, me || case v_kind when 'cheer' then ' te încurajează' else ' te felicită' end, texts[p_msg], 'cheer:' || u || ':' || p_to || ':' || t);
+    perform provocari.notify(p_to, me || case v_kind when 'cheer' then ' te încurajează' else ' te felicită' end, coalesce(v_text, texts[p_msg]), 'cheer:' || u || ':' || p_to || ':' || t);
   end if;
   return v_kind;
 end $$;
@@ -383,11 +387,11 @@ revoke all on all functions in schema provocari from public;
 revoke all on all tables in schema provocari from public;
 
 revoke all on function public.prov_state(), public.prov_preview(text), public.prov_create(text,int,date,text,text,text,time), public.prov_join(text,time),
-  public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int), public.prov_profile(text,text,boolean),
+  public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int,text), public.prov_profile(text,text,boolean),
   public.prov_reminder(uuid,time), public.prov_push_save(text,text,text), public.prov_push_delete(text), public.prov_moderate(uuid,boolean),
   public.prov_push_keys(text,text), public.prov_push_claim(), public.prov_push_gone(text[]) from public, anon, authenticated;
 grant execute on function public.prov_state(), public.prov_create(text,int,date,text,text,text,time), public.prov_join(text,time),
-  public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int), public.prov_profile(text,text,boolean),
+  public.prov_leave(uuid), public.prov_check(uuid,date,boolean), public.prov_cheer(uuid,uuid,int,text), public.prov_profile(text,text,boolean),
   public.prov_reminder(uuid,time), public.prov_push_save(text,text,text), public.prov_push_delete(text), public.prov_moderate(uuid,boolean) to authenticated;
 grant execute on function public.prov_preview(text) to anon, authenticated;
 grant execute on function public.prov_push_keys(text,text), public.prov_push_claim(), public.prov_push_gone(text[]) to service_role;
