@@ -146,6 +146,8 @@
 .pv-idea small{font-size:15px;color:var(--mu)}
 .pv-idea svg{color:#17705F}
 .pv input+.pv-small{margin-top:10px}
+.pv-same{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:14px;border-radius:16px;background:#E6F1ED}
+.pv .pv-same p{color:var(--ink)}
 .pv-picks{display:flex;gap:8px;margin:8px -16px 0;padding:2px 16px;overflow-x:auto;scrollbar-width:none}
 .pv .pv-picks button{flex:none;min-height:44px;padding:0 14px;border-radius:14px;background:#E3EAEC;font-size:16px;font-weight:600}
 .pv .pv-picks [aria-pressed=true]{background:var(--ink);color:#fff}

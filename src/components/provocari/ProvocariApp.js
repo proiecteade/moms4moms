@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/components/AuthProvider'
 import { useToast } from '@/components/Toast'
-import { addDays, CHEERS, COLORS, dayNum, diffDays, emojiOf, ERRORS, firstOfNextMonth, IDEAS, longDate, max, min, monthName, plural, range, shortDate, TOPICS, topicOf, view, weekday, zileWord } from '@/lib/provocari'
+import { addDays, CHEERS, COLORS, dayNum, diffDays, emojiOf, ERRORS, firstOfNextMonth, IDEAS, longDate, max, min, monthName, plural, range, sameName, shortDate, TOPICS, topicOf, view, weekday, zileWord } from '@/lib/provocari'
 import { Avatar, Dots, Icon, Ring, Segments, Sheet } from './ui'
 import { forgetPhone, usePhone } from './usePhone'
 
@@ -453,12 +453,14 @@ function Who({ people, count }) {
 }
 const when = (x, today) => x.start > today ? `Începe pe ${shortDate(x.start)}` : `Ziua ${diffDays(today, x.start) + 1} din ${x.days}`
 
+// Toate provocările neîncheiate: cele la care te poți înscrie și cele în care ești
+const activeOnes = ({ today, discover, challenges }) => [...discover, ...challenges.filter(c => c.visibility === 'public' && c.status === 'approved' && addDays(c.start, c.days) > today).map(c => ({ ...c, count: c.members.length, people: c.members, joined: true }))]
+
 function Discover({ data, act, go, onIdea }) {
   const [cat, setCat] = useState(null)
   const [busy, setBusy] = useState(null)
   const { today } = data
-  const mine = data.challenges.filter(c => c.visibility === 'public' && c.status === 'approved' && addDays(c.start, c.days) > today).map(c => ({ ...c, count: c.members.length, people: c.members, joined: true }))
-  const all = [...data.discover, ...mine], open = all.filter(x => !cat || topicOf(x) === cat)
+  const all = activeOnes(data), open = all.filter(x => !cat || topicOf(x) === cat)
   const groups = TOPICS.filter(t => !cat || t[0] === cat)
   return (
     <>
@@ -495,6 +497,7 @@ function New({ draft, data, act, go }) {
   const set = k => v => setF(x => ({ ...x, [k]: v }))
   const days = Math.min(100, Math.max(3, Number(f.days) || 21))
   const setDays = n => set('days')(Math.min(100, Math.max(3, n)))
+  const same = activeOnes(data).filter(x => sameName(x.name, f.name)).sort((a, b) => !!b.joined - !!a.joined || b.count - a.count)[0]
   async function submit(e) {
     e.preventDefault()
     if (f.name.trim().length < 3) { setErr('Scrie ce vă propuneți, cel puțin 3 litere.'); input.current.focus(); return }
@@ -511,6 +514,8 @@ function New({ draft, data, act, go }) {
       <div className="pv-card"><label htmlFor="pv-name">Ce vă propuneți?</label>
         <input id="pv-name" ref={input} value={f.name} maxLength={60} placeholder="O lună fără zahăr" aria-invalid={!!err} aria-describedby={err ? 'pv-err' : undefined} onChange={e => { set('name')(e.target.value); setErr('') }} />
         {err && <p id="pv-err" className="pv-err">{err}</p>}
+        <div role="status">{same && <div className="pv-same"><p><b>{same.joined ? 'Ești deja într-o provocare la fel.' : 'Există deja o provocare la fel.'}</b> {when(same, today)}. Înscrise: {whoIn(same.people || [], same.count).replace(/\.$/, "")}.</p>
+          <button type="button" className="pv-btn" disabled={busy} onClick={async () => { if (same.joined) return go('azi', same.id); setBusy(true); const id = await act('prov_join', { p_code: same.code }, 'Te-ai înscris. Spor!'); setBusy(false); if (id) go('azi', id) }}>{same.joined ? 'Deschide provocarea' : 'Mă înscriu la ea'}</button></div>}</div>
         <p className="pv-small">{f.name.trim().length > 2 && emojiOf(f) ? <>Apare ca: <Emo c={f} />{f.name}</> : 'Sau alege o idee:'}</p>
         <div className="pv-picks">{picks.map(x => <button key={x.name} type="button" aria-pressed={f.name === x.name} onClick={() => { setF(y => ({ ...y, name: x.name, days: x.days, category: x.category, freq: x.freq })); setErr('') }}><span className="pv-emo" aria-hidden="true">{x.emoji}</span>{x.name}</button>)}<button type="button" onClick={() => go('descopera')}>Toate ideile</button></div></div>
       <div className="pv-card pv-len">
@@ -533,7 +538,7 @@ function New({ draft, data, act, go }) {
         <h2>Îți amintim la</h2><Segments options={HOURS} value={f.hour} onChange={set('hour')} label="Ora notificării" />
         <p className="pv-small">Apare în lista comunității și poate intra oricine are cont. Numele și poza ta se văd lângă provocare, iar bifele doar de cine se înscrie.</p>
       </div>
-      <button className="pv-btn" disabled={busy}>{busy ? 'Se pornește…' : 'Pornește provocarea'}</button>
+      <button className={`pv-btn${same ? ' ghost' : ''}`} disabled={busy}>{busy ? 'Se pornește…' : same ? 'Pornește totuși una nouă' : 'Pornește provocarea'}</button>
       </div>
       </div>
     </form>

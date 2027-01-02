@@ -91,6 +91,7 @@ const WORDS = [
   ['🍲', 'food', /gat(im|esc|it)|mancare|mananc|retet|\bmas[ae]\b/],
 ]
 const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+export const sameName = (a, b) => plain(a).replace(/[^a-z0-9]+/g, ' ').trim() === plain(b).replace(/[^a-z0-9]+/g, ' ').trim()
 const find = c => IDEAS.find(i => plain(i.name) === plain(c.name.trim())) || WORDS.filter(w => w[2].test(plain(c.name))).map(([emoji, topic]) => ({ emoji, topic }))[0]
 export const topicOf = c => c.topic || find(c)?.topic || c.category || 'mine'
 // Gol dacă omul a pus deja un emoji în nume
